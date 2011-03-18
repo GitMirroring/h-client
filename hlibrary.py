@@ -356,16 +356,16 @@ class Client:
 	def getUserInfo(self):
 		self.request.perform('users/info/en')
 		xmldoc = minidom.parseString(self.request.contents)
-		status = modelName = xmldoc.getElementsByTagName("status")[0].childNodes[0].data
+		status = xmldoc.getElementsByTagName("status")[0].childNodes[0].data
 		
 		username = ''
 		token = ''
 		groups = ''
 		
 		if status == 'logged':
-			username = modelName = xmldoc.getElementsByTagName("username")[0].childNodes[0].data
-			token = modelName = xmldoc.getElementsByTagName("token")[0].childNodes[0].data
-			groups = modelName = xmldoc.getElementsByTagName("groups")[0].childNodes[0].data
+			username = xmldoc.getElementsByTagName("username")[0].childNodes[0].data
+			token = xmldoc.getElementsByTagName("token")[0].childNodes[0].data
+			groups = xmldoc.getElementsByTagName("groups")[0].childNodes[0].data
 			
 		return {'status':status,'username':username,'token':token,'groups':groups}
 
