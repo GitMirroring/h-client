@@ -18,7 +18,8 @@
 
 from hlibrary import *
 
-client = Client('http://h-source/')
+client = Client()
+client.setNode('http://h-source/')
 client.createDevices()
 #client.request.perform('download/all/it')
 #print client.request.url
@@ -40,10 +41,10 @@ client.sync()
 	#print dev[0].userDistribution()
 	
 
-client.login('','')
-#print client.isLogged()
-client.submit()
-client.logout()
+#client.login('','')
+##print client.isLogged()
+#client.submit()
+#client.logout()
 
 #client.devices['p_14e4:4311'][0].setPost()
 #print client.devices['p_14e4:4311'][0].getPost()

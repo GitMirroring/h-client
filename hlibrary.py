@@ -255,10 +255,14 @@ class Mycurl:
 	#set the domain
 	def __init__(self,domain):
 		self.contents = ''
+		self.setDomain(domain)
+
+	def setDomain(self,domain):
 		self.domain = domain
 		#check if the trailing slash is present
-		if self.domain[len(self.domain)-1] != '/':
-			self.domain += '/'
+		if len(self.domain) > 1:
+			if self.domain[len(self.domain)-1] != '/':
+				self.domain += '/'
 
 	def setPost(self,post):
 		self._post = post
@@ -303,9 +307,12 @@ class Client:
 			}
 	}
 
-	def __init__(self,url):
+	def __init__(self,url = ''):
 		self.request = Mycurl(url)
-		
+
+	def setNode(self,domain):
+		self.request.setDomain(domain)
+	
 	#get the type from the Class id
 	def getType(self, Class):
 		Classes = self._types.keys()
