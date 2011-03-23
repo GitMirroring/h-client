@@ -1,7 +1,7 @@
 
 == Introduction ==
 
-h-client, a python library to manage the database of an h-source node
+h-client, a client for an h-source server (such as http://www.h-node.com)
 
 
 == Requirements ==
@@ -30,7 +30,7 @@ python hclient.py
 
 
 
-h-client, a python library to manage the database of an h-source node
+h-client, a client for an h-source server (such as http://www.h-node.com)
 Copyright (C) 2011  Antonio Gallo
 
 
