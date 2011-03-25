@@ -59,6 +59,31 @@ class Device(object):
 		#'venenux_0_8_2'		:	'VENENUX-EC 0.8.2'
 	#}
 
+	#allowed years of commercialization
+	_years = [
+		'not-specified',
+		'2011',
+		'2010',
+		'2009',
+		'2008',
+		'2007',
+		'2006',
+		'2005',
+		'2004',
+		'2003',
+		'2002',
+		'2001',
+		'2000',
+		'1999',
+		'1998',
+		'1997',
+		'1996',
+		'1995',
+		'1994',
+		'1993',
+		'1992'
+	]
+	
 	#list of interfaces
 	_interfaces = []
 
@@ -149,6 +174,9 @@ class Device(object):
 
 	def getInterfaces(self):
 		return self._interfaces
+
+	def getYears(self):
+		return self._years
 
 	def getType(self):
 		return self._type
@@ -283,6 +311,9 @@ class Mycurl:
 			if self.domain[len(self.domain)-1] != '/':
 				self.domain += '/'
 
+	def getDomain(self):
+		return self.domain
+
 	def setPost(self,post):
 		self._post = post
 
@@ -326,8 +357,11 @@ class Client:
 			}
 	}
 
-	def __init__(self,url = ''):
+	def __init__(self,url = 'http://www.h-node.com'):
 		self.request = Mycurl(url)
+
+	def getNode(self):
+		return self.request.getDomain()
 
 	def setNode(self,domain):
 		self.request.setDomain(domain)
