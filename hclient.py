@@ -86,11 +86,13 @@ class hclient:
 				#make sensitive the apply button
 				self.applyButton.set_sensitive(True)
 				self.resetButton.set_sensitive(True)
+				self.submitButton.set_sensitive(True)
 
 			else:
 				#make non sensitive the apply button
 				self.applyButton.set_sensitive(False)
 				self.resetButton.set_sensitive(False)
+				self.submitButton.set_sensitive(False)
 				self.currentDevice = None
 
 
@@ -248,20 +250,23 @@ class hclient:
 
 
 	def printErrors(self):
+		#destroy the error bar HBox
+		if hasattr(self, "errorBarHBox"):
+			self.errorBarHBox.destroy()
+			
 		if len(self.client.errors) > 0:
-			sw = gtk.ScrolledWindow()
-			#sw.set_shadow_type(gtk.SHADOW_ETCHED_IN)
-			sw.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_NEVER)
-			hbox = gtk.HBox(False, 0)
+			
+			#self.errorBar.set_shadow_type(gtk.SHADOW_ETCHED_IN)
+			
+			self.errorBarHBox = gtk.HBox(False, 0)
 			for error in self.client.errors:
 				label = gtk.Label("error: " + error)
-				hbox.pack_start(label, False, True, 0)
+				self.errorBarHBox.pack_start(label, False, True, 10)
 				
-			sw.add_with_viewport(hbox)
-			sw.set_border_width(5)
-			sw.show_all()
-			self.bottomWindow.add(sw)
-
+			self.errorBar.add_with_viewport(self.errorBarHBox)
+			
+			self.errorBar.show_all()
+			
 			self.client.errors = []
 	
 	#another callback
@@ -294,6 +299,15 @@ class hclient:
 		
 		self.centerWindow = gtk.HBox(False, 0)
 		self.bottomWindow = gtk.HBox(False, 0)
+		
+		self.errorBar = gtk.ScrolledWindow()
+		self.errorBar.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_NEVER)
+		self.errorBar.set_border_width(5)
+		self.errorBar.set_size_request(-1,50)
+		self.bottomWindow.add(self.errorBar)
+		self.errorBarHBox = gtk.HBox(False, 0)
+		self.errorBar.add_with_viewport(self.errorBarHBox)
+		self.errorBar.show_all()
 		
 		## build the toolbar ##
 		toolbar = gtk.Toolbar()
@@ -361,7 +375,7 @@ class hclient:
 		self.tree.set_model(self.treestore)
 
 		treesw = gtk.ScrolledWindow()
-		treesw.set_size_request(50,431)
+		treesw.set_size_request(50,441)
 		treesw.set_shadow_type(gtk.SHADOW_ETCHED_IN)
 		treesw.set_policy(gtk.POLICY_NEVER, gtk.POLICY_AUTOMATIC)
 		treesw.add(self.tree)
@@ -520,9 +534,14 @@ class hclient:
 		self.resetButton = gtk.Button(stock=gtk.STOCK_REVERT_TO_SAVED)
 		self.resetButton.set_sensitive(False)
 		self.resetButton.connect("clicked", self.resetChanges)
+		#submit button
+		self.submitButton = gtk.Button("Submit")
+		self.submitButton.set_sensitive(False)
+		#self.resetButton.connect("clicked", self.resetChanges)
 
 		hboxBelowEntries.pack_end(self.applyButton, False, True, 0)
 		hboxBelowEntries.pack_end(self.resetButton, False, True, 0)
+		hboxBelowEntries.pack_end(self.submitButton, False, True, 0)
 		hboxBelowEntries.show_all()
 		
 		#start the left vertical box
@@ -548,6 +567,7 @@ class hclient:
 		self.bottomWindow.show_all()
 		self.leftWindow.show()
 		self.window.show()
+		self.synchronize(None);
 		
 def main():
 	gtk.main()
