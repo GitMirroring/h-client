@@ -421,8 +421,18 @@ class Client:
 	#log in 
 	def login(self, username, password):
 		self.request.setPost({'username' : username, 'password' : password})
-		self.request.perform('users/login/en')
+		result = self.request.perform('users/login/en')
 		self.request.setPost(None)
+		if result:
+			if self.isLogged():
+				return True
+			else:
+				self.errors.append("wrong username or password")
+		else:
+			self.errors.append("unable to connect to server")
+			return -1
+			
+		return False
 		
 	#log out
 	def logout(self):
@@ -450,13 +460,13 @@ class Client:
 		else:
 			self._status = False
 			self.errors.append("unable to connect to server")
-			return False
+			return -1
 
 	#return True if the user is logged, else return False
 	def isLogged(self):
 		info = self.getUserInfo()
 
-		if info != False:
+		if info != -1:
 			if info['status'] == 'logged':
 				return True
 		
