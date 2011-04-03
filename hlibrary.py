@@ -440,7 +440,7 @@ class Client:
 
 	#get info about the user logged
 	def getUserInfo(self):
-		result = self.request.perform('users/info/en')
+		result = self.request.perform('client/userinfo/en')
 
 		if result:
 			xmldoc = minidom.parseString(self.request.contents)
