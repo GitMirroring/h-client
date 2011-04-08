@@ -218,7 +218,7 @@ class hclient:
 	def submit(self,widget):
 		self.applyChanges(None)
 		
-		if self.client.isLogged():
+		if self.client.isLogged() == True:
 			result = self.client.submit(self.currentDeviceCode)
 			self.printErrors()
 		else:
@@ -432,11 +432,11 @@ class hclient:
 	#check if the user is logged
 	#hide or show the login/logout buttons
 	def updateStatus(self):
-		if self.client.isLogged():
+		if self.client.isLogged() == True:
 			self.loginButton.hide()
 			self.logoutButton.show()
 			info = self.client.getUserInfo()
-			if info != False:
+			if info == True:
 				self.statusLabel.set_markup("<i>hello</i> <b>"+info['username']+"</b>, <i>you are logged in</i>")
 
 			if self.currentDeviceCode != None:
