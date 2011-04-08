@@ -242,6 +242,40 @@ class hclient:
 	def closeLicenseNoticeWindow(self,widget):
 		self.licenseNoticeWindow.destroy()
 
+	#close the info window
+	def closeInfoWindowWindow(self,widget):
+		self.infoWindow.destroy()
+
+	def openInfoWindow(self,widget):
+		self.infoWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
+		self.infoWindow.set_title("info")
+		self.infoWindow.set_position(gtk.WIN_POS_CENTER)
+		self.infoWindow.set_icon_from_file("img/icon.png")
+		#self.infoWindow.set_size_request(300, -1)
+
+		vbox = gtk.VBox(False, 0)
+		vbox.set_border_width(10)
+		self.infoWindow.add(vbox)
+
+		label = gtk.Label("<b>h-node client</b>")
+		label.set_use_markup(True)
+		vbox.pack_start(label, False, True, 5)
+
+		label = gtk.Label("Copyright (C) 2011  Antonio Gallo")
+		label.set_use_markup(True)
+		vbox.pack_start(label, False, True, 5)
+
+		label = gtk.Label("GPLv3")
+		label.set_use_markup(True)
+		vbox.pack_start(label, False, True, 5)
+		
+		closeButton = gtk.Button(stock=gtk.STOCK_CLOSE)
+		closeButton.connect("clicked", self.closeInfoWindowWindow)
+		vbox.pack_start(closeButton, False, True, 5)
+		
+		self.infoWindow.show_all()
+		
+		
 	#start the window containing the license notice
 	def openLicenseNoticeWindow(self,widget):
 		#window for preferences
@@ -258,9 +292,6 @@ class hclient:
 		result = self.client.getLicenseNotice();
 		#print result
 		##if result
-
-		#label = gtk.Label(result)
-		#label.set_use_markup(True)
 
 		#description input
 		sw = gtk.ScrolledWindow()
@@ -436,8 +467,9 @@ class hclient:
 			self.loginButton.hide()
 			self.logoutButton.show()
 			info = self.client.getUserInfo()
-			if info == True:
-				self.statusLabel.set_markup("<i>hello</i> <b>"+info['username']+"</b>, <i>you are logged in</i>")
+			if info != False:
+				if info != -2:
+					self.statusLabel.set_markup("<i>hello</i> <b>"+info['username']+"</b>, <i>you are logged in</i>")
 
 			if self.currentDeviceCode != None:
 				self.submitButton.set_sensitive(True)
@@ -504,6 +536,7 @@ class hclient:
 		sync.connect("clicked", self.synchronize)
 		info = gtk.ToolButton(gtk.STOCK_INFO)
 		info.set_tooltip_text('Information')
+		info.connect("clicked",self.openInfoWindow);
 
 		toolbar.insert(sync, 0)
 		toolbar.insert(pref, 1)
@@ -734,18 +767,21 @@ class hclient:
 		self.applyButton = gtk.Button(stock=gtk.STOCK_APPLY)
 		self.applyButton.set_sensitive(False)
 		self.applyButton.connect("clicked", self.applyChanges)
+		self.applyButton.set_tooltip_text('apply your local modifications: no change will be applied to the server')
 		#reset button
 		self.resetButton = gtk.Button(stock=gtk.STOCK_REVERT_TO_SAVED)
 		self.resetButton.set_sensitive(False)
 		self.resetButton.connect("clicked", self.resetChanges)
+		self.resetButton.set_tooltip_text('restore the entries')
 		#submit button
 		self.submitButton = gtk.Button("Submit")
 		self.submitButton.set_sensitive(False)
 		self.submitButton.connect("clicked", self.openLicenseNoticeWindow)
+		self.submitButton.set_tooltip_text('submit your modifications to the server')
 
 		hboxBelowEntries.pack_end(self.applyButton, False, True, 0)
 		hboxBelowEntries.pack_end(self.resetButton, False, True, 0)
-		hboxBelowEntries.pack_end(self.submitButton, False, True, 0)
+		hboxBelowEntries.pack_start(self.submitButton, False, True, 0)
 		hboxBelowEntries.show_all()
 		
 		#start the left vertical box

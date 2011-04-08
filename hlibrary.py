@@ -607,12 +607,11 @@ class Client:
 										kernel_libre = device.getElementsByTagName("kernel_libre")[0].childNodes[0].data.encode('utf-8')
 										dev[0].setKernel(kernel_libre)
 
-									#driverNode = device.getElementsByTagName("driver")[0]
-									#if driverNode:
-										#if driverNode.hasChildNodes():
-											#driver = driverNode.childNodes[0].data.encode('utf-8')
-											#dev[0].setDriver(driver)
-
+									if device.getElementsByTagName("driver")[0].hasChildNodes():
+										driver = device.getElementsByTagName("driver")[0].childNodes[0].data.encode('utf-8')
+										dev[0].setDriver(driver)
+									else:
+										dev[0].setDriver('')
 
 									#print modelName
 									dev[0].setModel(modelName)
