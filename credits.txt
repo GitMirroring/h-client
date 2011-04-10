@@ -1,0 +1,13 @@
+Icons:
+
+icons taken from the H2O Icon Theme 0.0.5 (http://kde-look.org/content/show.php/ACUN+Simgeleri?content=83018), licensed under the GNU GPL license:
+	
+img/devices/unknown.png
+img/devices/soundcard.png
+img/devices/wifi.png
+
+
+icons taken from the Crystal Projects icons (http://www.everaldo.com/crystal/?action=downloads), licensed under the LGPL license
+
+img/devices/videocard.png
+
