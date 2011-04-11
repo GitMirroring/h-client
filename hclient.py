@@ -516,7 +516,7 @@ class hclient:
 		self._submitFlag = False
 
 		#start the client object
-		self.client = Client('h-source')
+		self.client = Client('http://www.h-node.com')
 		self.client.createDevices()
 		
 		# Create the main window
