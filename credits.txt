@@ -15,3 +15,5 @@ icons taken from the Crystal Projects icons (http://www.everaldo.com/crystal/?ac
 
 img/devices/small/videocard.png
 
+img/devices/big/videocard.png
+
