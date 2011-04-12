@@ -570,14 +570,11 @@ class Client:
 				#find the class
 				#Class = dev[1]
 				vendorid_productid = key[2:]
-				#find the controller
-				#controller = self.getController(Class)
 
-				##perform an http request
-				#self.request.contents = ''
+				#reset the device params
+				dev[2] = 'insert'
+				dev[3] = '0'
 
-				#result = self.request.perform('download/' + controller + '/en')
-				
 				#parse the xml database
 				try:
 					xmldoc = minidom.parseString(self.request.contents)

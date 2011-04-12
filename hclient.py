@@ -90,13 +90,7 @@ class hclient:
 				self.resetButton.set_sensitive(True)
 				self.submitButton.set_sensitive(True)
 
-				self.tihbox.show()
-				self.bigIcon.set_from_file("img/devices/big/"+self.currentDevice.getIcon())
-				if self.client.devices[code][2] == 'insert':
-					self.deviceInfoLabel.set_markup("this device is not present in the server database,\n would you like to <b>insert</b> it?")
-				else:
-					self.deviceInfoLabel.set_markup("this device is already present in the server database,\n would you like to <b>update</b> it?")
-				#self.updateStatus()
+				self.setDeviceInfoLabel()
 
 			else:
 				#make non sensitive the apply button
@@ -108,6 +102,14 @@ class hclient:
 
 				#self.updateStatus()
 
+	#set the top label
+	def setDeviceInfoLabel(self):
+		if self.currentDeviceCode != None:
+			self.bigIcon.set_from_file("img/devices/big/"+self.currentDevice.getIcon())
+			if self.client.devices[self.currentDeviceCode][2] == 'insert':
+				self.deviceInfoLabel.set_markup("this device is not present in the server database,\n would you like to <b>insert</b> it?")
+			else:
+				self.deviceInfoLabel.set_markup("this device is already present in the server database,\n would you like to <b>update</b> it?")
 
 	#set the pyGTK device entries
 	def setEntries(self):
@@ -211,6 +213,7 @@ class hclient:
 		self.client.errors = []
 		self.client.setNode(self.serverEntry.get_text())
 		self.updateStatus()
+		self.synchronize(None)
 
 	#close the preferences window
 	def closePref(self,widget):
@@ -225,7 +228,7 @@ class hclient:
 			if self.client.isLogged():
 				self.applyChanges(None)
 				self.client.submit(self.currentDeviceCode)
-				self.printErrors()
+				self.synchronize(None)
 
 		self._submitFlag = False
 			
@@ -239,11 +242,12 @@ class hclient:
 		
 		if self.client.isLogged():
 			self.client.submit(self.currentDeviceCode)
+			self.synchronize(None)
 		else:
 			self._submitFlag = True
 			self.openLoginWindow(None)
 		
-		self.printErrors()
+		self.updateStatus()
 
 
 	#logout to the server
@@ -440,6 +444,7 @@ class hclient:
 		self.printErrors()
 		#print self.client.errors
 		self.setEntries()
+		self.setDeviceInfoLabel()
 
 
 	def printErrors(self):
