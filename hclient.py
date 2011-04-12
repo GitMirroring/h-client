@@ -227,8 +227,10 @@ class hclient:
 		if self._submitFlag:
 			if self.client.isLogged():
 				self.applyChanges(None)
-				self.client.submit(self.currentDeviceCode)
-				self.synchronize(None)
+				if self.client.submit(self.currentDeviceCode):
+					self.synchronize(None)
+				else:
+					self.printErrors()
 
 		self._submitFlag = False
 			
@@ -241,14 +243,15 @@ class hclient:
 		self.licenseNoticeWindow.destroy()
 		
 		if self.client.isLogged():
-			self.client.submit(self.currentDeviceCode)
-			self.synchronize(None)
+			if self.client.submit(self.currentDeviceCode):
+				self.synchronize(None)
+			else:
+				self.printErrors()
 		else:
 			self._submitFlag = True
 			self.openLoginWindow(None)
-		
-		self.updateStatus()
 
+		
 
 	#logout to the server
 	def logout(self,widget):
