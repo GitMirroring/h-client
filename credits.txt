@@ -17,3 +17,11 @@ img/devices/small/videocard.png
 
 img/devices/big/videocard.png
 
+Libraries:
+
+odict.py
+Copyright (C) 2005 Nicola Larosa, Michael Foord
+python library to manage ordered dictionaries
+licensed under the terms of the BSD license
+
+
