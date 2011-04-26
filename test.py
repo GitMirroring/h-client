@@ -23,7 +23,7 @@ client.setNode('http://h-source/')
 client.createDevices()
 #client.request.perform('download/all/it')
 #print client.request.url
-client.sync()
+#client.sync()
 
 #for key,dev in client.devices.iteritems():
 	#print key

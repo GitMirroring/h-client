@@ -23,5 +23,6 @@ odict.py
 Copyright (C) 2005 Nicola Larosa, Michael Foord
 python library to manage ordered dictionaries
 licensed under the terms of the BSD license
-
+E-mail: nico AT tekNico DOT net, fuzzyman AT voidspace DOT org DOT uk
+Documentation at http://www.voidspace.org.uk/python/odict.html
 
