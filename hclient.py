@@ -679,10 +679,14 @@ class hclient:
 		self.treestore = gtk.TreeStore(str,str,int,gtk.gdk.Pixbuf,int)
 
 		pci = self.treestore.append(None, ["Your PCI Devices","",800,gtk.gdk.pixbuf_new_from_file('img/title_png.png'),4])
+		usb = self.treestore.append(None, ["Your USB Devices","",800,gtk.gdk.pixbuf_new_from_file('img/title_png.png'),4])
 		for key,dev in self.client.devices.iteritems():
 
 			if key[0] == 'p':
 				self.treestore.append(pci, [dev[0].getType(),key,400,gtk.gdk.pixbuf_new_from_file('img/devices/small/'+dev[0].getIcon()),4])
+
+			if key[0] == 'u':
+				self.treestore.append(usb, [dev[0].getType(),key,400,gtk.gdk.pixbuf_new_from_file('img/devices/small/'+dev[0].getIcon()),4])
 
 		selection = self.tree.get_selection()
 		selection.connect('changed', self.setCurrentDevice)

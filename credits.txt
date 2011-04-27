@@ -5,11 +5,12 @@ icons taken from the H2O Icon Theme 0.0.5 (http://kde-look.org/content/show.php/
 img/devices/small/unknown.png
 img/devices/small/soundcard.png
 img/devices/small/wifi.png
+img/devices/small/printer.png
 
 img/devices/big/unknown.png
 img/devices/big/soundcard.png
 img/devices/big/wifi.png
-
+img/devices/big/printer.png
 
 icons taken from the Crystal Projects icons (http://www.everaldo.com/crystal/?action=downloads), licensed under the LGPL license
 
