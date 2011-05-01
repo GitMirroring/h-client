@@ -312,6 +312,18 @@ class Printer(Device):
 		super(Printer, self).setPost()
 		self._post['compatibility'] = self._howItWorks
 		self._post['subtype'] = self._subtype
+
+class Unknown(Device):
+
+	def __init__(self):
+		super(Unknown, self).__init__()
+		self._type = 'unknown'
+		self._howItWorks = 'no'
+		self._interfaces = ['not-specified']
+		self._icon = 'unknown.png'
+
+	def setPost(self):
+		super(Unknown, self).setPost()
 		
 #class to carry out http requests by means of pycurl
 class Mycurl:
