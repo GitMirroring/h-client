@@ -88,21 +88,32 @@ class hclient:
 				self.setEntries()
 
 				#make sensitive the apply button
-				self.applyButton.set_sensitive(True)
-				self.resetButton.set_sensitive(True)
-				self.submitButton.set_sensitive(True)
+				if self.currentDevice.getType() != 'unknown':
+					self.enableButtons()
+				else:
+					self.disableButtons()
 
 				self.setDeviceInfoLabel()
 
 			else:
 				#make non sensitive the apply button
-				self.applyButton.set_sensitive(False)
-				self.resetButton.set_sensitive(False)
-				self.submitButton.set_sensitive(False)
+				self.disableButtons()
 				self.currentDevice = None
 				self.currentDeviceCode = None
 
 				#self.updateStatus()
+
+	#enable the bottom buttons
+	def enableButtons(self):
+		self.applyButton.set_sensitive(True)
+		self.resetButton.set_sensitive(True)
+		self.submitButton.set_sensitive(True)
+
+	#disable the bottom buttons
+	def disableButtons(self):
+		self.applyButton.set_sensitive(False)
+		self.resetButton.set_sensitive(False)
+		self.submitButton.set_sensitive(False)
 
 	#set the top label
 	def setDeviceInfoLabel(self):
@@ -590,8 +601,9 @@ class hclient:
 	def delete_event_login(self, widget, event, data=None):
 		self._submitFlag = False
 		return False
-		
-	
+
+
+
 	def delete_event(self, widget, event, data=None):
 		gtk.main_quit()
 		return False
@@ -706,12 +718,14 @@ class hclient:
 			if key[0] == 'u':
 				self.treestore.append(usb, [dev[0].getType(),key,400,gtk.gdk.pixbuf_new_from_file('img/devices/small/'+dev[0].getIcon()),4])
 
+		self.tree.set_model(self.treestore)
+
 		selection = self.tree.get_selection()
 		selection.connect('changed', self.setCurrentDevice)
 
 
 		self.tree.append_column(self.devices)
-		self.tree.set_model(self.treestore)
+		
 
 		treesw = gtk.ScrolledWindow()
 		treesw.set_size_request(110,401)
@@ -965,8 +979,6 @@ class hclient:
 		self.bottomWindow.show_all()
 		self.leftWindow.show()
 		self.window.show()
-		self.synchronize(None)
-		self.updateStatus()
 
 		#select the first device
 		self.tree.get_selection().select_path(0)
@@ -976,6 +988,9 @@ class hclient:
 			path = ts.get_path(next)
 			self.tree.get_selection().select_path(path)
 
+		self.synchronize(None)
+		self.updateStatus()
+		
 		#self.logoutButton.hide()
 		
 def main():
