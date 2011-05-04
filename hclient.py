@@ -635,7 +635,8 @@ class hclient:
 
 	def delete_event(self, widget, event, data=None):
 		self.client.logout()
-		os.system('rm -f tmp/cookie')
+		os.system('rm -f tmp/cookies.txt')
+		os.system('rm -f tmp/temp')
 		gtk.main_quit()
 		return False
 
