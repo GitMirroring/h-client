@@ -739,9 +739,9 @@ class hclient:
 		
 
 		treesw = gtk.ScrolledWindow()
-		treesw.set_size_request(110,401)
+		treesw.set_size_request(140,401)
 		treesw.set_shadow_type(gtk.SHADOW_ETCHED_IN)
-		treesw.set_policy(gtk.POLICY_NEVER, gtk.POLICY_AUTOMATIC)
+		treesw.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_AUTOMATIC)
 		treesw.add(self.tree)
 
 		self.leftWindow.set_border_width(5)
