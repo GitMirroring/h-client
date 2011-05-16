@@ -668,7 +668,7 @@ class hclient:
 		self._submitFlag = False
 
 		#start the client object
-		self.client = Client('h-source')
+		self.client = Client('www.sandbox.h-node.com')
 		self.client.createDevices()
 		
 		# Create the main window
@@ -827,7 +827,7 @@ class hclient:
 
 		### other names
 		#other names label
-		self.otherNamesLabel = gtk.Label("Possible other names of the device:\n( <i>write a name per row</i> )")
+		self.otherNamesLabel = gtk.Label("Possible other names of the device:\n( <i>write one name per row</i> )")
 		self.otherNamesLabel.set_use_markup(True)
 		self.otherNamesLabel.set_alignment(0.76,0.5)
 		self.otherNamesLabel.set_justify(gtk.JUSTIFY_RIGHT)
