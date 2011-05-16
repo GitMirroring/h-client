@@ -97,7 +97,7 @@ class Device(object):
 
 	def setPost(self):
 		self._post['model'] = self._model
-		self._post['other_names'] = self._otherNames
+		self._post['other_names'] = self._otherNames.replace("\n","\r\n")
 		self._post['kernel'] = self._kernel
 		self._post['distribution'] = self.createDistroEntry()
 		self._post['comm_year'] = self._year
