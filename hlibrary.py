@@ -546,6 +546,7 @@ class Client:
 			('gnewsense_2_3','gNewSense 2.3 Deltah'),
 			('gnewsense_3_0','gNewSense 3.0 Metad'),
 			('musix_2_0','Musix GNU+Linux 2.0 R0'),
+			('parabola','Parabola GNU/Linux'),
 			('trisquel_3_5','Trisquel 3.5 Awen'),
 			('trisquel_4_0','Trisquel 4.0 Taranis'),
 			('trisquel_4_5','Trisquel 4.5 Slaine'),
