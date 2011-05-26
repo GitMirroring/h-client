@@ -503,14 +503,14 @@ class hclient:
 		table.attach(self.passwordEntry, 1, 2, 1, 2)
 
 		### create new account
-		label = gtk.Label("<a href='http://"+self.client.getNode()+"/users/add/en'>Create new account</a>")
+		label = gtk.Label("<a href='http://"+self.client.getNode()+"users/add/en'>Create new account</a>")
 		label.set_use_markup(True)
 		label.set_alignment(0.98,0.5)
 		#add the label
 		table.attach(label, 0, 2, 2, 3)
 
 		### request new password
-		label = gtk.Label("<a href='http://"+self.client.getNode()+"/users/forgot/en'>Request new password</a>")
+		label = gtk.Label("<a href='http://"+self.client.getNode()+"users/forgot/en'>Request new password</a>")
 		label.set_use_markup(True)
 		label.set_alignment(0.98,0.5)
 		#add the label

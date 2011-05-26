@@ -32,15 +32,34 @@ client.createDevices()
 	#print dev[0].getYear()
 	#print dev[3]
 	#print dev[0].getHowItWorks()
-	#print dev[0].getDescription()+"\n"+"\n"
+	#print dev[0].getDescription()
+	#print dev[0].getIcon()
+	##dev[0].addDistribution('taranis')
+	##dev[0].addDistribution('metad')
+	##dev[0].addDistribution('gingo')
+	##dev[0].addDistribution('taranis')
+	#print dev[0].getDistributions()
+	##print dev[0].userDistribution()
+
+client.changeType('u_0846:4260','wifi')
+
+
+for key,dev in client.devices.iteritems():
+	print key
+	print dev[0].getModel()
+	print dev[0].getType()
+	print dev[0].getDistributions()
+	print dev[0].getYear()
+	print dev[3]
+	print dev[0].getHowItWorks()
+	print dev[0].getDescription()
+	print dev[0].getIcon()
 	#dev[0].addDistribution('taranis')
 	#dev[0].addDistribution('metad')
 	#dev[0].addDistribution('gingo')
 	#dev[0].addDistribution('taranis')
-	#print dev[0].getDistributions()
+	print dev[0].getDistributions()
 	#print dev[0].userDistribution()
-	
-
 #client.login('','')
 ##print client.isLogged()
 #client.submit()
