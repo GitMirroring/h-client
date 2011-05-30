@@ -569,6 +569,14 @@ class Client:
 		)
 		
 
+	#get the list of types
+	def getTypes(self):
+		types = []
+		for Class,struct in self._types.iteritems():
+			if struct['type'] not in types:
+				types.append(struct['type'])
+		return types
+
 	#check if a distro code is allowed or not
 	def distroIsAllowed(self,distroCode):
 		allowedDistroCodes = self.allowedDistros.keys()
