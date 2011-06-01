@@ -156,6 +156,12 @@ class hclient:
 			#set the description entry
 			self.setDescriptionEntry()
 
+	#change the type of a device
+	def changeType(self,widget):
+		Type = self.getActive(self.typeCombo)
+		if self.currentDevice.getType() != Type:
+			self.client.changeType(self.currentDeviceCode,Type)
+			self.setDeviceTree()
 
 	#set the subtype entry (in the case pf printers)
 	def setTypeEntry(self):
@@ -357,7 +363,7 @@ class hclient:
 
 
 	#window containing the list of allowed distribusions
-	def openDistroHelperWindow(self,widget,data,a = None,b = None):
+	def openDistroHelperWindow(self,widget,data):
 		
 		#used to temporarily save the list of distributions from the distribution entry or from the distribution checkButtons
 		self._tempDistributions = []
@@ -868,6 +874,7 @@ class hclient:
 		
 		#add the combo to the table
 		self.rightTable.attach(self.typeCombo, 1, 2, 0, 1)
+		self.typeCombo.connect("changed", self.changeType)
 		
 		### model
 		#model name label
