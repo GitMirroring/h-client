@@ -161,6 +161,7 @@ class Device(object):
 		else:
 			self._status = False
 			self.errors.append('tmp folder not writable')
+			return ''
 
 	def getSubtype(self):
 		return self._subtype
