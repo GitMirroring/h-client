@@ -788,6 +788,24 @@ class Client:
 												dev.setModel(pr.group(1).lstrip("\t"))
 
 												dev.setKernel(self.getKernel())
+												row = f.readline().rstrip("\n")
+												if row:
+													rv = re.match('Rev\:[\s]*(.*)',row,re.I)
+													if not rv:
+														row = f.readline().rstrip("\n")
+														if row:
+															rv = re.match('Rev\:[\s]*(.*)',row,re.I)
+															if not rv:
+																row = f.readline().rstrip("\n")
+																if row:
+																	rv = re.match('Rev\:[\s]*(.*)',row,re.I)
+																	if rv:
+																		dev.setModel(dev.getModel()+" (rev "+rv.group(1)+")")
+															else:
+																dev.setModel(dev.getModel()+" (rev "+rv.group(1)+")")
+													else:
+														dev.setModel(dev.getModel()+" (rev "+rv.group(1)+")")
+														
 												
 												self.devices['p_' + dev.getVendorId() + ':' + dev.getProductId()] = [dev,cl.group(2),'insert','0']
 												
