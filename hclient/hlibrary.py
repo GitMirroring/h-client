@@ -25,7 +25,11 @@ import urllib
 import htmlentitydefs
 from xml.dom import minidom
 from odict import *
+import tempfile
 
+
+# TODO: remove the directory on exit
+_TMP_DIR = tempfile.mkdtemp()
 
 
 class Device(object):
@@ -152,11 +156,11 @@ class Device(object):
 
 	#get the h-source distro code of the user
 	def userDistribution(self):
-		if not os.system('cat /etc/*-release | grep CODENAME > tmp/distro'):
-			f = open('tmp/distro','r')
+		if not os.system('cat /etc/*-release | grep CODENAME > %s/distro' % _TMP_DIR):
+			f = open(_TMP_DIR + '/distro','r')
 			row = f.readline().rstrip("\n").lower()
 			f.close();
-			os.system('rm -f tmp/distro')
+			os.system('rm -f %s/distro' % _TMP_DIR)
 			return self.getDistroCode(row)
 		else:
 			self._status = False
@@ -455,8 +459,8 @@ class Mycurl:
 		self.contents = ''
 		c = pycurl.Curl()
 		c.setopt(c.URL, self.url)
-		c.setopt(pycurl.COOKIEFILE, 'tmp/cookies.txt')
-		c.setopt(pycurl.COOKIEJAR, 'tmp/cookies.txt')
+		c.setopt(pycurl.COOKIEFILE, _TMP_DIR + '/cookies.txt')
+		c.setopt(pycurl.COOKIEJAR, _TMP_DIR + '/cookies.txt')
 		if self._post != None:
 			c.setopt(c.POSTFIELDS, urllib.urlencode(self._post))
 		c.setopt(c.WRITEFUNCTION, self.body_callback)
@@ -660,11 +664,11 @@ class Client:
 
 	#get the kernel version
 	def getKernel(self):
-		if not os.system('uname -r > tmp/kernel'):
-			f = open('tmp/kernel','r')
+		if not os.system('uname -r > %s/kernel' % _TMP_DIR):
+			f = open(_TMP_DIR + '/kernel','r')
 			row = f.readline().replace("\n","")
 			f.close();
-			os.system('rm -f tmp/kernel')
+			os.system('rm -f %s/kernel' % _TMP_DIR)
 			return row
 		else:
 			self._status = False
@@ -753,8 +757,8 @@ class Client:
 	
 	def createDevices(self):
 		#parse the poutput of the lspci command
-		if not os.system('lspci -vmmnn > tmp/temp'):
-			f = open('tmp/temp','r')
+		if not os.system('lspci -vmmnn > %s/temp' % _TMP_DIR):
+			f = open(_TMP_DIR + '/temp','r')
 
 			while 1:
 				row = f.readline()
@@ -823,8 +827,8 @@ class Client:
 
 			
 		#parse the output of the lsusb command
-		if not os.system('lsusb -v > tmp/temp'):
-			f = open('tmp/temp','r')
+		if not os.system('lsusb -v > %s/temp' % _TMP_DIR):
+			f = open(_TMP_DIR + '/temp','r')
 
 			deviceDict = {}
 
