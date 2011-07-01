@@ -669,6 +669,7 @@ class Client:
 		else:
 			self._status = False
 			self.errors.append('tmp folder not writable')
+			return ''
 
 	#log in 
 	def login(self, username, password):
