@@ -22,6 +22,13 @@ import gtk
 
 from hlibrary import *
 
+
+def get_img_path(name):
+        """"Return path to image resource file of specified name."""
+        # In future pkg_resources will be used for it.
+        return "hclient/img/" + name
+
+
 class hclient:
 
 	#the device that has to be displaced in the right window
@@ -122,7 +129,7 @@ class hclient:
 	#set the top label
 	def setDeviceInfoLabel(self):
 		if self.currentDeviceCode != None:
-			self.bigIcon.set_from_file("img/devices/big/"+self.currentDevice.getIcon())
+			self.bigIcon.set_from_file(get_img_path("devices/big/"+self.currentDevice.getIcon()))
 			if self.client.devices[self.currentDeviceCode][2] == 'insert':
 				self.deviceInfoLabel.set_markup("this device is not present in the server database,\n would you like to <b>insert</b> it?")
 			else:
@@ -371,7 +378,7 @@ class hclient:
 		self.distroHelperWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
 		self.distroHelperWindow.set_title("choose the distribution")
 		self.distroHelperWindow.set_position(gtk.WIN_POS_CENTER)
-		self.distroHelperWindow.set_icon_from_file("img/icon.png")
+		self.distroHelperWindow.set_icon_from_file(get_img_path("icon.png"))
 		self.distroHelperWindow.set_size_request(300, -1)
 		self.distroHelperWindow.set_transient_for(self.window)
 		self.distroHelperWindow.set_modal(True)
@@ -416,7 +423,7 @@ class hclient:
 			self.licenseNoticeWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
 			self.licenseNoticeWindow.set_title("license notice")
 			self.licenseNoticeWindow.set_position(gtk.WIN_POS_CENTER)
-			self.licenseNoticeWindow.set_icon_from_file("img/icon.png")
+			self.licenseNoticeWindow.set_icon_from_file(get_img_path("icon.png"))
 			self.licenseNoticeWindow.set_size_request(300, -1)
 			self.licenseNoticeWindow.set_transient_for(self.window)
 			self.licenseNoticeWindow.set_modal(True)
@@ -474,7 +481,7 @@ class hclient:
 		self.loginWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
 		self.loginWindow.set_title("login")
 		self.loginWindow.set_position(gtk.WIN_POS_CENTER)
-		self.loginWindow.set_icon_from_file("img/icon.png")
+		self.loginWindow.set_icon_from_file(get_img_path("icon.png"))
 		self.loginWindow.set_size_request(300, -1)
 		self.loginWindow.set_transient_for(self.window)
 		self.loginWindow.set_modal(True)
@@ -553,7 +560,7 @@ class hclient:
 		self.prefWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
 		self.prefWindow.set_title("preferences")
 		self.prefWindow.set_position(gtk.WIN_POS_CENTER)
-		self.prefWindow.set_icon_from_file("img/icon.png")
+		self.prefWindow.set_icon_from_file(get_img_path("icon.png"))
 		self.prefWindow.set_size_request(300, -1)
 		self.prefWindow.set_transient_for(self.window)
 		self.prefWindow.set_modal(True)
@@ -657,15 +664,15 @@ class hclient:
 			
 		self.treestore = gtk.TreeStore(str,str,int,gtk.gdk.Pixbuf,int)
 
-		pci = self.treestore.append(None, ["Your PCI Devices","",800,gtk.gdk.pixbuf_new_from_file('img/title_png.png'),4])
-		usb = self.treestore.append(None, ["Your USB Devices","",800,gtk.gdk.pixbuf_new_from_file('img/title_png.png'),4])
+		pci = self.treestore.append(None, ["Your PCI Devices","",800,gtk.gdk.pixbuf_new_from_file(get_img_path('title_png.png')),4])
+		usb = self.treestore.append(None, ["Your USB Devices","",800,gtk.gdk.pixbuf_new_from_file(get_img_path('title_png.png')),4])
 		for key,dev in self.client.devices.iteritems():
 
 			if key[0] == 'p':
-				self.treestore.append(pci, [dev[0].getType(),key,400,gtk.gdk.pixbuf_new_from_file('img/devices/small/'+dev[0].getIcon()),4])
+				self.treestore.append(pci, [dev[0].getType(),key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].getIcon())),4])
 
 			if key[0] == 'u':
-				self.treestore.append(usb, [dev[0].getType(),key,400,gtk.gdk.pixbuf_new_from_file('img/devices/small/'+dev[0].getIcon()),4])
+				self.treestore.append(usb, [dev[0].getType(),key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].getIcon())),4])
 
 		self.tree.set_model(self.treestore)
 
@@ -708,7 +715,7 @@ class hclient:
 
 		self.window.set_title("h-client")
 
-		self.window.set_icon_from_file("img/icon.png")
+		self.window.set_icon_from_file(get_img_path("icon.png"))
 		self.window.set_size_request(700, -1)
 		self.window.set_position(gtk.WIN_POS_CENTER)
 		
@@ -833,7 +840,7 @@ class hclient:
 		#top image
 		self.tihbox = gtk.HBox(False, 0)
 		self.bigIcon = gtk.Image()
-		self.bigIcon.set_from_file("img/devices/big/unknown.png")
+		self.bigIcon.set_from_file(get_img_path("devices/big/unknown.png"))
 		self.tihbox.pack_end(self.bigIcon, False, True, 0)
 		
 		self.deviceInfoLabel = gtk.Label("")
