@@ -11,8 +11,9 @@ h-client, a client for an h-source server (such as http://www.h-node.com)
 * PycURL
 * PyGTK
 
-== Use the client ==
+If PycURL is not found, setup.py will install it.
 
+== Installation ==
 
 Extract the tarball inside a folder of your filesystem.
 
@@ -20,10 +21,23 @@ Move to the just extracted folder.
 
 Type the following command:
 
-python -m hclient.hclient
+python ./setup.py install --user
 
 On Parabola GNU/Linux and other systems where python is Python 3, use
 the python2 command instead.
+
+Instead of the --user option installing to ~/.local, you may use
+--prefix to specify different path prefix to use.
+
+== Use the client ==
+
+Type the following command:
+
+~/.local/bin/h-client
+
+or add the directory to PATH (e.g. by adding "export
+PATH=~/.local/bin:$PATH" to ~/.bashrc) and type "h-client".
+
 
 
 h-client, a client for an h-source server (such as http://www.h-node.com)

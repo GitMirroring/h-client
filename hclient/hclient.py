@@ -19,14 +19,14 @@
 import pygtk
 pygtk.require('2.0')
 import gtk
+import pkg_resources
 
 from hlibrary import *
 
 
 def get_img_path(name):
         """"Return path to image resource file of specified name."""
-        # In future pkg_resources will be used for it.
-        return "hclient/img/" + name
+        return pkg_resources.resource_filename("hclient.img", name)
 
 
 class hclient:
@@ -1124,8 +1124,8 @@ class hclient:
 		#self.logoutButton.hide()
 		
 def main():
+	Client = hclient()
 	gtk.main()
 
 if __name__ == "__main__":
-	Client = hclient()
 	main()
