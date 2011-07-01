@@ -6,17 +6,11 @@ h-client, a client for an h-source server (such as http://www.h-node.com)
 
 == Requirements ==
 
-python
+* a free GNU/Linux distribution
+* Python 2.6 or 2.7 (3.x not supported yet)
+* PycURL
+* PyGTK
 
-make sure you have the following python modules installed:
-
-	pycurl
-	urllib
-	htmlentitydefs
-	xml.dom
-	pygtk
-
-	
 == Use the client ==
 
 
