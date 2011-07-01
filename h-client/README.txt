@@ -20,8 +20,10 @@ Move to the just extracted folder.
 
 Type the following command:
 
-python hclient.py
+python -m hclient.hclient
 
+On Parabola GNU/Linux and other systems where python is Python 3, use
+the python2 command instead.
 
 
 h-client, a client for an h-source server (such as http://www.h-node.com)
