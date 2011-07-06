@@ -144,15 +144,15 @@ class Device(object):
 		self._post['description'] = self._description.replace("\n","\r\n")
 		self._post['driver'] = self._driver
 		
-	#replace the HTML entitites with utf-8 characters
 	def htmlentitiesDecode(self,string):
+		"""Replace HTML entities with UTF-8 characters."""
 		for entity,code in htmlentitydefs.name2codepoint.iteritems():
 			string = string.replace("&"+entity+";",unichr(code))
 			string = string.replace("&#039;","'")
 		return string.encode('utf-8')
 
-	#create the distribution entry
 	def createDistroEntry(self):
+		"""Create the distribution entry."""
 		cleanDistros = []
 		for distro in self._distributions:
 			cleanDistros.append(distro.lstrip().rstrip())
@@ -169,13 +169,14 @@ class Device(object):
 				dis = dis[3:]
 		return dis
 
-	#add a distribution
 	def addDistribution(self,distroName):
+		"""Add a distribution."""
 		self._distributions.append(distroName)
 
-	#add many distributions
-	#distroList: comma separated list of distros (type: string)
 	def addDistributions(self,distroList):
+		"""Add many distributions.
+
+		distroList: comma separated list of distros (type: string)."""
 		distros = distroList.split(',')
 		for distro in distros:
 			self.addDistribution(distro)
@@ -435,13 +436,15 @@ class Unknown(Device):
 	def setPost(self):
 		super(Unknown, self).setPost()
 		
-#class to carry out http requests by means of pycurl
+
 class Mycurl:
+
+	"""A class to carry out HTTP requests using PycURL."""
 
 	_post = None
 
-	#set the domain
 	def __init__(self,domain):
+		"""Set the domain."""
 		self.contents = ''
 		self.setDomain(domain)
 
@@ -464,9 +467,8 @@ class Mycurl:
 	def body_callback(self, buf):
 		self.contents = self.contents + buf
 
-	#perform the HTTP request
 	def perform(self,requestUri = ''):
-
+		"""Perform the HTTP request."""
 		self.url = self.domain + requestUri;
 		#print self.url
 		self.contents = ''
@@ -587,16 +589,16 @@ class Client:
 		)
 		
 
-	#get the list of types
 	def getTypes(self):
+		"""Return the list of types."""
 		types = []
 		for Class,struct in self._types.iteritems():
 			if struct['type'] not in types:
 				types.append(struct['type'])
 		return types
 
-	#check if a distro code is allowed or not
 	def distroIsAllowed(self,distroCode):
+		"""Check if a distro code is allowed or not."""
 		allowedDistroCodes = self.allowedDistros.keys()
 		if distroCode in allowedDistroCodes:
 			return True
@@ -608,22 +610,22 @@ class Client:
 	def setNode(self,domain):
 		self.request.setDomain(domain)
 	
-	#get the type from the Class id
 	def getType(self, Class):
+		"""Get the type from the Class id."""
 		Classes = self._types.keys()
 		if Class in Classes:
 			return self._types[Class]['type']
 		return None
 
-	#get the controller from the Class id
 	def getController(self, Class):
+		"""Get the controller from the Class id."""
 		Classes = self._types.keys()
 		if Class in Classes:
 			return self._types[Class]['controller']
 		return None
 
-	#return a device object
 	def getObject(self,Class):
+		"""Return a device object."""
 		if Class == '0403':
 			return Soundcard()
 		elif Class == '0280':
@@ -669,20 +671,21 @@ class Client:
 		else:
 			return None
 
-	#get the class from the type
 	def getClassFromType(self,Type):
+		"""Return the class from the type."""
 		for Class,struct in self._types.iteritems():
 			if struct['type'] == Type:
 				return Class
 
 	#get the kernel version
 	def getKernel(self):
+		"""Return the kernel version."""
 		process = subprocess.Popen(("uname", "-r"), stdout=subprocess.PIPE)
 		output = process.communicate()[0]
 		return output.replace("\n", "")
 
-	#log in 
 	def login(self, username, password):
+		"""Log in."""
 		self.request.setPost({'username' : username, 'password' : password})
 		result = self.request.perform('users/login/en')
 		self.request.setPost(None)
@@ -696,8 +699,8 @@ class Client:
 
 		return False
 		
-	#log out
 	def logout(self):
+		"""Log out."""
 		result = self.request.perform('users/logout/en')
 
 		if result:
@@ -706,8 +709,8 @@ class Client:
 			self.errors.append("unable to connect to server")
 			return False
 
-	#get info about the user logged
 	def getUserInfo(self):
+		"""Return info about the user logged."""
 		result = self.request.perform('client/userinfo/en')
 
 		if result:
@@ -732,8 +735,8 @@ class Client:
 			self.errors.append("unable to connect to server")
 			return False
 
-	#return True if the user is logged, else return False
 	def isLogged(self):
+		"""Return True if the user is logged, else return False."""
 		info = self.getUserInfo()
 
 		if info != False:
@@ -742,8 +745,8 @@ class Client:
 
 		return False
 
-	#return the license info
 	def getLicenseNotice(self):
+		"""Return the license info."""
 		result = self.request.perform("client/licenseinfo/en");
 		if result:
 			xmldoc = minidom.parseString(self.request.contents)
@@ -926,10 +929,12 @@ class Client:
 		else:
 			self.errors.append('tmp folder not writable')
 
-	#change the type of a device
-	#deviceCode: the code of the device
-	#nType: the new type of the device
 	def changeType(self,deviceCode,nType):
+		"""Change the type of a device.
+
+		deviceCode: the code of the device
+		nType: the new type of the device
+		"""
 		dev = self.getObjectFromType(nType)
 
 		if dev != None:
@@ -952,9 +957,8 @@ class Client:
 			self.devices[deviceCode][1] = Class
 		
 
-	#syncronize with the xml database
 	def sync(self):
-
+		"""Synchronize with the XML database."""
 		#perform an http request
 		self.request.contents = ''
 
