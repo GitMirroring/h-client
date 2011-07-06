@@ -16,12 +16,17 @@
 # You should have received a copy of the GNU General Public License
 # along with h-client.  If not, see <http://www.gnu.org/licenses/>.
 
+
+from __future__ import absolute_import
+
+import os
+
 import pygtk
 pygtk.require('2.0')
 import gtk
 import pkg_resources
 
-from hlibrary import *
+from hclient.hlibrary import Client
 
 
 def get_img_path(name):
@@ -1125,6 +1130,9 @@ class hclient:
 		
 def main():
 	Client = hclient()
+	# Avoid pyflakes unused variable warning, since hclient
+	# constructor has side effects.
+	assert Client is not None
 	gtk.main()
 
 if __name__ == "__main__":

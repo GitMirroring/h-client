@@ -16,16 +16,19 @@
 # You should have received a copy of the GNU General Public License
 # along with h-client.  If not, see <http://www.gnu.org/licenses/>.
 
+
+from __future__ import absolute_import
+
 import os
-import string
 import re
-import sys
-import pycurl
 import urllib
 import htmlentitydefs
 from xml.dom import minidom
-from odict import *
 import tempfile
+
+import pycurl
+
+from hclient.odict import OrderedDict
 
 
 # TODO: remove the directory on exit
