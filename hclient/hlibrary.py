@@ -25,6 +25,7 @@ import urllib
 import htmlentitydefs
 from xml.dom import minidom
 import tempfile
+import subprocess
 
 import pycurl
 
@@ -667,16 +668,9 @@ class Client:
 
 	#get the kernel version
 	def getKernel(self):
-		if not os.system('uname -r > %s/kernel' % _TMP_DIR):
-			f = open(_TMP_DIR + '/kernel','r')
-			row = f.readline().replace("\n","")
-			f.close();
-			os.system('rm -f %s/kernel' % _TMP_DIR)
-			return row
-		else:
-			self._status = False
-			self.errors.append('tmp folder not writable')
-			return ''
+		process = subprocess.Popen(("uname", "-r"), stdout=subprocess.PIPE)
+		output = process.communicate()[0]
+		return output.replace("\n", "")
 
 	#log in 
 	def login(self, username, password):
