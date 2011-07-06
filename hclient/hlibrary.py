@@ -26,6 +26,7 @@ import htmlentitydefs
 from xml.dom import minidom
 import tempfile
 import subprocess
+import glob
 
 import pycurl
 
@@ -36,16 +37,45 @@ from hclient.odict import OrderedDict
 _TMP_DIR = tempfile.mkdtemp()
 
 
-class Device(object):
-
-	#from codename to h-source distro code
-	_distrosTable = {
+#: Mapping from codenames used by distros to h-source distro codes.
+DISTRO_CODENAMES = {
 		'deltah'			:	'gnewsense_2_3',
 		'metad'				:	'gnewsense_3_0',
 		'awen'				:	'trisquel_3_5',
 		'taranis'			:	'trisquel_4_0',
 		'slaine'			:	'trisquel_4_5'
 	}
+
+
+def getDistroCode(codenameString):
+	"""Return the h-source distro code from the codename."""
+	codenames = DISTRO_CODENAMES.keys()
+	for codename in codenames:
+		if codenameString.find(codename) != -1:
+			return DISTRO_CODENAMES[codename]
+	return ''
+
+
+def userDistribution():
+	"""Return h-source distro code of the user distro."""
+	# Parabola GNU/Linux doesn't have useful /etc/*-release, so
+	# instead check if the system uses its package manager with its
+	# mirror.
+	try:
+		with open("/etc/pacman.d/mirrorlist") as mirrors:
+			if mirrors.read().find("repo.parabolagnulinux.org") != -1:
+					return "parabola"
+	except IOError:
+		pass
+	for release in glob.glob("/etc/*-release"):
+		with open(release) as release_file:
+			for line in release_file:
+				if line.find("CODENAME") != -1:
+					return getDistroCode(line.rstrip("\n").lower())
+	return ""
+
+
+class Device(object):
 
 	#list of options for the howItWorks entry
 	_howItWorksOptions = ['yes','no']
@@ -92,7 +122,7 @@ class Device(object):
 		self._model = ''
 		self._otherNames = ''
 		self._kernel = ''
-		self._distributions = [self.userDistribution()]
+		self._distributions = [userDistribution()]
 		self._interface = 'not-specified'
 		self._year = 'not-specified'
 		self._vendorId = ''
@@ -120,14 +150,6 @@ class Device(object):
 			string = string.replace("&"+entity+";",unichr(code))
 			string = string.replace("&#039;","'")
 		return string.encode('utf-8')
-
-	#get the h-source distro code from the codename
-	def getDistroCode(self,codenameString):
-		codenames = self._distrosTable.keys()
-		for codename in codenames:
-			if codenameString.find(codename) != -1:
-				return self._distrosTable[codename]
-		return ''
 
 	#create the distribution entry
 	def createDistroEntry(self):
@@ -157,19 +179,6 @@ class Device(object):
 		distros = distroList.split(',')
 		for distro in distros:
 			self.addDistribution(distro)
-
-	#get the h-source distro code of the user
-	def userDistribution(self):
-		if not os.system('cat /etc/*-release | grep CODENAME > %s/distro' % _TMP_DIR):
-			f = open(_TMP_DIR + '/distro','r')
-			row = f.readline().rstrip("\n").lower()
-			f.close();
-			os.system('rm -f %s/distro' % _TMP_DIR)
-			return self.getDistroCode(row)
-		else:
-			self._status = False
-			self.errors.append('tmp folder not writable')
-			return ''
 
 	def getSubtype(self):
 		return self._subtype
