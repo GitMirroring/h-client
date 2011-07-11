@@ -514,6 +514,18 @@ class Client:
 			'type'		: 'videocard',
 			'controller': 'videocards'
 			},
+		'0400'	: 	{
+			'type'		: 'acquisition-card',
+			'controller': 'acquisitioncards'
+			},
+		'0401'	: 	{
+			'type'		: 'acquisition-card',
+			'controller': 'acquisitioncards'
+			},
+		'0480'	: 	{
+			'type'		: 'acquisition-card',
+			'controller': 'acquisitioncards'
+			},
 		'070100'	: 	{
 			'type'		: 'printer',
 			'controller': 'printers'
@@ -632,6 +644,8 @@ class Client:
 			return Wifi()
 		elif Class == '0300':
 			return Videocard()
+		elif Class == '0400' or Class == '0401' or Class == '0480':
+			return Acquisitioncard()
 		elif Class == '070100' or Class == '070101' or Class == '070102' or Class == '070103' or Class == '0701ff':
 			return Printer()
 		elif Class == '0e0100' or Class == 'ff0100':
@@ -664,6 +678,8 @@ class Client:
 			return Bluetooth()
 		elif Type == 'scanner':
 			return Scanner()
+		elif Type == 'acquisition-card':
+			return Acquisitioncard()
 		elif Type == 'fingerprint-reader':
 			return Fingerprintreader()
 		elif Type == '3G-card':
@@ -1076,14 +1092,18 @@ class Client:
 				self.request.setPost(post)
 				self.request.perform(url.encode('utf-8'))
 
-				#parse the response
-				xmldoc = minidom.parseString(self.request.contents)
-				response = xmldoc.getElementsByTagName("status")[0].childNodes[0].data.encode('utf-8')
+				try:
+					#parse the response
+					xmldoc = minidom.parseString(self.request.contents)
+					response = xmldoc.getElementsByTagName("status")[0].childNodes[0].data.encode('utf-8')
 
-				notice = xmldoc.getElementsByTagName("notice")[0].childNodes[1].data.encode('utf-8')
-				self.errors.append(notice.lstrip().rstrip())
-					
-				if response == 'executed':
-					return True
-				else:
+					notice = xmldoc.getElementsByTagName("notice")[0].childNodes[1].data.encode('utf-8')
+					self.errors.append(notice.lstrip().rstrip())
+
+					if response == 'executed':
+						return True
+					else:
+						return False
+				except:
+					self.errors.append("wrong request")
 					return False
