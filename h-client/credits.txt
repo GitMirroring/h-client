@@ -9,6 +9,7 @@ img/devices/small/printer.png
 img/devices/small/scanner.png
 img/devices/small/webcam.png
 img/devices/small/bluetooth.png
+img/devices/small/ethernet-card.png
 
 img/devices/big/unknown.png
 img/devices/big/soundcard.png
@@ -17,6 +18,7 @@ img/devices/big/printer.png
 img/devices/big/scanner.png
 img/devices/big/webcam.png
 img/devices/big/bluetooth.png
+img/devices/big/ethernet-card.png
 
 icons taken from the Crystal Projects icons (http://www.everaldo.com/crystal/?action=downloads), licensed under the LGPL license
 

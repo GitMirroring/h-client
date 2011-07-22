@@ -423,6 +423,19 @@ class Fingerprintreader(Device):
 	def setPost(self):
 		super(Fingerprintreader, self).setPost()
 		self._post['fingerprint_works'] = self._howItWorks
+
+class Ethernetcard(Device):
+
+	def __init__(self):
+		super(Ethernetcard, self).__init__()
+		self._type = 'ethernet-card'
+		self._howItWorks = 'no'
+		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
+		self._icon = 'ethernet-card.png'
+
+	def setPost(self):
+		super(Ethernetcard, self).setPost()
+		self._post['ethernet_card_works'] = self._howItWorks
 		
 class Unknown(Device):
 
@@ -510,6 +523,10 @@ class Client:
 			'type'		: 'wifi',
 			'controller': 'wifi'
 			},
+		'0200'	:	{
+			'type'		: 'ethernet-card',
+			'controller': 'ethernetcards'
+			},
 		'0300'	: 	{
 			'type'		: 'videocard',
 			'controller': 'videocards'
@@ -594,6 +611,7 @@ class Client:
 			('trisquel_3_5','Trisquel 3.5 Awen'),
 			('trisquel_4_0','Trisquel 4.0 Taranis'),
 			('trisquel_4_5','Trisquel 4.5 Slaine'),
+			('trisquel_5_0','Trisquel 5.0 Dagda'),
 			('ututo_xs_2009','UTUTO XS 2009'),
 			('ututo_xs_2010','UTUTO XS 2010'),
 			('venenux_0_8','VENENUX 0.8'),
@@ -642,6 +660,8 @@ class Client:
 			return Soundcard()
 		elif Class == '0280':
 			return Wifi()
+		elif Class == '0200':
+			return Ethernetcard()
 		elif Class == '0300':
 			return Videocard()
 		elif Class == '0400' or Class == '0401' or Class == '0480':
@@ -684,6 +704,8 @@ class Client:
 			return Fingerprintreader()
 		elif Type == '3G-card':
 			return Threegcard()
+		elif Type == 'ethernet-card':
+			return Ethernetcard()
 		else:
 			return None
 
