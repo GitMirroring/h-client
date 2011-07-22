@@ -35,7 +35,7 @@ from hclient.odict import OrderedDict
 
 # TODO: remove the directory on exit
 _TMP_DIR = tempfile.mkdtemp()
-
+print _TMP_DIR
 
 #: Mapping from codenames used by distros to h-source distro codes.
 DISTRO_CODENAMES = {
@@ -736,7 +736,11 @@ class Client:
 			self.errors.append("unable to connect to server")
 
 		return False
-		
+
+	def delete_temp_folder(self):
+		"""Delete the temporary folder."""
+		os.system('rm -fR %s' % _TMP_DIR)
+
 	def logout(self):
 		"""Log out."""
 		result = self.request.perform('users/logout/en')

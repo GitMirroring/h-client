@@ -55,6 +55,6 @@ setup(
         },
     install_requires=(
 #        "pygtk",  # tries to get an old version
-        #"pycurl"
+        "pycurl"
         ),
     )
