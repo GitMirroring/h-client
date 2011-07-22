@@ -170,9 +170,13 @@ class hclient:
 
 	#change the type of a device
 	def changeType(self,widget):
-		Type = self.getActive(self.typeCombo)
-		if self.currentDevice.getType() != Type:
-			self.client.changeType(self.currentDeviceCode,Type)
+		#print self.client.devices[self.currentDeviceCode][2]
+		if self.client.devices[self.currentDeviceCode][2] == "insert":
+			Type = self.getActive(self.typeCombo)
+			if self.currentDevice.getType() != Type:
+				self.client.changeType(self.currentDeviceCode,Type)
+				self.setDeviceTree()
+		else:
 			self.setDeviceTree()
 
 	#set the subtype entry (in the case pf printers)
@@ -701,8 +705,7 @@ class hclient:
 
 	def delete_event(self, widget, event, data=None):
 		self.client.logout()
-		os.system('rm -f tmp/cookies.txt')
-		os.system('rm -f tmp/temp')
+		self.client.delete_temp_folder()
 		gtk.main_quit()
 		return False
 
