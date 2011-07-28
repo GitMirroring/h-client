@@ -35,7 +35,7 @@ from hclient.odict import OrderedDict
 
 # TODO: remove the directory on exit
 _TMP_DIR = tempfile.mkdtemp()
-print _TMP_DIR
+
 
 #: Mapping from codenames used by distros to h-source distro codes.
 DISTRO_CODENAMES = {
