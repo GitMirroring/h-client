@@ -715,7 +715,7 @@ class hclient:
 		self._submitFlag = False
 
 		#start the client object
-		self.client = Client('www.sandbox.h-node.com')
+		self.client = Client('www.h-node.com')
 		self.client.createDevices()
 		
 		# Create the main window
