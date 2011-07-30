@@ -1,3 +1,6 @@
+Antonio Gallo
+	source code contributor
+
 Michał Masłowski:
 	source code contributor
 	

@@ -40,6 +40,16 @@ class hclient:
 	currentDevice = None
 	currentDeviceCode = None
 
+	def isInserting(self):
+		if self.client.devices[self.currentDeviceCode][2] == "insert":
+			return True
+		return False
+
+	def isUpdating(self):
+		if self.client.devices[self.currentDeviceCode][2] == "update":
+			return True
+		return False
+		
 	#get the active text from a combo
 	#combo: the gtk combo instance
 	#default: default value if the active index < 0
@@ -171,7 +181,7 @@ class hclient:
 	#change the type of a device
 	def changeType(self,widget):
 		#print self.client.devices[self.currentDeviceCode][2]
-		if self.client.devices[self.currentDeviceCode][2] == "insert":
+		if self.isInserting():
 			Type = self.getActive(self.typeCombo)
 			if self.currentDevice.getType() != Type:
 				self.client.changeType(self.currentDeviceCode,Type)
@@ -495,7 +505,7 @@ class hclient:
 		self.loginWindow.set_transient_for(self.window)
 		self.loginWindow.set_modal(True)
 
-		self.window.connect("delete_event", self.delete_event_login)
+		self.loginWindow.connect("delete_event", self.delete_event_login)
 		
 		#self.prefWindow.set_size_request(300, -1)
 
@@ -503,15 +513,24 @@ class hclient:
 
 		self.loginWindow.add(vbox)
 
+		ext_hbox = gtk.HBox(True, 0)
+
+		vbox.pack_start(ext_hbox, False, True, 0)
+
 		table = gtk.Table(4, 2, True)
 		table.set_border_width(10)
 
-		label = gtk.Label("<b>login to the server</b>")
+		label = gtk.Label("<b>Login to the server</b>")
 		label.set_use_markup(True)
 
-		vbox.pack_start(label, False, True, 0)
+		vbox_inner = gtk.VBox(False, 0)
+		vbox_inner_right = gtk.VBox(False, 0)
 		
-		vbox.pack_start(table, False, True, 0)
+		ext_hbox.pack_start(vbox_inner, False, True, 0)
+
+		vbox_inner.pack_start(label, False, True, 0)
+		
+		vbox_inner.pack_start(table, False, True, 0)
 		
 		### username
 		usernameLabel = gtk.Label("username:")
@@ -549,7 +568,6 @@ class hclient:
 		#add the label
 		table.attach(label, 0, 2, 3, 4)
 
-		
 		hbox = gtk.HBox(False, 0)
 		hbox.set_border_width(10)
 		applyButton = gtk.Button(stock=gtk.STOCK_APPLY)
@@ -558,7 +576,48 @@ class hclient:
 		closeButton.connect("clicked", self.closeLoginWindow)
 		hbox.pack_end(applyButton, False, True, 0)
 		hbox.pack_end(closeButton, False, True, 3)
-		vbox.pack_start(hbox, False, True, 0)
+		vbox_inner.pack_start(hbox, False, True, 0)
+
+		#right box - anonymous submission
+		label = gtk.Label("<b>Anonymous submission</b>")
+		label.set_use_markup(True)
+
+		vbox_inner_right.pack_start(label, False, True, 0)
+
+		#description input
+		sw = gtk.ScrolledWindow()
+		#sw.set_shadow_type(gtk.SHADOW_ETCHED_IN)
+		sw.set_policy(gtk.POLICY_NEVER, gtk.POLICY_NEVER)
+
+		noticeText = gtk.TextView()
+		#noticeText.set_decorated(False)
+		noticeText.set_editable(False)
+		#noticeText.modify_base(gtk.STATE_NORMAL, gtk.gdk.Color(50,100,150) )
+		noticeText.modify_base(gtk.STATE_NORMAL, gtk.gdk.color_parse("#a3a3a3") )
+
+		noticeText.set_wrap_mode(gtk.WRAP_CHAR)
+
+		textbuffer = gtk.TextBuffer(table=None)
+		textbuffer.set_text("If you do not have an account and you don't want to register you can submit your device information anyway (anonymous submission) but your contribution won't be published until an administrator approves it.")
+		noticeText.set_buffer(textbuffer)
+
+		sw.set_size_request(-1, 110)
+		
+		sw.add(noticeText)
+
+		vbox_inner_right.pack_start(sw, False, True, 10)
+
+		hbox = gtk.HBox(False, 0)
+		anonymousButton = gtk.Button("Submit anonymously")
+		anonymousButton.set_size_request(-1,33)
+		#applyButton.connect("clicked", self.login)
+		hbox.pack_end(anonymousButton, False, True, 0)
+		vbox_inner_right.pack_start(hbox, False, True, 00)
+		
+		#anonymous submission
+		if self._submitFlag and self.isInserting():
+			self.loginWindow.set_size_request(500, -1)
+			ext_hbox.pack_start(vbox_inner_right, False, True, 10)
 		
 		self.loginWindow.show_all()
 		
