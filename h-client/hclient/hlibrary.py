@@ -791,9 +791,13 @@ class Client:
 		"""Return the license info."""
 		result = self.request.perform("client/licenseinfo/en");
 		if result:
-			xmldoc = minidom.parseString(self.request.contents)
-			notice = xmldoc.getElementsByTagName("license_info")[0].childNodes[0].data.encode('utf-8')
-			return notice
+			try:
+				xmldoc = minidom.parseString(self.request.contents)
+				notice = xmldoc.getElementsByTagName("license_info")[0].childNodes[0].data.encode('utf-8')
+				return notice
+			except:
+				self.errors.append("unable to connect to server")
+				return False
 		else:
 			self.errors.append("unable to connect to server")
 			return False

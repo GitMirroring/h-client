@@ -464,9 +464,9 @@ class hclient:
 			#noticeText.set_decorated(False)
 			noticeText.set_editable(False)
 			#noticeText.modify_base(gtk.STATE_NORMAL, gtk.gdk.Color(50,100,150) )
-			noticeText.modify_base(gtk.STATE_NORMAL, gtk.gdk.color_parse("#a3a3a3") )
+			noticeText.modify_base(gtk.STATE_NORMAL, self.licenseNoticeWindow.get_style().bg[gtk.STATE_NORMAL] )
 
-			noticeText.set_wrap_mode(gtk.WRAP_CHAR)
+			noticeText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
 
 			textbuffer = gtk.TextBuffer(table=None)
 			textbuffer.set_text(result)
@@ -593,9 +593,9 @@ class hclient:
 		#noticeText.set_decorated(False)
 		noticeText.set_editable(False)
 		#noticeText.modify_base(gtk.STATE_NORMAL, gtk.gdk.Color(50,100,150) )
-		noticeText.modify_base(gtk.STATE_NORMAL, gtk.gdk.color_parse("#a3a3a3") )
+		noticeText.modify_base(gtk.STATE_NORMAL, self.loginWindow.get_style().bg[gtk.STATE_NORMAL] )
 
-		noticeText.set_wrap_mode(gtk.WRAP_CHAR)
+		noticeText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
 
 		textbuffer = gtk.TextBuffer(table=None)
 		textbuffer.set_text("If you do not have an account and you don't want to register you can submit your device information anyway (anonymous submission) but your contribution won't be published until an administrator approves it.")
@@ -979,7 +979,7 @@ class hclient:
 
 		self.otherNamesText = gtk.TextView()
 		#self.otherNamesText.set_size_request(-1,60)
-		self.otherNamesText.set_wrap_mode(gtk.WRAP_CHAR)
+		self.otherNamesText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
 		self.otherNamesText.set_left_margin(5)
 		self.otherNamesText.set_right_margin(5)
 
@@ -1113,7 +1113,7 @@ class hclient:
 		sw.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_AUTOMATIC)
 		
 		self.descriptionText = gtk.TextView()
-		self.descriptionText.set_wrap_mode(gtk.WRAP_CHAR)
+		self.descriptionText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
 		self.descriptionText.set_left_margin(5)
 		self.descriptionText.set_right_margin(5)
 
