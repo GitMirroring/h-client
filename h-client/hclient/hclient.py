@@ -303,6 +303,16 @@ class hclient:
 	def closePref(self,widget):
 		self.prefWindow.destroy()
 
+	def submitAnonymously(self,widget):
+		"""submit anonymously to the server."""
+		self._submitFlag = False
+		self.loginWindow.destroy()
+		
+		if self.client.submit(self.currentDeviceCode):
+			self.synchronize(None)
+		else:
+			self.printErrors()
+
 	#login to the server
 	def login(self,widget):
 		self.client.login(self.usernameEntry.get_text(),self.passwordEntry.get_text())
@@ -610,9 +620,9 @@ class hclient:
 		hbox = gtk.HBox(False, 0)
 		anonymousButton = gtk.Button("Submit anonymously")
 		anonymousButton.set_size_request(-1,33)
-		#applyButton.connect("clicked", self.login)
+		anonymousButton.connect("clicked", self.submitAnonymously)
 		hbox.pack_end(anonymousButton, False, True, 0)
-		vbox_inner_right.pack_start(hbox, False, True, 00)
+		vbox_inner_right.pack_start(hbox, False, True, 0)
 		
 		#anonymous submission
 		if self._submitFlag and self.isInserting():
