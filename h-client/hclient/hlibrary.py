@@ -1035,58 +1035,61 @@ class Client:
 							code = device.getElementsByTagName("vendorid_productid")[0]
 							if code.hasChildNodes():
 								if code.childNodes[0].data == vendorid_productid:
-
-									if deviceType != dev[0].getType():
-										self.changeType(key,deviceType)
-										
-									modelName = device.getElementsByTagName("model_name")[0].childNodes[0].data.encode('utf-8')
-									interface = device.getElementsByTagName("interface")[0].childNodes[0].data.encode('utf-8')
-									distribution = device.getElementsByTagName("distribution")[0].childNodes[0].data.encode('utf-8')
-									idDevice = device.getElementsByTagName("id")[0].childNodes[0].data.encode('utf-8')
 									
-									if deviceType == 'printer' or deviceType == 'scanner':
-										works = device.getElementsByTagName("compatibility")[0].childNodes[0].data.encode('utf-8')
+									interface = device.getElementsByTagName("interface")[0].childNodes[0].data.encode('utf-8')
 
-										if deviceType == 'printer':
-											#set the subtype
-											subtype = device.getElementsByTagName("subtype")[0].childNodes[0].data.encode('utf-8')
-											dev[0].setSubtype(subtype)
-									else:
-										works = device.getElementsByTagName("it_works")[0].childNodes[0].data.encode('utf-8')
+									if (dev[0].getInterface() == interface and interface == 'USB') or (interface != 'USB' and dev[0].getInterface() != 'USB'):
 										
-									year = device.getElementsByTagName("year")[0].childNodes[0].data.encode('utf-8')
+										if deviceType != dev[0].getType():
+											self.changeType(key,deviceType)
 
-									if device.getElementsByTagName("other_names")[0].hasChildNodes():
-										other_names = device.getElementsByTagName("other_names")[0].childNodes[0].data.encode('utf-8')
-										dev[0].setOtherNames(other_names)
-									else:
-										dev[0].setOtherNames('')
-										
-									if device.getElementsByTagName("description")[0].hasChildNodes():
-										description = device.getElementsByTagName("description")[0].childNodes[0].data.encode('utf-8')
-										dev[0].setDescription(dev[0].htmlentitiesDecode(description))
-									else:
-										dev[0].setDescription('')
+										modelName = device.getElementsByTagName("model_name")[0].childNodes[0].data.encode('utf-8')
+										distribution = device.getElementsByTagName("distribution")[0].childNodes[0].data.encode('utf-8')
+										idDevice = device.getElementsByTagName("id")[0].childNodes[0].data.encode('utf-8')
 
-									if device.getElementsByTagName("kernel_libre")[0].hasChildNodes():
-										kernel_libre = device.getElementsByTagName("kernel_libre")[0].childNodes[0].data.encode('utf-8')
-										dev[0].setKernel(kernel_libre)
+										if deviceType == 'printer' or deviceType == 'scanner':
+											works = device.getElementsByTagName("compatibility")[0].childNodes[0].data.encode('utf-8')
 
-									if device.getElementsByTagName("driver")[0].hasChildNodes():
-										driver = device.getElementsByTagName("driver")[0].childNodes[0].data.encode('utf-8')
-										dev[0].setDriver(driver)
-									else:
-										dev[0].setDriver('')
+											if deviceType == 'printer':
+												#set the subtype
+												subtype = device.getElementsByTagName("subtype")[0].childNodes[0].data.encode('utf-8')
+												dev[0].setSubtype(subtype)
+										else:
+											works = device.getElementsByTagName("it_works")[0].childNodes[0].data.encode('utf-8')
 
-									#print modelName
-									dev[0].setModel(modelName)
-									dev[0].setInterface(interface)
-									dev[0].setDistributions([])
-									dev[0].addDistributions(distribution)
-									dev[0].setHowItWorks(works)
-									dev[0].setYear(year)
-									dev[2] = 'update'
-									dev[3] = idDevice
+										year = device.getElementsByTagName("year")[0].childNodes[0].data.encode('utf-8')
+
+										if device.getElementsByTagName("other_names")[0].hasChildNodes():
+											other_names = device.getElementsByTagName("other_names")[0].childNodes[0].data.encode('utf-8')
+											dev[0].setOtherNames(other_names)
+										else:
+											dev[0].setOtherNames('')
+
+										if device.getElementsByTagName("description")[0].hasChildNodes():
+											description = device.getElementsByTagName("description")[0].childNodes[0].data.encode('utf-8')
+											dev[0].setDescription(dev[0].htmlentitiesDecode(description))
+										else:
+											dev[0].setDescription('')
+
+										if device.getElementsByTagName("kernel_libre")[0].hasChildNodes():
+											kernel_libre = device.getElementsByTagName("kernel_libre")[0].childNodes[0].data.encode('utf-8')
+											dev[0].setKernel(kernel_libre)
+
+										if device.getElementsByTagName("driver")[0].hasChildNodes():
+											driver = device.getElementsByTagName("driver")[0].childNodes[0].data.encode('utf-8')
+											dev[0].setDriver(driver)
+										else:
+											dev[0].setDriver('')
+
+										#print modelName
+										dev[0].setModel(modelName)
+										dev[0].setInterface(interface)
+										dev[0].setDistributions([])
+										dev[0].addDistributions(distribution)
+										dev[0].setHowItWorks(works)
+										dev[0].setYear(year)
+										dev[2] = 'update'
+										dev[3] = idDevice
 				except:
 					self.errors.append("the server is not up-to-date: unable to parse the xml database")
 		else:
