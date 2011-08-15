@@ -809,6 +809,24 @@ class Client:
 		else:
 			return string
 	
+	def getDrivers(self):
+		"""Find the driver used by lspci and usb devices"""
+		for key,dev in self.devices.iteritems():
+			if key[0] == 'p':
+				vendorid_productid = key[2:]
+				lspci = subprocess.Popen(['lspci', '-nnk'], stdout=subprocess.PIPE,)
+
+				grep1 = subprocess.Popen(['grep', vendorid_productid, "-A", "2"], stdin=lspci.stdout, stdout=subprocess.PIPE,)
+
+				grep2 = subprocess.Popen(['grep', 'driver'], stdin=grep1.stdout, stdout=subprocess.PIPE,)
+
+				output = grep2.communicate()[0]
+				if output:
+					output = output.replace("\n","")
+					dr = re.match('(.*)\:\s*(.*)',output,re.I)
+					if dr:
+						dev[0].setDriver(dr.group(2))
+
 	
 	def createDevices(self):
 		#parse the poutput of the lspci command
@@ -975,6 +993,8 @@ class Client:
 		else:
 			self.errors.append('tmp folder not writable')
 
+		self.getDrivers()
+		
 	def changeType(self,deviceCode,nType):
 		"""Change the type of a device.
 
