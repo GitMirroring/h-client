@@ -25,7 +25,7 @@ from setuptools import setup, find_packages
 
 
 VERSION = "0.0"
-RELEASE = "0.0a0dev"
+RELEASE = "0.0a0"
 
 
 setup(
