@@ -8,6 +8,7 @@ h-client, a client for an h-source server (such as http://www.h-node.com)
 
 * a free GNU/Linux distribution
 * Python 2.6 or 2.7 (3.x not supported yet)
+* Distribute (packaged as python-distribute or python2-distribute)
 * PycURL
 * PyGTK
 
