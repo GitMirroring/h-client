@@ -1115,6 +1115,8 @@ class Client:
 		else:
 			self.errors.append("unable to connect to server")
 
+		return result
+
 	
 	def submit(self,deviceCode = None):
 		for key,dev in self.devices.iteritems():
