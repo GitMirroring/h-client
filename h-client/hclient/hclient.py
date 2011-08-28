@@ -677,21 +677,31 @@ class hclient:
 
 	#synchronize with the server XML database
 	def synchronize(self,widget):
-		self.client.sync()
+		result = self.client.sync()
 		self.printErrors()
 		#print self.client.errors
 		self.setEntries()
 		self.setDeviceInfoLabel()
 		self.setDeviceTree()
 
+		if result:
+			self.isConnectedBox.show()
+			self.isNotConnectedBox.hide()
+			self.setConnectIconTooltip()
+		else:
+			self.isNotConnectedBox.show()
+			self.isConnectedBox.hide()
+
 
 	def printErrors(self):
 		#destroy the error bar HBox
 		if hasattr(self, "errorBarHBox"):
 			self.errorBarHBox.destroy()
-			
-		if len(self.client.errors) > 0:
+			#drop the border
+			errorBarViewPort = self.errorBar.get_child()
+			errorBarViewPort.set_shadow_type(gtk.SHADOW_NONE)
 
+		if len(self.client.errors) > 0:
 			self.client.errors = list(set(self.client.errors))
 			#self.errorBar.set_shadow_type(gtk.SHADOW_ETCHED_IN)
 			
@@ -701,6 +711,9 @@ class hclient:
 				self.errorBarHBox.pack_start(label, False, True, 10)
 				
 			self.errorBar.add_with_viewport(self.errorBarHBox)
+			#add the border
+			errorBarViewPort = self.errorBar.get_child()
+			errorBarViewPort.set_shadow_type(gtk.SHADOW_IN)
 			
 			self.errorBar.show_all()
 			
@@ -771,6 +784,9 @@ class hclient:
 				path = ts.get_path(next)
 				self.tree.get_selection().select_path(path)
 
+	def setConnectIconTooltip(self):
+		"""Set the tooltip of the connect icon"""
+		self.imageConnect.set_tooltip_text('You are connected to the server '+self.client.getNode()[:-1])
 
 	def delete_event(self, widget, event, data=None):
 		self.client.logout()
@@ -807,14 +823,35 @@ class hclient:
 		
 		self.centerWindow = gtk.HBox(False, 0)
 		self.bottomWindow = gtk.HBox(False, 0)
+
+		self.infoConnection = gtk.HBox(False, 0) #info about the connection to the server (if it is connected and the name of the server)
+		#self.infoConnection.set_size_request(-1,50)
+
+		self.isConnectedBox = gtk.VBox(False, 0)
+		self.isNotConnectedBox = gtk.VBox(False, 0)
+
+		self.infoConnection.pack_start(self.isConnectedBox, True, True, 0)
+		self.infoConnection.pack_start(self.isNotConnectedBox, True, True, 0)
+
+		#connected icon
+		self.imageConnect = gtk.Image()
+		self.imageConnect.set_tooltip_text('You are connected to the server '+self.client.getNode()[:-1])
+		self.imageConnect.set_from_stock(gtk.STOCK_CONNECT,gtk.ICON_SIZE_LARGE_TOOLBAR)
+		self.isConnectedBox.pack_start(self.imageConnect, True, True, 0)
+
+		#not connected icon
+		imageDisconnect = gtk.Image()
+		imageDisconnect.set_tooltip_text('You are not connected to the server')
+		imageDisconnect.set_from_stock(gtk.STOCK_DISCONNECT,gtk.ICON_SIZE_LARGE_TOOLBAR)
+		self.isNotConnectedBox.pack_start(imageDisconnect, True, True, 0)
 		
 		self.errorBar = gtk.ScrolledWindow()
 		self.errorBar.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_NEVER)
-		self.errorBar.set_border_width(5)
-		self.errorBar.set_size_request(-1,50)
-		self.bottomWindow.add(self.errorBar)
-		self.errorBarHBox = gtk.HBox(False, 0)
-		self.errorBar.add_with_viewport(self.errorBarHBox)
+		#self.errorBar.set_border_width(5)
+		self.errorBar.set_size_request(630,40)
+		self.bottomWindow.pack_start(self.infoConnection, True, True, 0)
+		self.bottomWindow.pack_start(self.errorBar, True, True, 5)
+
 		self.errorBar.show_all()
 		
 		## build the toolbar ##
@@ -1192,12 +1229,13 @@ class hclient:
 		
 		self.centerWindow.show_all()
 		self.bottomWindow.show_all()
+		self.isConnectedBox.hide()
 		self.leftWindow.show()
 		self.window.show()
 
 		self.synchronize(None)
 		self.updateStatus()
-		
+
 		#self.logoutButton.hide()
 		
 def main():
