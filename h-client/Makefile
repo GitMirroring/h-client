@@ -1,0 +1,80 @@
+# -*- coding: utf-8 -*-
+# Copyright (C) 2011  Michał Masłowski  <mtjm@mtjm.eu>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+
+# DOCS = README.html NEWS.html
+
+SRCS := $(shell find hclient -name '*.py' -not -name __init__.py)
+TESTS := $(shell find tests_hclient -name '*.py')
+
+# # Support both Debian's modified docutils script names and the
+# # upstream ones.
+# ifdef RST2HTML
+# else ifeq ($(shell which rst2html 2>/dev/null),)
+# RST2HTML=rst2html.py
+# else
+# RST2HTML=rst2html
+# endif
+
+# Find coverage.
+ifdef COVERAGE
+else ifneq ($(shell which coverage2 2>/dev/null),)
+COVERAGE=coverage2
+else ifneq ($(shell which coverage 2>/dev/null),)
+COVERAGE=coverage
+endif
+
+# all: $(DOCS) Makefile
+all:
+
+ifdef COVERAGE
+check: $(SRCS) $(TESTS) Makefile
+	PYTHONPATH=.:$$PYTHONPATH \
+		$(COVERAGE) run --source=hclient --branch \
+			tests_hclient/__init__.py
+	$(COVERAGE) html
+else
+check: $(SRCS) $(TESTS) Makefile
+	PYTHONPATH=.:$$PYTHONPATH \
+		$(PYTHON) tests_hclient/__init__.py
+endif
+
+pyflakes: $(SRCS) Makefile
+	@-pyflakes hclient
+
+pylint-srcs: $(SRCS) Makefile
+	@-pylint \
+	    --output-format=colorized \
+	    --include-ids=y \
+	    --report=n \
+	    hclient
+
+pylint-tests: $(TESTS) Makefile
+	@-pylint \
+	    --output-format=colorized \
+	    --include-ids=y \
+	    --report=n \
+	    tests_hclient
+
+pep8: $(SRCS) Makefile
+	@-pep8 hclient tests_hclient
+
+style: pyflakes pylint-srcs pylint-tests pep8 Makefile
+
+%.html: %.txt Makefile
+	$(RST2HTML) $< $@
+
+.PHONY: all pep8 style check pyflakes pylint pylint-src pylint-tests
