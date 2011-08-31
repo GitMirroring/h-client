@@ -26,7 +26,7 @@ from __future__ import absolute_import
 
 import htmlentitydefs
 
-from hclient.hlibrary import userDistribution
+from hclient.machine import userDistribution
 
 
 class Device(object):

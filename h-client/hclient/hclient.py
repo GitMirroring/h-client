@@ -25,6 +25,7 @@ import gtk
 import pkg_resources
 
 from hclient.hlibrary import Client
+from hclient import machine
 
 
 def get_img_path(name):
@@ -189,8 +190,8 @@ class hclient:
 
 	#set the subtype entry (in the case pf printers)
 	def setTypeEntry(self):
-		if self.currentDevice.getType() in self.client.getTypes():
-			index = self.client.getTypes().index(self.currentDevice.getType())
+		if self.currentDevice.getType() in machine.getTypes():
+			index = machine.getTypes().index(self.currentDevice.getType())
 		else:
 			index = 0
 
@@ -1008,7 +1009,7 @@ class hclient:
 
 		self.typeCombo = gtk.combo_box_new_text()
 
-		for dtype in self.client.getTypes():
+		for dtype in machine.getTypes():
 			self.typeCombo.append_text(dtype)
 		
 		#add the combo to the table
