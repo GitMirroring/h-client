@@ -244,7 +244,7 @@ class Client:
 			dev.setSubtype(self.devices[deviceCode][0].getSubtype())
 			dev.setIcon(nType+".png")
 
-			Class = self.getClassFromType(nType)
+			Class = machine.getClassFromType(nType)
 			self.devices[deviceCode][0] = dev
 			self.devices[deviceCode][1] = Class
 		

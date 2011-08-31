@@ -267,77 +267,75 @@ def getController(Class):
 	return None
 
 
+#: Regular expression object to parse ``lspci`` output value with
+#: string and numeric names.
+_CLASS = re.compile(r"^(.+)\s+\[([0-9a-f]+)\]$")
+
+
+def parse_lspci(lspci_output):
+	"""Iterate parsed output of ``lspci -vmmnnk``.
+
+	For each device a dictionary is yielded, with the keys being the
+	tags of ``lspci`` output.  The values are strings, except for the
+	following keys:
+
+	  ``Class``, ``Vendor``, ``Device``, ``SVendor``, ``SDevice``
+	    a tuple of string and numeric names
+	  ``Module``
+	    a list of strings naming all modules
+
+	See the ``lspci(8)`` man page for description of the tags found.
+	"""
+	device = {}
+	for line in lspci_output.split("\n"):
+		if not line:
+			if device:
+				yield device
+				device = {}
+			continue
+		tag, value = line.split("\t", 1)
+		assert tag[-1] == ":"
+		tag = tag[:-1]
+		if tag != "Module" and tag in device:
+			raise AssertionError("duplicated device tag %r" % tag)
+		if tag in ("Class", "Vendor", "Device", "SVendor", "SDevice"):
+			match = _CLASS.match(value)
+			device[tag] = (match.group(1), int(match.group(2), 16))
+		elif tag == "Module":
+			device.setdefault(tag, []).append(value)
+		else:
+			device[tag] = value
+	if device:
+		yield device
+
+
+def get_lspci_data():
+	"""Run ``lspci -vmmnnk`` and return output parsed by `parse_lspci`."""
+	process = subprocess.Popen(("lspci", "-vmmnn"), stdout=subprocess.PIPE,
+							   stderr=subprocess.PIPE)
+	return parse_lspci(process.communicate()[0])
+
+
 def createDevices():
 	# TODO: don't do it
 	from hclient.hlibrary import _TMP_DIR
 	devices = {}
 	errors = []
-	#parse the poutput of the lspci command
-	if not os.system('lspci -vmmnn > %s/temp' % _TMP_DIR):
-		f = open(_TMP_DIR + '/temp','r')
-		while 1:
-			row = f.readline()
-
-			if not row:
-				break
-
-			#get the slot
-			if row.find('Slot') != -1:
-				#get the class
-				row = f.readline().rstrip("\n")
-				if row:
-					cl = re.match('Class\:(.*)\[(.*)\]',row,re.I)
-					if cl:
-						#get the object
-						dev = getObject(cl.group(2))
-						if dev:
-							#set the type attribute of the device object
-							dev.setType(getType(cl.group(2)))
-							#get the vendorid
-							row = f.readline().rstrip("\n")
-							if row:
-								vn = re.match('Vendor\:(.*)\[(.*)\]',row,re.I)
-								if vn:
-									dev.setVendorId(vn.group(2).lstrip("\t"))
-									#get the productid
-									row = f.readline().rstrip("\n")
-									if row:
-										pr = re.match('Device\:(.*)\[(.*)\]',row,re.I)
-										if pr:
-											dev.setProductId(pr.group(2).lstrip("\t"))
-											dev.setModel(pr.group(1).lstrip("\t"))
-
-											dev.setKernel(getKernel())
-											row = f.readline().rstrip("\n")
-											if row:
-												rv = re.match('Rev\:[\s]*(.*)',row,re.I)
-												if not rv:
-													row = f.readline().rstrip("\n")
-													if row:
-														rv = re.match('Rev\:[\s]*(.*)',row,re.I)
-														if not rv:
-															row = f.readline().rstrip("\n")
-															if row:
-																rv = re.match('Rev\:[\s]*(.*)',row,re.I)
-																if rv:
-																	dev.setModel(dev.getModel()+" (rev "+rv.group(1)+")")
-														else:
-															dev.setModel(dev.getModel()+" (rev "+rv.group(1)+")")
-												else:
-													dev.setModel(dev.getModel()+" (rev "+rv.group(1)+")")
-
-											devices['p_' + dev.getVendorId() + ':' + dev.getProductId()] = [dev,cl.group(2),'insert','0']
-
-										else:
-											errors.append('the lspci -vmmnn output is not a standard output, some products row not found')
-								else:
-									errors.append('the lspci -vmmnn output is not a standard output, some vendors row not found')
-					else:
-						errors.append('the lspci -vmmnn output is not a standard output, some class row not found')
-
-		f.close()
-	else:
-		errors.append('tmp folder not writable')
+	for pci_device in get_lspci_data():
+		# TODO it would be more elegant to use ints here
+		device_class = "%04x" % pci_device["Class"][1]
+		dev = getObject(device_class)
+		if not dev:
+			continue
+		dev.setType(getType(pci_device["Class"][1]))
+		dev.setVendorId("%04x" % pci_device["Vendor"][1])
+		dev.setProductId("%04x" % pci_device["Device"][1])
+		dev.setModel(pci_device["Device"][0])
+		dev.setKernel(getKernel())
+		if "Rev" in pci_device:
+			dev.setModel("%s (rev %s)" % (dev.getModel(), pci_device["Rev"]))
+		key = 'p_%s:%s' % (dev.getVendorId(), dev.getProductId())
+		devices[key] = [dev,device_class,'insert','0']
 
 	#parse the output of the lsusb command
 	if not os.system('lsusb -v > %s/temp' % _TMP_DIR):
