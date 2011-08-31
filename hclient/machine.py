@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # h-client, a client for an h-source server (such as http://www.h-node.com)
 # Copyright (C) 2011  Antonio Gallo
+# Copyright (C) 2011  Michał Masłowski  <mtjm@mtjm.eu>
 #
 #
 # h-client is free software: you can redistribute it and/or modify
@@ -127,25 +128,6 @@ def getObjectFromType(Type):
 		return devices.Threegcard()
 	elif Type == 'ethernet-card':
 		return devices.Ethernetcard()
-
-
-def getDrivers(devices):
-	"""Find the driver used by lspci and usb devices"""
-	for key,dev in devices.iteritems():
-		if key[0] == 'p':
-			vendorid_productid = key[2:]
-			lspci = subprocess.Popen(['lspci', '-nnk'], stdout=subprocess.PIPE,)
-
-			grep1 = subprocess.Popen(['grep', vendorid_productid, "-A", "2"], stdin=lspci.stdout, stdout=subprocess.PIPE,)
-
-			grep2 = subprocess.Popen(['grep', 'driver'], stdin=grep1.stdout, stdout=subprocess.PIPE,)
-
-			output = grep2.communicate()[0]
-			if output:
-				output = output.replace("\n","")
-				dr = re.match('(.*)\:\s*(.*)',output,re.I)
-				if dr:
-					dev[0].setDriver(dr.group(2))
 
 
 def addLeadingZero(string):
@@ -316,11 +298,64 @@ def get_lspci_data():
 	return parse_lspci(process.communicate()[0])
 
 
+#: Regular expression matching a row of ``lsusb`` output.
+_LSUSB_ROW = re.compile(r"^\s*((?:[a-zA-Z:]+ )*[a-zA-Z:]+)\s+((?:[^\s].*[^\s])?)\s*$")
+#: Regular expression matching value of ``idVendor`` and similar fields.
+_NAMED_USBID = re.compile(r"^0x([a-zA-Z0-9]{4})\s*(.*)\s*$")
+#: Regular expression matching value of ``bInterfaceClass`` and similar fields.
+_USBCLASS = re.compile(r"^([0-9]+)\s*(.*)\s*$")
+
+
+def parse_lsusb(lsusb_output):
+	"""Iterate parsed output of ``lsusb -v``.
+
+	For each device a dictionary is yielded.
+	"""
+	device = {}
+	for line in lsusb_output.split("\n"):
+		line = line.strip()
+		if not line:
+			continue
+		if line.startswith("Bus "):
+			if device:
+				yield device
+			device = {}
+			continue
+		match = _LSUSB_ROW.match(line)
+		if not match:
+			continue
+		tag, value = match.group(1), match.group(2)
+		if tag in ("idVendor", "idProduct"):
+			key = tag[2:].lower()
+			res = _NAMED_USBID.match(value)
+			if res:
+				device[key + "Id"] = res.group(1)
+				device[key + "Name"] = res.group(2)
+		else:
+			try:
+				key = {"bInterfaceClass": "class",
+					   "bInterfaceSubClass": "subclass",
+					   "bInterfaceProtocol": "protocol"}[tag]
+			except KeyError:
+				continue
+			else:
+				res = _USBCLASS.match(value)
+				if res:
+					device[key + "Id"] = "%04x" % int(res.group(1))
+					device[key + "Name"] = res.group(2).strip()
+	if device:
+		yield device
+
+
+def get_lsusb_data():
+	"""Run ``lsusb -v`` and return output parsed by `parse_lsusb`."""
+	process = subprocess.Popen(("lsusb", "-v"), stdout=subprocess.PIPE,
+							   stderr=subprocess.PIPE)
+	return parse_lsusb(process.communicate()[0])
+
+
 def createDevices():
-	# TODO: don't do it
-	from hclient.hlibrary import _TMP_DIR
 	devices = {}
-	errors = []
 	for pci_device in get_lspci_data():
 		# TODO it would be more elegant to use ints here
 		device_class = "%04x" % pci_device["Class"][1]
@@ -334,105 +369,27 @@ def createDevices():
 		dev.setKernel(getKernel())
 		if "Rev" in pci_device:
 			dev.setModel("%s (rev %s)" % (dev.getModel(), pci_device["Rev"]))
-		key = 'p_%s:%s' % (dev.getVendorId(), dev.getProductId())
-		devices[key] = [dev,device_class,'insert','0']
-
-	#parse the output of the lsusb command
-	if not os.system('lsusb -v > %s/temp' % _TMP_DIR):
-		f = open(_TMP_DIR + '/temp','r')
-
-		deviceDict = {}
-
-		keyNumber = 0
-		usbDeviceIsFound = 'N'
-
-		while 1:
-			row = f.readline()
-			crow = row.replace("\n","").lstrip().rstrip()
-
-			if not row:
-				break
-
-			#clear pid and vid if a new device has been found
-			if row.find('Device Descriptor:') != -1 and row.find('HID Device Descriptor:') == -1:
-				usbDeviceIsFound = 'N'
-				keyNumber = keyNumber + 1
-				keyString = str(keyNumber)
-				deviceDict[keyString] = {}
-
-			#find the vendor
-			if crow.find('idVendor') != -1:
-				#print crow
-				res = re.match('idVendor(.*)0x([a-zA-Z0-9]{4})(.*)',crow,re.I)
-				if res:
-					deviceDict[keyString]['vendorId'] = res.group(2).lstrip().rstrip()
-					deviceDict[keyString]['vendorName'] = res.group(3).lstrip().rstrip()
-
-			#find the product
-			if crow.find('idProduct') != -1:
-				#print crow
-				res = re.match('idProduct(.*)0x([a-zA-Z0-9]{4})(.*)',crow,re.I)
-				if res:
-					deviceDict[keyString]['productId'] = res.group(2).lstrip().rstrip()
-					deviceDict[keyString]['productName'] = res.group(3).lstrip().rstrip()
-
-			if usbDeviceIsFound == 'N':
-				#find the class
-				if crow.find('bInterfaceClass') != -1:
-					#print crow
-					res = re.match('bInterfaceClass([\s]*)([0-9]*)(.*)',crow,re.I)
-					if res:
-						cl = hex(int(res.group(2).lstrip().rstrip()))
-						deviceDict[keyString]['classId'] = addLeadingZero(cl[2:])
-						deviceDict[keyString]['className'] = res.group(3).lstrip().rstrip()
-
-				#find the subclass
-				if crow.find('bInterfaceSubClass') != -1:
-					#print crow
-					res = re.match('bInterfaceSubClass([\s]*)([0-9]*)(.*)',crow,re.I)
-					if res:
-						cl = hex(int(res.group(2).lstrip().rstrip()))
-						deviceDict[keyString]['subclassId'] = addLeadingZero(cl[2:])
-						deviceDict[keyString]['subclassName'] = res.group(3).lstrip().rstrip()
-
-				#find the protocol
-				if crow.find('bInterfaceProtocol') != -1:
-					#print crow
-					res = re.match('bInterfaceProtocol([\s]*)([0-9]*)(.*)',crow,re.I)
-					if res:
-						cl = hex(int(res.group(2).lstrip().rstrip()))
-						deviceDict[keyString]['protocolId'] = addLeadingZero(cl[2:])
-						deviceDict[keyString]['protocolName'] = res.group(3).lstrip().rstrip()
-
-						currentClassCode = str(deviceDict[keyString]['classId'])+str(deviceDict[keyString]['subclassId'])+str(deviceDict[keyString]['protocolId'])
-
-						if getObject(currentClassCode) and currentClassCode != 'ffffff':
-							usbDeviceIsFound = 'Y'
-
-		f.close();
-
-		#create the USB devices
-		for key,value in deviceDict.iteritems():
-			Class = str(value['classId']) + str(value['subclassId']) + str(value['protocolId'])
-
-			#get the USB object
-			dev = getObject(Class)
-			if dev:
-				dev.setType(getType(Class))
-				dev.setVendorId(value['vendorId'])
-				dev.setInterface('USB')
-				dev.setProductId(value['productId'])
-				dev.setModel(value['productName'])
-
-				dev.setKernel(getKernel())
-
-				devices['u_' + dev.getVendorId() + ':' + dev.getProductId()] = [dev,Class,'insert','0']
-
-	else:
-		errors.append('tmp folder not writable')
-
-	getDrivers(devices)
-	return devices, errors
+		if "Driver" in pci_device:
+			dev.setDriver(pci_device["Driver"])
+		key = "p_%s:%s" % (dev.getVendorId(), dev.getProductId())
+		devices[key] = [dev, device_class, "insert", "0"]
+	for device in get_lsusb_data():
+		classcode = "".join((device["classId"],
+							 device["subclassId"],
+							 device["protocolId"]))
+		#get the USB object
+		dev = getObject(classcode)
+		if not (dev and classcode != "ffffff"):
+			continue
+		dev.setType(getType(classcode))
+		dev.setVendorId(device["vendorId"])
+		dev.setInterface("USB")
+		dev.setProductId(device["productId"])
+		dev.setModel(device["productName"])
+		dev.setKernel(getKernel())
+		key = "u_%s:%s" % (dev.getVendorId(), dev.getProductId())
+		devices[key] = [dev, classcode, "insert", "0"]
+	return devices
 
 
 # Local Variables:
