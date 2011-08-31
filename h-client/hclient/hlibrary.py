@@ -43,7 +43,8 @@ DISTRO_CODENAMES = {
 		'metad'				:	'gnewsense_3_0',
 		'awen'				:	'trisquel_3_5',
 		'taranis'			:	'trisquel_4_0',
-		'slaine'			:	'trisquel_4_5'
+		'slaine'			:	'trisquel_4_5',
+		'dagda'				:	'trisquel_5_0',
 	}
 
 
@@ -829,6 +830,9 @@ class Client:
 
 	
 	def createDevices(self):
+		
+		self.devices = {}
+		
 		#parse the poutput of the lspci command
 		if not os.system('lspci -vmmnn > %s/temp' % _TMP_DIR):
 			f = open(_TMP_DIR + '/temp','r')
