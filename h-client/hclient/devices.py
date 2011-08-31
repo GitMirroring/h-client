@@ -1,0 +1,412 @@
+# -*- coding: utf-8 -*-
+# h-client, a client for an h-source server (such as http://www.h-node.com)
+# Copyright (C) 2011  Antonio Gallo
+#
+#
+# h-client is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# h-client is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with h-client.  If not, see <http://www.gnu.org/licenses/>.
+
+
+"""
+Classes representing devices for h-client.
+"""
+
+
+from __future__ import absolute_import
+
+import htmlentitydefs
+
+from hclient.hlibrary import userDistribution
+
+
+class Device(object):
+
+	#list of options for the howItWorks entry
+	_howItWorksOptions = ['yes','no']
+
+	#list of subtypes
+	_subtypes = []
+
+	#allowed years of commercialization
+	_years = [
+		'not-specified',
+		'2011',
+		'2010',
+		'2009',
+		'2008',
+		'2007',
+		'2006',
+		'2005',
+		'2004',
+		'2003',
+		'2002',
+		'2001',
+		'2000',
+		'1999',
+		'1998',
+		'1997',
+		'1996',
+		'1995',
+		'1994',
+		'1993',
+		'1992'
+	]
+	
+	#list of interfaces
+	_interfaces = []
+
+	_status = True
+
+	errors = []
+
+	def __init__(self):
+		self._post = {}
+		self._type = ''
+		self._vendor = ''
+		self._model = ''
+		self._otherNames = ''
+		self._kernel = ''
+		self._distributions = [userDistribution()]
+		self._interface = 'not-specified'
+		self._year = 'not-specified'
+		self._vendorId = ''
+		self._productId = ''
+		self._howItWorks = ''
+		self._driver = ''
+		self._description = ''
+		self._subtype = 'not-specified'
+		self._icon = 'unknown.png'
+
+	def setPost(self):
+		self._post['model'] = self._model
+		self._post['other_names'] = self._otherNames.replace("\n","\r\n")
+		self._post['kernel'] = self._kernel
+		self._post['distribution'] = self.createDistroEntry()
+		self._post['comm_year'] = self._year
+		self._post['pci_id'] = self._vendorId + ':' + self._productId
+		self._post['interface'] = self._interface
+		self._post['description'] = self._description.replace("\n","\r\n")
+		self._post['driver'] = self._driver
+		
+	def htmlentitiesDecode(self,string):
+		"""Replace HTML entities with UTF-8 characters."""
+		for entity,code in htmlentitydefs.name2codepoint.iteritems():
+			string = string.replace("&"+entity+";",unichr(code))
+			string = string.replace("&#039;","'")
+		return string.encode('utf-8')
+
+	def createDistroEntry(self):
+		"""Create the distribution entry."""
+		cleanDistros = []
+		for distro in self._distributions:
+			cleanDistros.append(distro.lstrip().rstrip())
+
+		#remove duplicates
+		cleanDistros = list(set(cleanDistros))
+		#sort the elements
+		cleanDistros = sorted(cleanDistros)
+
+		dis = ' , '.join(cleanDistros)
+		#correct a strange python behaviour
+		if dis != '':
+			if dis[0] == ' , ':
+				dis = dis[3:]
+		return dis
+
+	def addDistribution(self,distroName):
+		"""Add a distribution."""
+		self._distributions.append(distroName)
+
+	def addDistributions(self,distroList):
+		"""Add many distributions.
+
+		distroList: comma separated list of distros (type: string)."""
+		distros = distroList.split(',')
+		for distro in distros:
+			self.addDistribution(distro)
+
+	def getSubtype(self):
+		return self._subtype
+
+	def getSubtypes(self):
+		return self._subtypes
+
+	def getHowItWorksOptions(self):
+		return self._howItWorksOptions
+
+	def getInterfaces(self):
+		return self._interfaces
+
+	def getYears(self):
+		return self._years
+
+	def getType(self):
+		return self._type
+		
+	def getVendor(self):
+		return self._vendor
+
+	def getModel(self):
+		return self._model
+
+	def getOtherNames(self):
+		return self._otherNames
+
+	def getKernel(self):
+		return self._kernel
+
+	def getDistributions(self):
+		return self._distributions
+		
+	def getInterface(self):
+		return self._interface
+
+	def getYear(self):
+		return self._year
+
+	def getVendorId(self):
+		return self._vendorId
+
+	def getProductId(self):
+		return self._productId
+
+	def getHowItWorks(self):
+		return self._howItWorks
+
+	def getDriver(self):
+		return self._driver
+
+	def getDescription(self):
+		return self._description
+
+	def getIcon(self):
+		return self._icon
+
+	def setType(self,ttype):
+		self._type = ttype
+		
+	def setVendor(self,vendor):
+		self._vendor = vendor
+
+	def setModel(self,model):
+		self._model = model
+
+	def setOtherNames(self,otherNames):
+		self._otherNames = otherNames
+
+	def setKernel(self,kernel):
+		self._kernel = kernel
+
+	def setDistributions(self,distributions):
+		self._distributions = distributions
+
+	def setInterface(self,interface):
+		self._interface = interface
+
+	def setYear(self,year):
+		self._year = year
+
+	def setVendorId(self,vendorId):
+		self._vendorId = vendorId
+
+	def setProductId(self,productId):
+		self._productId = productId
+
+	def setHowItWorks(self,howItWorks):
+		self._howItWorks = howItWorks
+
+	def setDriver(self,driver):
+		self._driver = driver
+
+	def setDescription(self,description):
+		self._description = description
+
+	def setSubtype(self,subtype):
+		self._subtype = subtype
+
+	def setIcon(self,icon):
+		self._icon = icon
+
+	def getStatus(self):
+		return self._status
+
+	def getPost(self):
+		return self._post
+
+class Videocard(Device):
+
+	def __init__(self):
+		super(Videocard, self).__init__()
+		self._type = 'videocard'
+		self._howItWorks = 'does_not_work'
+		self._interfaces = ['not-specified','PCI','AGP','PCI-E','ISA','MCA','VLB']
+		self._howItWorksOptions = ['works_with_3D','works_without_3D','does_not_work']
+		self._icon = 'videocard.png'
+
+	def setPost(self):
+		super(Videocard, self).setPost()
+		self._post['video_card_works'] = self._howItWorks
+
+class Wifi(Device):
+
+	def __init__(self):
+		super(Wifi, self).__init__()
+		self._type = 'wifi'
+		self._howItWorks = 'no'
+		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
+		self._icon = 'wifi.png'
+
+	def setPost(self):
+		super(Wifi, self).setPost()
+		self._post['wifi_works'] = self._howItWorks
+
+class Soundcard(Device):
+
+	def __init__(self):
+		super(Soundcard, self).__init__()
+		self._type = 'soundcard'
+		self._howItWorks = 'no'
+		self._interfaces = ['not-specified','PCI','ISA','USB','Firewire','Parallel','PCI-E','PCMCIA']
+		self._icon = 'soundcard.png'
+
+	def setPost(self):
+		super(Soundcard, self).setPost()
+		self._post['sound_card_works'] = self._howItWorks
+
+class Printer(Device):
+
+	def __init__(self):
+		super(Printer, self).__init__()
+		self._type = 'printer'
+		self._howItWorks = 'C-None'
+		self._interfaces = ['not-specified','USB','Serial','Parallel','Firewire','SCSI','Ethernet']
+		self._howItWorksOptions = ['A-Full','B-Partial','C-None']
+		self._subtypes = ['not-specified','laser','inkjet','other']
+		self._icon = 'printer.png'
+
+	def setPost(self):
+		super(Printer, self).setPost()
+		self._post['compatibility'] = self._howItWorks
+		self._post['subtype'] = self._subtype
+
+class Scanner(Device):
+
+	def __init__(self):
+		super(Scanner, self).__init__()
+		self._type = 'scanner'
+		self._howItWorks = 'C-None'
+		self._interfaces = ['not-specified','USB','Serial','Parallel','Firewire','SCSI','Ethernet']
+		self._howItWorksOptions = ['A-Full','B-Partial','C-None']
+		self._icon = 'scanner.png'
+
+	def setPost(self):
+		super(Scanner, self).setPost()
+		self._post['compatibility'] = self._howItWorks
+
+class Threegcard(Device):
+
+	def __init__(self):
+		super(Threegcard, self).__init__()
+		self._type = '3G-card'
+		self._howItWorks = 'no'
+		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
+		self._icon = '3G-card.png'
+
+	def setPost(self):
+		super(Threegcard, self).setPost()
+		self._post['wifi_works'] = self._howItWorks
+
+class Webcam(Device):
+
+	def __init__(self):
+		super(Webcam, self).__init__()
+		self._type = 'webcam'
+		self._howItWorks = 'no'
+		self._interfaces = ['not-specified','USB','Firewire','Parallel','Wifi','Serial']
+		self._icon = 'webcam.png'
+
+	def setPost(self):
+		super(Webcam, self).setPost()
+		self._post['webcam_works'] = self._howItWorks
+
+class Bluetooth(Device):
+
+	def __init__(self):
+		super(Bluetooth, self).__init__()
+		self._type = 'bluetooth'
+		self._howItWorks = 'no'
+		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
+		self._icon = 'bluetooth.png'
+
+	def setPost(self):
+		super(Bluetooth, self).setPost()
+		self._post['bluetooth_works'] = self._howItWorks
+
+class Acquisitioncard(Device):
+
+	def __init__(self):
+		super(Acquisitioncard, self).__init__()
+		self._type = 'acquisition-card'
+		self._howItWorks = 'no'
+		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
+		self._icon = 'acquisition-card.png'
+
+	def setPost(self):
+		super(Acquisitioncard, self).setPost()
+		self._post['compatibility'] = self._howItWorks
+
+class Fingerprintreader(Device):
+
+	def __init__(self):
+		super(Fingerprintreader, self).__init__()
+		self._type = 'fingerprint-reader'
+		self._howItWorks = 'no'
+		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
+		self._icon = 'fingerprint-reader.png'
+
+	def setPost(self):
+		super(Fingerprintreader, self).setPost()
+		self._post['fingerprint_works'] = self._howItWorks
+
+class Ethernetcard(Device):
+
+	def __init__(self):
+		super(Ethernetcard, self).__init__()
+		self._type = 'ethernet-card'
+		self._howItWorks = 'no'
+		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
+		self._icon = 'ethernet-card.png'
+
+	def setPost(self):
+		super(Ethernetcard, self).setPost()
+		self._post['ethernet_card_works'] = self._howItWorks
+		
+class Unknown(Device):
+
+	def __init__(self):
+		super(Unknown, self).__init__()
+		self._type = 'unknown'
+		self._howItWorks = 'no'
+		self._interfaces = ['not-specified','USB']
+		self._icon = 'unknown.png'
+
+	def setPost(self):
+		super(Unknown, self).setPost()
+
+
+# Local Variables:
+# indent-tabs-mode: t
+# python-guess-indent: nil
+# python-indent: 4
+# tab-width: 4
+# End:
