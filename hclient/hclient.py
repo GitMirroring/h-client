@@ -30,8 +30,8 @@ from hclient.hlibrary import Client
 
 
 def get_img_path(name):
-        """"Return path to image resource file of specified name."""
-        return pkg_resources.resource_filename("hclient.img", name)
+	""""Return path to image resource file of specified name."""
+	return pkg_resources.resource_filename("hclient.img", name)
 
 
 class hclient:
@@ -1267,3 +1267,10 @@ def main():
 
 if __name__ == "__main__":
 	main()
+
+# Local Variables:
+# indent-tabs-mode: t
+# python-guess-indent: nil
+# python-indent: 4
+# tab-width: 4
+# End:

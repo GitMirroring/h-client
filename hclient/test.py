@@ -67,3 +67,10 @@ for key,dev in client.devices.iteritems():
 
 #client.devices['p_14e4:4311'][0].setPost()
 #print client.devices['p_14e4:4311'][0].getPost()
+
+# Local Variables:
+# indent-tabs-mode: t
+# python-guess-indent: nil
+# python-indent: 4
+# tab-width: 4
+# End:
