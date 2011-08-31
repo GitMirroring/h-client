@@ -217,9 +217,7 @@ class Client:
 			return False
 
 	def createDevices(self):
-		devices, errors = machine.createDevices()
-		self.devices = devices
-		self.errors += errors
+		self.devices = machine.createDevices()
 
 	def changeType(self,deviceCode,nType):
 		"""Change the type of a device.
