@@ -1166,3 +1166,10 @@ class Client:
 				except:
 					self.errors.append("wrong request")
 					return False
+
+# Local Variables:
+# indent-tabs-mode: t
+# python-guess-indent: nil
+# python-indent: 4
+# tab-width: 4
+# End:
