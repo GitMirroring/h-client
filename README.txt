@@ -14,6 +14,13 @@ h-client, a client for an h-source server (such as http://www.h-node.com)
 
 If PycURL is not found, setup.py will install it.
 
+For development these tools are used by included Makefile:
+
+* pyflakes
+* pylint
+* pep8
+* coverage
+
 == Installation ==
 
 Extract the tarball inside a folder of your filesystem.
@@ -38,6 +45,16 @@ Type the following command:
 
 or add the directory to PATH (e.g. by adding "export
 PATH=~/.local/bin:$PATH" to ~/.bashrc) and type "h-client".
+
+== Unit tests ==
+
+To run the unit tests of h-client, type the following command:
+
+python ./setup.py test
+
+or, to also get HTML report of which statements were run:
+
+make check
 
 
 

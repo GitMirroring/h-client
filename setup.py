@@ -48,6 +48,7 @@ setup(
         "Programming Language :: Python",
         ),
     # not useful yet
+    test_suite="tests_hclient.__init__",
     use_2to3=True,
     zip_safe=True,
     entry_points = {
