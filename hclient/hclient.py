@@ -631,6 +631,11 @@ class hclient:
 		
 		self.loginWindow.show_all()
 		
+
+	def listHardware(self,widget):
+		"""Create the device objects from lspci and lsusb"""
+		self.client.createDevices()
+		self.synchronize(None)
 	
 	#start the preferences window
 	def openPrefWindow(self,widget):
@@ -874,6 +879,21 @@ class hclient:
 		toolbar.insert(info, 2)
 		toolbar.show_all()
 
+		#create the menu
+		file_menu = gtk.Menu()
+		list_hardware = gtk.MenuItem("Scan computer and list hardware")
+		list_hardware.connect("activate", self.listHardware)
+
+		file_menu.append(list_hardware)
+
+		menu_bar = gtk.MenuBar()
+
+		file_item = gtk.MenuItem("File")
+		file_item.set_submenu(file_menu)
+		menu_bar.append(file_item)
+		menu_bar.show_all()
+
+		vbox.pack_start(menu_bar, True, True, 0)
 		vbox.pack_start(toolbar, True, True, 0)
 		
 
