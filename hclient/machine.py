@@ -71,9 +71,7 @@ def userDistribution():
 
 def getKernel():
 	"""Return the kernel version."""
-	process = subprocess.Popen(("uname", "-r"), stdout=subprocess.PIPE)
-	output = process.communicate()[0]
-	return output.replace("\n", "")
+	return os.uname()[2]
 
 
 def getObject(Class):
