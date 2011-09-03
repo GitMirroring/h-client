@@ -27,20 +27,14 @@ class KernelVersionTestCase(unittest.TestCase):
 
     def test_single_line(self):
         """Check that kernel version takes single line"""
-        from hclient.machine import getKernel
-        self.assertFalse("\n" in getKernel())
+        from hclient.machine import KERNEL_VERSION
+        self.assertFalse("\n" in KERNEL_VERSION)
 
     def test_major_version(self):
         """Check that obtained kernel version looks like Linux version"""
-        from hclient.machine import getKernel
-        version = getKernel()
-        self.assertTrue(version.startswith("2.6.")
-                        or version.startswith("3."))
-
-    def test_constant(self):
-        """Check that kernel version doesn't change while testing"""
-        from hclient.machine import getKernel
-        self.assertEqual(getKernel(), getKernel())
+        from hclient.machine import KERNEL_VERSION
+        self.assertTrue(KERNEL_VERSION.startswith("2.6.")
+                        or KERNEL_VERSION.startswith("3."))
 
 
 class DistroNameTestCase(unittest.TestCase):
