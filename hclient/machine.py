@@ -339,7 +339,7 @@ def parse_lsusb(lsusb_output):
 			else:
 				res = _USBCLASS.match(value)
 				if res:
-					device[key + "Id"] = "%04x" % int(res.group(1))
+					device[key + "Id"] = "%02x" % int(res.group(1))
 					device[key + "Name"] = res.group(2).strip()
 	if device:
 		yield device
@@ -352,9 +352,18 @@ def get_lsusb_data():
 	return parse_lsusb(process.communicate()[0])
 
 
-def createDevices():
+def createDevices(pci_devices=None, usb_devices=None):
+	"""Return a dictionary of device objects.
+
+	The optional *pci_devices* and *usb_devices* are used if set
+	instead of return values of `get_lspci_data` and `get_lsusb_data`.
+	"""
 	devices = {}
-	for pci_device in get_lspci_data():
+	if pci_devices is None:
+		pci_devices = get_lspci_data()
+	if usb_devices is None:
+		usb_devices = get_lsusb_data()
+	for pci_device in pci_devices:
 		# TODO it would be more elegant to use ints here
 		device_class = "%04x" % pci_device["Class"][1]
 		dev = getObject(device_class)
@@ -371,13 +380,13 @@ def createDevices():
 			dev.setDriver(pci_device["Driver"])
 		key = "p_%s:%s" % (dev.getVendorId(), dev.getProductId())
 		devices[key] = [dev, device_class, "insert", "0"]
-	for device in get_lsusb_data():
+	for device in usb_devices:
 		classcode = "".join((device["classId"],
 							 device["subclassId"],
 							 device["protocolId"]))
 		#get the USB object
 		dev = getObject(classcode)
-		if not (dev and classcode != "ffffff"):
+		if not dev:
 			continue
 		dev.setType(getType(classcode))
 		dev.setVendorId(device["vendorId"])

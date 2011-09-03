@@ -856,64 +856,64 @@ Device Descriptor:
 """
 
 _PARSED_LSUSB_OUTPUT = (
-    {'classId': '0009',
+    {'classId': '09',
      'vendorId': '1d6b',
      'subclassName': 'Unused',
-     'protocolId': '0000',
+     'protocolId': '00',
      'productName': '2.0 root hub',
      'className': 'Hub',
      'protocolName': 'Full speed (or root) hub',
-     'subclassId': '0000',
+     'subclassId': '00',
      'vendorName': 'Linux Foundation',
      'productId': '0002'},
-    {'classId': '0009',
+    {'classId': '09',
      'vendorId': '1d6b',
      'subclassName': 'Unused',
-     'protocolId': '0000',
+     'protocolId': '00',
      'productName': '2.0 root hub',
      'className': 'Hub',
      'protocolName': 'Full speed (or root) hub',
-     'subclassId': '0000',
+     'subclassId': '00',
      'vendorName': 'Linux Foundation',
      'productId': '0002'},
-    {'classId': '0009',
+    {'classId': '09',
      'vendorId': '1d6b',
      'subclassName': 'Unused',
-     'protocolId': '0000',
+     'protocolId': '00',
      'productName': '1.1 root hub',
      'className': 'Hub',
      'protocolName': 'Full speed (or root) hub',
-     'subclassId': '0000',
+     'subclassId': '00',
      'vendorName': 'Linux Foundation',
      'productId': '0001'},
-    {'classId': '0009',
+    {'classId': '09',
      'vendorId': '1d6b',
      'subclassName': 'Unused',
-     'protocolId': '0000',
+     'protocolId': '00',
      'productName': '1.1 root hub',
      'className': 'Hub',
      'protocolName': 'Full speed (or root) hub',
-     'subclassId': '0000',
+     'subclassId': '00',
      'vendorName': 'Linux Foundation',
      'productId': '0001'},
-    {'classId': '0003',
+    {'classId': '03',
      'vendorId': '1c4f',
      'subclassName': 'No Subclass',
-     'protocolId': '0000',
+     'protocolId': '00',
      'productName': '',
      'className': 'Human Interface Device',
      'protocolName': 'None',
-     'subclassId': '0000',
+     'subclassId': '00',
      'vendorName': 'SiGma Micro',
      'productId': '0002'},
-    {'classId': '0003',
+    {'classId': '03',
      'vendorId': '056a',
      'subclassName': 'No Subclass',
-     'protocolId': '0000',
+     'protocolId': '00',
      'productName': '',
      'className': 'Human Interface Device',
      'protocolName': 'None',
-     'subclassId': '0000',
+     'subclassId': '00',
      'vendorName': 'Wacom Co., Ltd',
      'productId': '00d6'})
 
@@ -929,6 +929,64 @@ class LsusbParsingTestCase(unittest.TestCase):
                          _PARSED_LSUSB_OUTPUT)
 
 
+_USB_DEVICE_DATA = """Bus 002 Device 003: ID 13b1:0020 Linksys WUSB54GC v1 802.11g Adapter [Ralink RT73]
+Device Descriptor:
+  bLength                18
+  bDescriptorType         1
+  bcdUSB               2.00
+  bDeviceClass            0 (Defined at Interface level)
+  bDeviceSubClass         0 
+  bDeviceProtocol         0 
+  bMaxPacketSize0        64
+  idVendor           0x13b1 Linksys
+  idProduct          0x0020 WUSB54GC v1 802.11g Adapter [Ralink RT73]
+  bcdDevice            0.01
+  iManufacturer           1 
+  iProduct                2 
+  iSerial                 0 
+  bNumConfigurations      1
+  Configuration Descriptor:
+    bLength                 9
+    bDescriptorType         2
+    wTotalLength           32
+    bNumInterfaces          1
+    bConfigurationValue     1
+    iConfiguration          0 
+    bmAttributes         0x80
+      (Bus Powered)
+    MaxPower              300mA
+    Interface Descriptor:
+      bLength                 9
+      bDescriptorType         4
+      bInterfaceNumber        0
+      bAlternateSetting       0
+      bNumEndpoints           2
+      bInterfaceClass       255 Vendor Specific Class
+      bInterfaceSubClass    255 Vendor Specific Subclass
+      bInterfaceProtocol    255 Vendor Specific Protocol
+      iInterface              0 
+      Endpoint Descriptor:
+        bLength                 7
+        bDescriptorType         5
+        bEndpointAddress     0x81  EP 1 IN
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        wMaxPacketSize     0x0200  1x 512 bytes
+        bInterval               0
+      Endpoint Descriptor:
+        bLength                 7
+        bDescriptorType         5
+        bEndpointAddress     0x01  EP 1 OUT
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        wMaxPacketSize     0x0200  1x 512 bytes
+        bInterval               0
+"""
+
 class CreatingDevicesTestCase(unittest.TestCase):
 
     """Tests for creating devices."""
@@ -940,3 +998,18 @@ class CreatingDevicesTestCase(unittest.TestCase):
         """Test that a dictionary of devices is created"""
         from hclient.machine import createDevices
         self.assertTrue(isinstance(createDevices(), dict))
+
+    def test_usb_device(self):
+        """Test that an USB device can be found"""
+        from hclient import machine
+        usb_devices = machine.parse_lsusb(_USB_DEVICE_DATA)
+        devices = machine.createDevices(pci_devices=(),
+                                        usb_devices=usb_devices)
+        self.assertEquals(len(devices), 1)
+
+    def test_no_usb_devices(self):
+        """Test that non-reportable USB devices are not listed"""
+        from hclient.machine import createDevices
+        devices = createDevices(pci_devices=(),
+                                usb_devices=_PARSED_LSUSB_OUTPUT)
+        self.assertEquals(devices, {})
