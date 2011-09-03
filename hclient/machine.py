@@ -364,7 +364,7 @@ def createDevices():
 		dev.setVendorId("%04x" % pci_device["Vendor"][1])
 		dev.setProductId("%04x" % pci_device["Device"][1])
 		dev.setModel(pci_device["Device"][0])
-		dev.setKernel(KERNEL_VERSION)
+		dev.kernel = KERNEL_VERSION
 		if "Rev" in pci_device:
 			dev.setModel("%s (rev %s)" % (dev.getModel(), pci_device["Rev"]))
 		if "Driver" in pci_device:
@@ -384,7 +384,7 @@ def createDevices():
 		dev.setInterface("USB")
 		dev.setProductId(device["productId"])
 		dev.setModel(device["productName"])
-		dev.setKernel(KERNEL_VERSION)
+		dev.kernel = KERNEL_VERSION
 		key = "u_%s:%s" % (dev.getVendorId(), dev.getProductId())
 		devices[key] = [dev, classcode, "insert", "0"]
 	return devices

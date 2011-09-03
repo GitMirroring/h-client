@@ -230,7 +230,7 @@ class Client:
 		if dev != None:
 			dev.setModel(self.devices[deviceCode][0].getModel())
 			dev.setOtherNames(self.devices[deviceCode][0].getOtherNames())
-			dev.setKernel(self.devices[deviceCode][0].getKernel())
+			dev.kernel = self.devices[deviceCode][0].kernel
 			dev.setDistributions(self.devices[deviceCode][0].getDistributions())
 			dev.setInterface(self.devices[deviceCode][0].getInterface())
 			dev.setYear(self.devices[deviceCode][0].getYear())
@@ -317,7 +317,7 @@ class Client:
 
 										if device.getElementsByTagName("kernel_libre")[0].hasChildNodes():
 											kernel_libre = device.getElementsByTagName("kernel_libre")[0].childNodes[0].data.encode('utf-8')
-											dev[0].setKernel(kernel_libre)
+											dev[0].kernel = kernel_libre
 
 										if device.getElementsByTagName("driver")[0].hasChildNodes():
 											driver = device.getElementsByTagName("driver")[0].childNodes[0].data.encode('utf-8')
@@ -341,7 +341,6 @@ class Client:
 
 		return result
 
-	
 	def submit(self,deviceCode = None):
 		for key,dev in self.devices.iteritems():
 			if key == deviceCode or deviceCode == None:

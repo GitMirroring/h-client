@@ -77,7 +77,7 @@ class hclient:
 		self.currentDevice.setDistributions([])
 		self.currentDevice.addDistributions(self.distributionEntry.get_text())
 
-		self.currentDevice.setKernel(self.kernelEntry.get_text())
+		self.currentDevice.kernel = self.kernelEntry.get_text()
 
 		self.currentDevice.setHowItWorks(self.getActive(self.howItWorksCombo))
 
@@ -261,7 +261,7 @@ class hclient:
 
 	#set the kernel libre entry
 	def setKernelEntry(self):
-		self.kernelEntry.set_text(self.currentDevice.getKernel())
+		self.kernelEntry.set_text(self.currentDevice.kernel)
 
 
 	#set the howItWorks entry
