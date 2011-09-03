@@ -927,3 +927,16 @@ class LsusbParsingTestCase(unittest.TestCase):
         from hclient.machine import parse_lsusb
         self.assertEqual(tuple(parse_lsusb(_LSUSB_OUTPUT)),
                          _PARSED_LSUSB_OUTPUT)
+
+
+class CreatingDevicesTestCase(unittest.TestCase):
+
+    """Tests for creating devices."""
+
+    # TODO change various APIs so it will be easy to check what
+    # devices will be made using example lspci and lsusb outputs.
+
+    def test_dict(self):
+        """Test that a dictionary of devices is created"""
+        from hclient.machine import createDevices
+        self.assertTrue(isinstance(createDevices(), dict))
