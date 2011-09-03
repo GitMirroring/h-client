@@ -31,13 +31,13 @@ from hclient.machine import userDistribution
 
 class Device(object):
 
-	#list of options for the howItWorks entry
+	#: List of options for the howItWorks entry.
 	_howItWorksOptions = ['yes','no']
 
-	#list of subtypes
+	#: List of subtypes.
 	_subtypes = []
 
-	#allowed years of commercialization
+	#: Allowed years of commercialization.
 	_years = [
 		'not-specified',
 		'2011',
@@ -61,8 +61,8 @@ class Device(object):
 		'1993',
 		'1992'
 	]
-	
-	#list of interfaces
+
+	#: List of allowed interfaces.
 	_interfaces = []
 
 	_status = True
@@ -97,7 +97,7 @@ class Device(object):
 		self._post['interface'] = self._interface
 		self._post['description'] = self._description.replace("\n","\r\n")
 		self._post['driver'] = self._driver
-		
+
 	def htmlentitiesDecode(self,string):
 		"""Replace HTML entities with UTF-8 characters."""
 		for entity,code in htmlentitydefs.name2codepoint.iteritems():
@@ -152,7 +152,7 @@ class Device(object):
 
 	def getType(self):
 		return self._type
-		
+
 	def getVendor(self):
 		return self._vendor
 
@@ -202,7 +202,7 @@ class Device(object):
 
 	def setType(self,ttype):
 		self._type = ttype
-		
+
 	def setVendor(self,vendor):
 		self._vendor = vendor
 
@@ -250,12 +250,13 @@ class Device(object):
 
 class Videocard(Device):
 
+	_interfaces = ['not-specified','PCI','AGP','PCI-E','ISA','MCA','VLB']
+	_howItWorksOptions = ['works_with_3D','works_without_3D','does_not_work']
+
 	def __init__(self):
 		super(Videocard, self).__init__()
 		self._type = 'videocard'
 		self._howItWorks = 'does_not_work'
-		self._interfaces = ['not-specified','PCI','AGP','PCI-E','ISA','MCA','VLB']
-		self._howItWorksOptions = ['works_with_3D','works_without_3D','does_not_work']
 		self._icon = 'videocard.png'
 
 	def setPost(self):
@@ -264,11 +265,12 @@ class Videocard(Device):
 
 class Wifi(Device):
 
+	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
+
 	def __init__(self):
 		super(Wifi, self).__init__()
 		self._type = 'wifi'
 		self._howItWorks = 'no'
-		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
 		self._icon = 'wifi.png'
 
 	def setPost(self):
@@ -277,11 +279,12 @@ class Wifi(Device):
 
 class Soundcard(Device):
 
+	_interfaces = ['not-specified','PCI','ISA','USB','Firewire','Parallel','PCI-E','PCMCIA']
+
 	def __init__(self):
 		super(Soundcard, self).__init__()
 		self._type = 'soundcard'
 		self._howItWorks = 'no'
-		self._interfaces = ['not-specified','PCI','ISA','USB','Firewire','Parallel','PCI-E','PCMCIA']
 		self._icon = 'soundcard.png'
 
 	def setPost(self):
@@ -290,13 +293,14 @@ class Soundcard(Device):
 
 class Printer(Device):
 
+	_interfaces = ['not-specified','USB','Serial','Parallel','Firewire','SCSI','Ethernet']
+	_howItWorksOptions = ['A-Full','B-Partial','C-None']
+	_subtypes = ['not-specified','laser','inkjet','other']
+
 	def __init__(self):
 		super(Printer, self).__init__()
 		self._type = 'printer'
 		self._howItWorks = 'C-None'
-		self._interfaces = ['not-specified','USB','Serial','Parallel','Firewire','SCSI','Ethernet']
-		self._howItWorksOptions = ['A-Full','B-Partial','C-None']
-		self._subtypes = ['not-specified','laser','inkjet','other']
 		self._icon = 'printer.png'
 
 	def setPost(self):
@@ -304,14 +308,16 @@ class Printer(Device):
 		self._post['compatibility'] = self._howItWorks
 		self._post['subtype'] = self._subtype
 
+
 class Scanner(Device):
+
+	_interfaces = ['not-specified','USB','Serial','Parallel','Firewire','SCSI','Ethernet']
+	_howItWorksOptions = ['A-Full','B-Partial','C-None']
 
 	def __init__(self):
 		super(Scanner, self).__init__()
 		self._type = 'scanner'
 		self._howItWorks = 'C-None'
-		self._interfaces = ['not-specified','USB','Serial','Parallel','Firewire','SCSI','Ethernet']
-		self._howItWorksOptions = ['A-Full','B-Partial','C-None']
 		self._icon = 'scanner.png'
 
 	def setPost(self):
@@ -320,11 +326,12 @@ class Scanner(Device):
 
 class Threegcard(Device):
 
+	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
+
 	def __init__(self):
 		super(Threegcard, self).__init__()
 		self._type = '3G-card'
 		self._howItWorks = 'no'
-		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
 		self._icon = '3G-card.png'
 
 	def setPost(self):
@@ -333,11 +340,12 @@ class Threegcard(Device):
 
 class Webcam(Device):
 
+	_interfaces = ['not-specified','USB','Firewire','Parallel','Wifi','Serial']
+
 	def __init__(self):
 		super(Webcam, self).__init__()
 		self._type = 'webcam'
 		self._howItWorks = 'no'
-		self._interfaces = ['not-specified','USB','Firewire','Parallel','Wifi','Serial']
 		self._icon = 'webcam.png'
 
 	def setPost(self):
@@ -346,11 +354,12 @@ class Webcam(Device):
 
 class Bluetooth(Device):
 
+	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
+
 	def __init__(self):
 		super(Bluetooth, self).__init__()
 		self._type = 'bluetooth'
 		self._howItWorks = 'no'
-		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
 		self._icon = 'bluetooth.png'
 
 	def setPost(self):
@@ -359,11 +368,12 @@ class Bluetooth(Device):
 
 class Acquisitioncard(Device):
 
+	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
+
 	def __init__(self):
 		super(Acquisitioncard, self).__init__()
 		self._type = 'acquisition-card'
 		self._howItWorks = 'no'
-		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
 		self._icon = 'acquisition-card.png'
 
 	def setPost(self):
@@ -372,41 +382,43 @@ class Acquisitioncard(Device):
 
 class Fingerprintreader(Device):
 
+	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
+
 	def __init__(self):
 		super(Fingerprintreader, self).__init__()
 		self._type = 'fingerprint-reader'
 		self._howItWorks = 'no'
-		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
 		self._icon = 'fingerprint-reader.png'
 
 	def setPost(self):
 		super(Fingerprintreader, self).setPost()
 		self._post['fingerprint_works'] = self._howItWorks
 
+
 class Ethernetcard(Device):
+
+	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
 
 	def __init__(self):
 		super(Ethernetcard, self).__init__()
 		self._type = 'ethernet-card'
 		self._howItWorks = 'no'
-		self._interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
 		self._icon = 'ethernet-card.png'
 
 	def setPost(self):
 		super(Ethernetcard, self).setPost()
 		self._post['ethernet_card_works'] = self._howItWorks
-		
+
+
 class Unknown(Device):
+
+	_interfaces = ['not-specified','USB']
 
 	def __init__(self):
 		super(Unknown, self).__init__()
 		self._type = 'unknown'
 		self._howItWorks = 'no'
-		self._interfaces = ['not-specified','USB']
 		self._icon = 'unknown.png'
-
-	def setPost(self):
-		super(Unknown, self).setPost()
 
 
 # Local Variables:
