@@ -11,6 +11,8 @@ h-client, a client for an h-source server (such as http://www.h-node.com)
 * Distribute (packaged as python-distribute or python2-distribute)
 * PycURL
 * PyGTK
+* pciutils (for lspci)
+* usbutils (for lsusb)
 
 If PycURL is not found, setup.py will install it.
 
