@@ -162,12 +162,20 @@ class Device(object):
 	def getOtherNames(self):
 		return self._otherNames
 
-	def getKernel(self):
+	@property
+	def kernel(self):
+		"""Version number of first kernel with which the device was tested."""
 		return self._kernel
+
+	@kernel.setter
+	def kernel(self, value):
+		"""Set kernel version."""
+		# TODO validate it, since not all values are allowed
+		self._kernel = value
 
 	def getDistributions(self):
 		return self._distributions
-		
+
 	def getInterface(self):
 		return self._interface
 
@@ -203,9 +211,6 @@ class Device(object):
 
 	def setOtherNames(self,otherNames):
 		self._otherNames = otherNames
-
-	def setKernel(self,kernel):
-		self._kernel = kernel
 
 	def setDistributions(self,distributions):
 		self._distributions = distributions
