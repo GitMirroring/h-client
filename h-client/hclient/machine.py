@@ -226,6 +226,8 @@ def getTypes():
 
 def getType(Class):
 	"""Get the type from the Class id."""
+	if isinstance(Class, int):
+		Class = "%04x" % Class
 	Classes = _types.keys()
 	if Class in Classes:
 		return _types[Class]['type']
@@ -241,6 +243,8 @@ def getClassFromType(Type):
 
 def getController(Class):
 	"""Get the controller from the Class id."""
+	if isinstance(Class, int):
+		Class = "%04x" % Class
 	Classes = _types.keys()
 	if Class in Classes:
 		return _types[Class]['controller']
