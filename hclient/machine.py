@@ -301,7 +301,7 @@ def get_lspci_data():
 
 
 #: Regular expression matching a row of ``lsusb`` output.
-_LSUSB_ROW = re.compile(r"^\s*((?:[a-zA-Z:]+ )*[a-zA-Z:]+)\s+((?:[^\s].*[^\s])?)\s*$")
+_LSUSB_ROW = re.compile(r"^\s*((?:[a-zA-Z:]+ )*[a-zA-Z:]+)\s+((?:[^\s](?:.*[^\s])?)?)\s*$")
 #: Regular expression matching value of ``idVendor`` and similar fields.
 _NAMED_USBID = re.compile(r"^0x([a-zA-Z0-9]{4})\s*(.*)\s*$")
 #: Regular expression matching value of ``bInterfaceClass`` and similar fields.
