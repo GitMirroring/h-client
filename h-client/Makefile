@@ -37,6 +37,14 @@ else ifneq ($(shell which coverage 2>/dev/null),)
 COVERAGE=coverage
 endif
 
+ifndef PYTHON
+ifneq ($(shell which python2 2>/dev/null),)
+PYTHON=python2
+else
+PYTHON=python
+endif
+endif
+
 # all: $(DOCS) Makefile
 all:
 
