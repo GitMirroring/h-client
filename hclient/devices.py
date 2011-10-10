@@ -37,6 +37,9 @@ class Device(object):
 	#: List of subtypes.
 	_subtypes = []
 
+	#: list of options for the entry "Does it adopt any technique to track users?"
+	_it_tracks_users_options = []
+	
 	#: Allowed years of commercialization.
 	_years = [
 		'not-specified',
@@ -85,6 +88,7 @@ class Device(object):
 		self._driver = ''
 		self._description = ''
 		self._subtype = 'not-specified'
+		self._it_tracks_users = 'not-specified'
 		self._icon = 'unknown.png'
 
 	def setPost(self):
@@ -138,6 +142,12 @@ class Device(object):
 	def getSubtype(self):
 		return self._subtype
 
+	def getItTracksUsers(self):
+		return self._it_tracks_users
+
+	def getItTracksUsersOptions(self):
+		return self._it_tracks_users_options
+		
 	def getSubtypes(self):
 		return self._subtypes
 
@@ -202,6 +212,9 @@ class Device(object):
 
 	def setType(self,ttype):
 		self._type = ttype
+
+	def setItTracksUsers(self,it_tracks_users):
+		self._it_tracks_users = it_tracks_users
 
 	def setVendor(self,vendor):
 		self._vendor = vendor
@@ -296,6 +309,7 @@ class Printer(Device):
 	_interfaces = ['not-specified','USB','Serial','Parallel','Firewire','SCSI','Ethernet']
 	_howItWorksOptions = ['A-Full','B-Partial','C-None']
 	_subtypes = ['not-specified','laser','inkjet','other']
+	_it_tracks_users_options = ['not-specified','no','yes']
 
 	def __init__(self):
 		super(Printer, self).__init__()
@@ -307,6 +321,7 @@ class Printer(Device):
 		super(Printer, self).setPost()
 		self._post['compatibility'] = self._howItWorks
 		self._post['subtype'] = self._subtype
+		self._post['it_tracks_users'] = self._it_tracks_users
 
 
 class Scanner(Device):
