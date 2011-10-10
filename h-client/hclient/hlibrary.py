@@ -241,6 +241,7 @@ class Client:
 			dev.setDriver(self.devices[deviceCode][0].getDriver())
 			dev.setDescription(self.devices[deviceCode][0].getDescription())
 			dev.setSubtype(self.devices[deviceCode][0].getSubtype())
+			dev.setItTracksUsers(self.devices[deviceCode][0].getItTracksUsers())
 			dev.setIcon(nType+".png")
 
 			Class = machine.getClassFromType(nType)
@@ -299,6 +300,12 @@ class Client:
 												#set the subtype
 												subtype = device.getElementsByTagName("subtype")[0].childNodes[0].data.encode('utf-8')
 												dev[0].setSubtype(subtype)
+
+												try:
+													it_tracks_users = device.getElementsByTagName("it_tracks_users")[0].childNodes[0].data.encode('utf-8')
+													dev[0].setItTracksUsers(it_tracks_users)
+												except:
+													pass
 										else:
 											works = device.getElementsByTagName("it_works")[0].childNodes[0].data.encode('utf-8')
 
