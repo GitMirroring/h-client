@@ -70,6 +70,8 @@ class hclient:
 
 		self.currentDevice.setSubtype(self.getActive(self.subtypeCombo))
 
+		self.currentDevice.setItTracksUsers(self.getActive(self.itTracksUsersCombo))
+		
 		self.currentDevice.setYear(self.getActive(self.commYearCombo))
 
 		self.currentDevice.setInterface(self.getActive(self.interfaceCombo))
@@ -176,6 +178,8 @@ class hclient:
 			self.setDriverEntry()
 			#set the description entry
 			self.setDescriptionEntry()
+			#set the it_tracks_users entry
+			self.setItTracksUsersEntry()
 
 	#change the type of a device
 	def changeType(self,widget):
@@ -225,7 +229,19 @@ class hclient:
 
 		self.subtypeCombo.set_active(index)
 
+	def setItTracksUsersEntry(self):
+		"""set the subtype entry (in the case pf printers)"""
+		self.itTracksUsersCombo.get_model().clear()
+		for option in self.currentDevice.getItTracksUsersOptions():
+			self.itTracksUsersCombo.append_text(option)
 
+		if self.currentDevice.getItTracksUsers() in self.currentDevice.getItTracksUsersOptions():
+			index = self.currentDevice.getItTracksUsersOptions().index(self.currentDevice.getItTracksUsers())
+		else:
+			index = 0
+
+		self.itTracksUsersCombo.set_active(index)
+		
 	#set the year of commercialization
 	def setCommYearEntry(self):
 		self.commYearCombo.get_model().clear()
@@ -988,7 +1004,7 @@ class hclient:
 		label_base = gtk.Label("Base")
 		label_adv = gtk.Label("Advanced")
 
-		self.rightTable = gtk.Table(5, 2, False)
+		self.rightTable = gtk.Table(6, 2, False)
 		self.rightTableAdvances = gtk.Table(6, 2, False)
 
 		self.rightTable.set_border_width(5)
@@ -1154,7 +1170,19 @@ class hclient:
 		#add the combo to the table
 		self.rightTable.attach(self.howItWorksCombo, 1, 2, 4, 5)
 		
+		###it tracks users
+		#how it works label
+		self.howItTracksUsersLabel = gtk.Label("Does it adopt any technique to track users?")
+		self.howItTracksUsersLabel.set_alignment(0.70,0.5)
+		#add the label
+		self.rightTable.attach(self.howItTracksUsersLabel, 0, 1, 5, 6)
 
+		self.itTracksUsersCombo = gtk.combo_box_new_text()
+
+		#add the combo to the table
+		self.rightTable.attach(self.itTracksUsersCombo, 1, 2, 5, 6)
+
+		
 		### driver
 		#driver label
 		self.driverLabel = gtk.Label("Free driver used:")
