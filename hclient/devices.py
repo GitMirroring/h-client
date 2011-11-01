@@ -424,6 +424,19 @@ class Ethernetcard(Device):
 		super(Ethernetcard, self).setPost()
 		self._post['ethernet_card_works'] = self._howItWorks
 
+class Sdcardreader(Device):
+
+	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
+
+	def __init__(self):
+		super(Sdcardreader, self).__init__()
+		self._type = 'sd-card-reader'
+		self._howItWorks = 'no'
+		self._icon = 'sd-card-reader.png'
+
+	def setPost(self):
+		super(Sdcardreader, self).setPost()
+		self._post['sd_card_works'] = self._howItWorks
 
 class Unknown(Device):
 

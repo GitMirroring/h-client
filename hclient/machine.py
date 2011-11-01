@@ -86,6 +86,8 @@ def getObject(Class):
 		return devices.Videocard()
 	elif Class == '0400' or Class == '0401' or Class == '0480':
 		return devices.Acquisitioncard()
+	elif Class == '0805':
+		return devices.Sdcardreader()
 	elif Class == '070100' or Class == '070101' or Class == '070102' or Class == '070103' or Class == '0701ff':
 		return devices.Printer()
 	elif Class == '0e0100' or Class == 'ff0100':
@@ -126,6 +128,8 @@ def getObjectFromType(Type):
 		return devices.Threegcard()
 	elif Type == 'ethernet-card':
 		return devices.Ethernetcard()
+	elif Type == 'sd-card-reader':
+		return devices.Sdcardreader()
 
 
 def addLeadingZero(string):
@@ -163,6 +167,10 @@ _types = {
 	'0480'	: 	{
 		'type'		: 'acquisition-card',
 		'controller': 'acquisitioncards'
+		},
+	'0805'	: 	{
+		'type'		: 'sd-card-reader',
+		'controller': 'sdcardreaders'
 		},
 	'070100'	: 	{
 		'type'		: 'printer',
