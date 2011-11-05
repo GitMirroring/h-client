@@ -303,7 +303,7 @@ def parse_lspci(lspci_output):
 
 def get_lspci_data():
 	"""Run ``lspci -vmmnnk`` and return output parsed by `parse_lspci`."""
-	process = subprocess.Popen(("lspci", "-vmmnn"), stdout=subprocess.PIPE,
+	process = subprocess.Popen(("lspci", "-vmmnnk"), stdout=subprocess.PIPE,
 							   stderr=subprocess.PIPE)
 	return parse_lspci(process.communicate()[0])
 
