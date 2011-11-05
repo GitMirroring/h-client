@@ -24,6 +24,8 @@ img/devices/big/sd-card-reader.png
 
 icons taken from the Crystal Projects icons (http://www.everaldo.com/crystal/?action=downloads), licensed under the LGPL license
 
+img/help.png
+
 img/devices/small/videocard.png
 img/devices/small/3G-card.png
 img/devices/small/acquisition-card.png.png

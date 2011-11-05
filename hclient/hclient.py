@@ -27,6 +27,7 @@ import pkg_resources
 from hclient.hlibrary import Client
 from hclient import machine
 
+from hclient.l10n import l10n
 
 def get_img_path(name):
 	""""Return path to image resource file of specified name."""
@@ -230,7 +231,7 @@ class hclient:
 		self.subtypeCombo.set_active(index)
 
 	def setItTracksUsersEntry(self):
-		"""set the subtype entry (in the case pf printers)"""
+		"""set the itTracksUsers entry (in the case pf printers)"""
 		self.itTracksUsersCombo.get_model().clear()
 		for option in self.currentDevice.getItTracksUsersOptions():
 			self.itTracksUsersCombo.append_text(option)
@@ -814,6 +815,17 @@ class hclient:
 		gtk.main_quit()
 		return False
 
+	def getHelpButton(self):
+		"""Return an entry help button"""
+		img = gtk.Image()
+		img.set_from_stock(gtk.STOCK_DIALOG_QUESTION,gtk.ICON_SIZE_SMALL_TOOLBAR)
+		img.set_tooltip_text('More info')
+		helpButton = gtk.Button()
+		helpButton.set_image(img)
+		helpButton.props.relief = gtk.RELIEF_NONE
+		helpButton.set_size_request(1, -1)
+		return helpButton
+
 	def __init__(self):
 
 		#does it have to submit after the login?
@@ -1004,8 +1016,8 @@ class hclient:
 		label_base = gtk.Label("Base")
 		label_adv = gtk.Label("Advanced")
 
-		self.rightTable = gtk.Table(6, 2, False)
-		self.rightTableAdvances = gtk.Table(6, 2, False)
+		self.rightTable = gtk.Table(6, 3, False)
+		self.rightTableAdvances = gtk.Table(6, 3, False)
 
 		self.rightTable.set_border_width(5)
 		self.rightTableAdvances.set_border_width(5)
@@ -1031,6 +1043,9 @@ class hclient:
 		#add the combo to the table
 		self.rightTable.attach(self.typeCombo, 1, 2, 0, 1)
 		self.typeCombo.connect("changed", self.changeType)
+
+		##create the help icon widget
+		self.rightTable.attach(self.getHelpButton(), 2, 3, 0, 1)
 		
 		### model
 		#model name label
@@ -1044,6 +1059,8 @@ class hclient:
 		#add the input to the table
 		self.rightTable.attach(self.modelNameEntry, 1, 2, 1, 2)
 
+		##create the help icon widget
+		self.rightTable.attach(self.getHelpButton(), 2, 3, 1, 2)
 
 		### other names
 		#other names label
@@ -1052,7 +1069,7 @@ class hclient:
 		self.otherNamesLabel.set_alignment(0.83,0.5)
 		self.otherNamesLabel.set_justify(gtk.JUSTIFY_RIGHT)
 		self.rightTable.attach(self.otherNamesLabel, 0, 1, 2, 3)
-		
+
 		#other names text area
 		s = gtk.ScrolledWindow()
 		s.set_shadow_type(gtk.SHADOW_ETCHED_IN)
@@ -1070,10 +1087,13 @@ class hclient:
 		s.show_all()
 		self.rightTable.attach(s, 1, 2, 2, 3)
 
+		##create the help icon widget
+		self.rightTable.attach(self.getHelpButton(), 2, 3, 2, 3)
 		
 		### vendorid:productid
 		#vendorid:productid label
 		self.vendorIdProductIdLabel = gtk.Label("VendorID:productID code:")
+		self.vendorIdProductIdLabel.set_size_request(230, -1)
 		self.vendorIdProductIdLabel.set_alignment(0.88,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.vendorIdProductIdLabel, 0, 1, 0, 1)
@@ -1085,7 +1105,9 @@ class hclient:
 		#add the input to the table
 		self.rightTableAdvances.attach(self.vendorIdProductIdEntry, 1, 2, 0, 1)
 
-
+		##create the help icon widget
+		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 0, 1)
+		
 		###subtype
 		#subtype label
 		self.subtypeLabel = gtk.Label("Subtype:")
@@ -1098,6 +1120,8 @@ class hclient:
 		#add the input to the table
 		self.rightTableAdvances.attach(self.subtypeCombo, 1, 2, 1, 2)
 
+		##create the help icon widget
+		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 1, 2)
 		
 		###year of commercialization
 		#year of commercialization label
@@ -1111,7 +1135,9 @@ class hclient:
 		#add the combo to the table
 		self.rightTableAdvances.attach(self.commYearCombo, 1, 2, 2, 3)
 
-
+		##create the help icon widget
+		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 2, 3)
+		
 		###interface
 		#interface label
 		self.interfaceLabel = gtk.Label("Interface:")
@@ -1128,7 +1154,9 @@ class hclient:
 		#add the combo to the table
 		self.rightTableAdvances.attach(self.interfaceCombo, 1, 2, 3, 4)
 
-
+		##create the help icon widget
+		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 3, 4)
+		
 		### distribution
 		#distribution label
 		self.distributionLabel = gtk.Label("Distribution used: ")
@@ -1144,6 +1172,8 @@ class hclient:
 		#add the input
 		self.rightTable.attach(self.distributionEntry, 1, 2, 3, 4)
 
+		##create the help icon widget
+		self.rightTable.attach(self.getHelpButton(), 2, 3, 3, 4)
 
 		### kernel
 		#kernel label
@@ -1157,7 +1187,9 @@ class hclient:
 		#add the input
 		self.rightTableAdvances.attach(self.kernelEntry, 1, 2, 4, 5)
 
-
+		##create the help icon widget
+		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 4, 5)
+		
 		###how it works
 		#how it works label
 		self.howItWorksLabel = gtk.Label("Does it work?")
@@ -1169,6 +1201,9 @@ class hclient:
 
 		#add the combo to the table
 		self.rightTable.attach(self.howItWorksCombo, 1, 2, 4, 5)
+
+		##create the help icon widget
+		self.rightTable.attach(self.getHelpButton(), 2, 3, 4, 5)
 		
 		###it tracks users
 		#how it works label
@@ -1182,6 +1217,8 @@ class hclient:
 		#add the combo to the table
 		self.rightTable.attach(self.itTracksUsersCombo, 1, 2, 5, 6)
 
+		##create the help icon widget
+		self.rightTable.attach(self.getHelpButton(), 2, 3, 5, 6)
 		
 		### driver
 		#driver label
@@ -1195,6 +1232,8 @@ class hclient:
 		#add the input
 		self.rightTableAdvances.attach(self.driverEntry, 1, 2, 5, 6)
 
+		##create the help icon widget
+		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 5, 6)
 		
 		### description
 		#description label
