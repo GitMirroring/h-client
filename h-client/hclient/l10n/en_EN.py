@@ -41,7 +41,7 @@ ENTRIES_HELP_TEXT = {
 		"distribution"	:	{
 				"all"	:	"Choose the GNU/Linux distribution used for the test. Only distributions that are considered fully free can be used to test the hardware that will be submitted to h-node.",
 			},
-		"howItWorks"	:	{
+		"it_works"	:	{
 				"all"	:	"Does it work with free software?",
 
 				"videocard"	:	"How does it work with free software? You can also specify if the 3D acceleration works or not with the free driver.",
@@ -49,6 +49,42 @@ ENTRIES_HELP_TEXT = {
 				"printer"	:	"Choose the compatibility with free software.\n\n There are three levels:\n - Class A (Full): all device functions and features are supported\n - Class B (Partial): printing supported but possibly at limited speed or print quality; scanning and/or faxing on some multifunction devices may not be supported\n - Class C (None): the printer does not work with free software",
 
 				"scanner"	:	"Choose the compatibility with free software.\n\n There are three levels:\n - Class A (Full): all device functions and features are supported\n - Class B (Partial): scanning supported but possibly at limited speed or quality; some other features may not be supported\n - Class C (None): the scanner does not work with free software",
+			},
+		"it_tracks_users"	:	{
+				"all"	:	"test it_tracks_users",
+
+				"printer"	:	"test it_tracks_users",
+
+			},
+		"vendorid_productid"	:	{
+				"all"	:	"test vendorid_productid",
+
+				"printer"	:	"test vendorid_productid",
+			},
+		"subtype"	:	{
+				"all"	:	"test subtype",
+
+				"printer"	:	"test subtype",
+			},
+		"year"	:	{
+				"all"	:	"test comm_year",
+
+				"printer"	:	"test comm_year",
+			},
+		"interface"	:	{
+				"all"	:	"test comm_year",
+
+				"printer"	:	"test comm_year",
+			},
+		"kernel_libre"	:	{
+				"all"	:	"test comm_year",
+
+				"printer"	:	"test comm_year",
+			},
+		"driver"	:	{
+				"all"	:	"test comm_year",
+
+				"printer"	:	"test comm_year",
 			},
 	}
 
