@@ -30,7 +30,10 @@ import locale
 from hclient.l10n import en_EN
 
 
-def getLocaleLangCode():
-	loc_lang_code = locale.getdefaultlocale()
+def getEntryHelp(entry,category):
+	if category in ENTRIES_HELP_TEXT[entry]:
+		return ENTRIES_HELP_TEXT[entry][category]
+	else:
+		return ENTRIES_HELP_TEXT[entry]["all"]
 
 

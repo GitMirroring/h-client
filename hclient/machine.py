@@ -376,7 +376,7 @@ def createDevices(pci_devices=None, usb_devices=None):
 	if usb_devices is None:
 		usb_devices = get_lsusb_data()
 	for pci_device in pci_devices:
-		# TODO it would be more elegant to use ints here
+		# TODO it would be more elegant to use ints here 
 		device_class = "%04x" % pci_device["Class"][1]
 		dev = getObject(device_class)
 		if not dev:
