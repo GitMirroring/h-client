@@ -46,45 +46,35 @@ ENTRIES_HELP_TEXT = {
 
 				"videocard"	:	"How does it work with free software? You can also specify if the 3D acceleration works or not with the free driver.",
 
-				"printer"	:	"Choose the compatibility with free software.\n\n There are three levels:\n - Class A (Full): all device functions and features are supported\n - Class B (Partial): printing supported but possibly at limited speed or print quality; scanning and/or faxing on some multifunction devices may not be supported\n - Class C (None): the printer does not work with free software",
+				"printer"	:	"Choose the compatibility level with free software.\n\n There are three levels:\n - Class A (Full): all device functions and features are supported\n - Class B (Partial): printing supported but possibly at limited speed or print quality; scanning and/or faxing on some multifunction devices may not be supported\n - Class C (None): the printer does not work with free software",
 
-				"scanner"	:	"Choose the compatibility with free software.\n\n There are three levels:\n - Class A (Full): all device functions and features are supported\n - Class B (Partial): scanning supported but possibly at limited speed or quality; some other features may not be supported\n - Class C (None): the scanner does not work with free software",
+				"scanner"	:	"Choose the compatibility level with free software.\n\n There are three levels:\n - Class A (Full): all device functions and features are supported\n - Class B (Partial): scanning supported but possibly at limited speed or quality; some other features may not be supported\n - Class C (None): the scanner does not work with free software",
 			},
 		"it_tracks_users"	:	{
-				"all"	:	"test it_tracks_users",
+				"all"	:	"entry used only for printers",
 
-				"printer"	:	"test it_tracks_users",
+				"printer"	:	"Some color laser printer models print yellow tracking dots on their output.\n\nThis is a list in progress of printer models that do or do not print yellow tracking dots on their output:\nhttps://www.eff.org/pages/list-printers-which-do-or-do-not-display-tracking-dots\n\nIn most cases, we are confident that the arrangement of dots is intentional and is intended to track users.\n\nPlease choose not-specified if your printer is not in the list or if you have verified that your printer does not print yellow dots",
 
 			},
 		"vendorid_productid"	:	{
 				"all"	:	"test vendorid_productid",
-
-				"printer"	:	"test vendorid_productid",
 			},
 		"subtype"	:	{
-				"all"	:	"test subtype",
+				"all"	:	"entry used only for printers",
 
 				"printer"	:	"test subtype",
 			},
 		"year"	:	{
 				"all"	:	"test comm_year",
-
-				"printer"	:	"test comm_year",
 			},
 		"interface"	:	{
 				"all"	:	"test comm_year",
-
-				"printer"	:	"test comm_year",
 			},
 		"kernel_libre"	:	{
 				"all"	:	"test comm_year",
-
-				"printer"	:	"test comm_year",
 			},
 		"driver"	:	{
 				"all"	:	"test comm_year",
-
-				"printer"	:	"test comm_year",
 			},
 	}
 

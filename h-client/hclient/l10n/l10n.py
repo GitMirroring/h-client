@@ -31,9 +31,9 @@ from hclient.l10n import en_EN
 
 
 def getEntryHelp(entry,category):
-	if category in ENTRIES_HELP_TEXT[entry]:
-		return ENTRIES_HELP_TEXT[entry][category]
+	if category in en_EN.ENTRIES_HELP_TEXT[entry]:
+		return en_EN.ENTRIES_HELP_TEXT[entry][category]
 	else:
-		return ENTRIES_HELP_TEXT[entry]["all"]
+		return en_EN.ENTRIES_HELP_TEXT[entry]["all"]
 
 

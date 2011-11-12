@@ -459,12 +459,45 @@ class hclient:
 		
 		self.distroHelperWindow.show_all()
 
+	def openHelpWindow(self, widget, data = None):
+		"""Open the window with the entry help"""
+		self.helpWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
+		self.helpWindow.set_title("help window")
+		self.helpWindow.set_position(gtk.WIN_POS_CENTER)
+		self.helpWindow.set_icon_from_file(get_img_path("icon.png"))
+		self.helpWindow.set_size_request(300, -1)
+		self.helpWindow.set_transient_for(self.window)
+		self.helpWindow.set_modal(True)
+
+		vbox = gtk.VBox(False, 0)
+		vbox.set_border_width(10)
+		self.helpWindow.add(vbox)
+
+		sw = gtk.ScrolledWindow()
+		sw.set_policy(gtk.POLICY_NEVER, gtk.POLICY_NEVER)
+
+		noticeText = gtk.TextView()
+		noticeText.set_editable(False)
+		noticeText.modify_base(gtk.STATE_NORMAL, self.helpWindow.get_style().bg[gtk.STATE_NORMAL] )
+
+		noticeText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
+
+		textbuffer = gtk.TextBuffer(table=None)
+		helpText = l10n.getEntryHelp(data,self.currentDevice.getType())
+		textbuffer.set_text(helpText)
+		noticeText.set_buffer(textbuffer)
+
+		sw.add(noticeText)
+
+		vbox.pack_start(sw, False, True, 5)
+		self.helpWindow.show_all()
+		
+		
 	#start the window containing the license notice
 	def openLicenseNoticeWindow(self,widget):
 		result = self.client.getLicenseNotice();
 
 		if result:
-			#window for preferences
 			self.licenseNoticeWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
 			self.licenseNoticeWindow.set_title("license notice")
 			self.licenseNoticeWindow.set_position(gtk.WIN_POS_CENTER)
@@ -477,10 +510,6 @@ class hclient:
 			vbox.set_border_width(10)
 			self.licenseNoticeWindow.add(vbox)
 
-
-			#print result
-			##if result
-
 			#description input
 			sw = gtk.ScrolledWindow()
 			#sw.set_shadow_type(gtk.SHADOW_ETCHED_IN)
@@ -489,7 +518,6 @@ class hclient:
 			noticeText = gtk.TextView()
 			#noticeText.set_decorated(False)
 			noticeText.set_editable(False)
-			#noticeText.modify_base(gtk.STATE_NORMAL, gtk.gdk.Color(50,100,150) )
 			noticeText.modify_base(gtk.STATE_NORMAL, self.licenseNoticeWindow.get_style().bg[gtk.STATE_NORMAL] )
 
 			noticeText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
@@ -815,7 +843,7 @@ class hclient:
 		gtk.main_quit()
 		return False
 
-	def getHelpButton(self):
+	def getHelpButton(self, data = None):
 		"""Return an entry help button"""
 		img = gtk.Image()
 		img.set_from_stock(gtk.STOCK_DIALOG_QUESTION,gtk.ICON_SIZE_SMALL_TOOLBAR)
@@ -824,6 +852,7 @@ class hclient:
 		helpButton.set_image(img)
 		helpButton.props.relief = gtk.RELIEF_NONE
 		helpButton.set_size_request(1, -1)
+		helpButton.connect("clicked", self.openHelpWindow, data)
 		return helpButton
 
 	def __init__(self):
@@ -1045,7 +1074,7 @@ class hclient:
 		self.typeCombo.connect("changed", self.changeType)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton(), 2, 3, 0, 1)
+		self.rightTable.attach(self.getHelpButton("type"), 2, 3, 0, 1)
 		
 		### model
 		#model name label
@@ -1060,7 +1089,7 @@ class hclient:
 		self.rightTable.attach(self.modelNameEntry, 1, 2, 1, 2)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton(), 2, 3, 1, 2)
+		self.rightTable.attach(self.getHelpButton("model_name"), 2, 3, 1, 2)
 
 		### other names
 		#other names label
@@ -1088,7 +1117,7 @@ class hclient:
 		self.rightTable.attach(s, 1, 2, 2, 3)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton(), 2, 3, 2, 3)
+		self.rightTable.attach(self.getHelpButton("other_names"), 2, 3, 2, 3)
 		
 		### vendorid:productid
 		#vendorid:productid label
@@ -1106,7 +1135,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.vendorIdProductIdEntry, 1, 2, 0, 1)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 0, 1)
+		self.rightTableAdvances.attach(self.getHelpButton("vendorid_productid"), 2, 3, 0, 1)
 		
 		###subtype
 		#subtype label
@@ -1121,7 +1150,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.subtypeCombo, 1, 2, 1, 2)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 1, 2)
+		self.rightTableAdvances.attach(self.getHelpButton("subtype"), 2, 3, 1, 2)
 		
 		###year of commercialization
 		#year of commercialization label
@@ -1136,7 +1165,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.commYearCombo, 1, 2, 2, 3)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 2, 3)
+		self.rightTableAdvances.attach(self.getHelpButton("year"), 2, 3, 2, 3)
 		
 		###interface
 		#interface label
@@ -1155,7 +1184,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.interfaceCombo, 1, 2, 3, 4)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 3, 4)
+		self.rightTableAdvances.attach(self.getHelpButton("interface"), 2, 3, 3, 4)
 		
 		### distribution
 		#distribution label
@@ -1173,7 +1202,7 @@ class hclient:
 		self.rightTable.attach(self.distributionEntry, 1, 2, 3, 4)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton(), 2, 3, 3, 4)
+		self.rightTable.attach(self.getHelpButton("distribution"), 2, 3, 3, 4)
 
 		### kernel
 		#kernel label
@@ -1188,7 +1217,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.kernelEntry, 1, 2, 4, 5)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 4, 5)
+		self.rightTableAdvances.attach(self.getHelpButton("kernel_libre"), 2, 3, 4, 5)
 		
 		###how it works
 		#how it works label
@@ -1203,7 +1232,7 @@ class hclient:
 		self.rightTable.attach(self.howItWorksCombo, 1, 2, 4, 5)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton(), 2, 3, 4, 5)
+		self.rightTable.attach(self.getHelpButton("it_works"), 2, 3, 4, 5)
 		
 		###it tracks users
 		#how it works label
@@ -1218,7 +1247,7 @@ class hclient:
 		self.rightTable.attach(self.itTracksUsersCombo, 1, 2, 5, 6)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton(), 2, 3, 5, 6)
+		self.rightTable.attach(self.getHelpButton("it_tracks_users"), 2, 3, 5, 6)
 		
 		### driver
 		#driver label
@@ -1233,7 +1262,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.driverEntry, 1, 2, 5, 6)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton(), 2, 3, 5, 6)
+		self.rightTableAdvances.attach(self.getHelpButton("driver"), 2, 3, 5, 6)
 		
 		### description
 		#description label
