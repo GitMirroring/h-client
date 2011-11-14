@@ -67,7 +67,8 @@ class hclient:
 
 		otherNamesBuffer = self.otherNamesText.get_buffer()
 		startiter, enditer = otherNamesBuffer.get_bounds()
-		self.currentDevice.setOtherNames(otherNamesBuffer.get_text(startiter, enditer))
+		self.currentDevice.setOtherNames([])
+		self.currentDevice.addOtherNames(otherNamesBuffer.get_text(startiter, enditer))
 
 		self.currentDevice.setSubtype(self.getActive(self.subtypeCombo))
 
@@ -209,7 +210,7 @@ class hclient:
 	#set the other names entry
 	def setOtherNamesEntry(self):
 		textbuffer = gtk.TextBuffer(table=None)
-		textbuffer.set_text(self.currentDevice.getOtherNames())
+		textbuffer.set_text(self.currentDevice.createOtherNamesEntry())
 		self.otherNamesText.set_buffer(textbuffer)
 
 	#set the vendorid:productid entry

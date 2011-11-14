@@ -57,7 +57,7 @@ ENTRIES_HELP_TEXT = {
 
 			},
 		"vendorid_productid"	:	{
-				"all"	:	"the vendorid:productid code is a code used to univocally identify a chipset.",
+				"all"	:	"the vendorid:productid code is used to identify the chipset of your device",
 			},
 		"subtype"	:	{
 				"all"	:	"entry used only for printers",

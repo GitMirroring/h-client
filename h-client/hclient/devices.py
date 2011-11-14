@@ -77,7 +77,7 @@ class Device(object):
 		self._type = ''
 		self._vendor = ''
 		self._model = ''
-		self._otherNames = ''
+		self._otherNames = []
 		self._kernel = ''
 		self._distributions = [userDistribution()]
 		self._interface = 'not-specified'
@@ -90,10 +90,16 @@ class Device(object):
 		self._subtype = 'not-specified'
 		self._it_tracks_users = 'not-specified'
 		self._icon = 'unknown.png'
+		self._subsystemVendor = ''
+		self._subsystemName = ''
+		self._subVendorId = ''
+		self._subProductId = ''
+		self._bus = ''
 
 	def setPost(self):
 		self._post['model'] = self._model
-		self._post['other_names'] = self._otherNames.replace("\n","\r\n")
+		#self._post['other_names'] = self._otherNames.replace("\n","\r\n")
+		self._post['other_names'] = self.createOtherNamesEntry().replace("\n","\r\n")
 		self._post['kernel'] = self._kernel
 		self._post['distribution'] = self.createDistroEntry()
 		self._post['comm_year'] = self._year
@@ -109,6 +115,24 @@ class Device(object):
 			string = string.replace("&#039;","'")
 		return string.encode('utf-8')
 
+	def createOtherNamesEntry(self):
+		"""Create the other_names entry."""
+
+		if self._bus == "PCI":
+			self._otherNames.append("%s:%s\t%s\t%s" % (self._subVendorId,self._subProductId,self._subsystemVendor,self._subsystemName))
+		
+		cleanNames = []
+		for name in self._otherNames:
+			if name != '':
+				cleanNames.append(name.lstrip().rstrip())
+
+		cleanNames = list(set(cleanNames))
+
+		names = "\n".join(cleanNames)
+		
+		return names
+		
+		
 	def createDistroEntry(self):
 		"""Create the distribution entry."""
 		cleanDistros = []
@@ -131,6 +155,20 @@ class Device(object):
 		"""Add a distribution."""
 		self._distributions.append(distroName)
 
+	def addOtherName(self,newName):
+		"""Add a subsystem name."""
+		subCode = "%s:%s" % (self._subVendorId,self._subProductId)
+		if subCode not in newName:
+			self._otherNames.append(newName)
+
+	def addOtherNames(self,otherNamesList):
+		"""Add many subsystem names.
+
+		otherNamesList: comma separated list of names (type: string)."""
+		otherNames = otherNamesList.split('\n')
+		for otherName in otherNames:
+			self.addOtherName(otherName)
+		
 	def addDistributions(self,distroList):
 		"""Add many distributions.
 
@@ -138,6 +176,9 @@ class Device(object):
 		distros = distroList.split(',')
 		for distro in distros:
 			self.addDistribution(distro)
+
+	def getBus(self):
+		return self._bus
 
 	def getSubtype(self):
 		return self._subtype
@@ -210,6 +251,21 @@ class Device(object):
 	def getIcon(self):
 		return self._icon
 
+	def getSubsystemVendor(self):
+		return self._subsystemVendor
+		
+	def getSubsystemName(self):
+		return self._subsystemName
+
+	def getSubVendorId(self):
+		return self._subVendorId
+
+	def getSubProductId(self):
+		return self._subProductId
+
+	def setBus(self,bus):
+		self._bus = bus
+
 	def setType(self,ttype):
 		self._type = ttype
 
@@ -254,6 +310,18 @@ class Device(object):
 
 	def setIcon(self,icon):
 		self._icon = icon
+
+	def setSubsystemVendor(self,subsystemVendor):
+		self._subsystemVendor = subsystemVendor
+		
+	def setSubsystemName(self,subsystemName):
+		self._subsystemName = subsystemName
+
+	def setSubVendorId(self,subVendorId):
+		self._subVendorId = subVendorId
+
+	def setSubProductId(self,subProductId):
+		self._subProductId = subProductId
 
 	def getStatus(self):
 		return self._status
