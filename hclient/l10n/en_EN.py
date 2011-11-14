@@ -57,24 +57,24 @@ ENTRIES_HELP_TEXT = {
 
 			},
 		"vendorid_productid"	:	{
-				"all"	:	"test vendorid_productid",
+				"all"	:	"the vendorid:productid code is a code used to univocally identify a chipset.",
 			},
 		"subtype"	:	{
 				"all"	:	"entry used only for printers",
 
-				"printer"	:	"test subtype",
+				"printer"	:	"the type of printing process",
 			},
 		"year"	:	{
-				"all"	:	"test comm_year",
+				"all"	:	"write the year of commercialization of your device",
 			},
 		"interface"	:	{
-				"all"	:	"test comm_year",
+				"all"	:	"choose the interface used by your device",
 			},
 		"kernel_libre"	:	{
-				"all"	:	"test comm_year",
+				"all"	:	"the kernel libre used for the test",
 			},
 		"driver"	:	{
-				"all"	:	"test comm_year",
+				"all"	:	"the free driver used",
 			},
 	}
 
