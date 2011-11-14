@@ -65,7 +65,7 @@ ENTRIES_HELP_TEXT = {
 				"printer"	:	"the type of printing process",
 			},
 		"year"	:	{
-				"all"	:	"write the year of commercialization of your device",
+				"all"	:	"choose the year of commercialization of your device",
 			},
 		"interface"	:	{
 				"all"	:	"choose the interface used by your device",
