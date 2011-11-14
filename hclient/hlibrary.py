@@ -313,9 +313,10 @@ class Client:
 
 										if device.getElementsByTagName("other_names")[0].hasChildNodes():
 											other_names = device.getElementsByTagName("other_names")[0].childNodes[0].data.encode('utf-8')
-											dev[0].setOtherNames(other_names)
+
+											dev[0].addOtherNames(other_names)
 										else:
-											dev[0].setOtherNames('')
+											dev[0].setOtherNames([])
 
 										if device.getElementsByTagName("description")[0].hasChildNodes():
 											description = device.getElementsByTagName("description")[0].childNodes[0].data.encode('utf-8')
