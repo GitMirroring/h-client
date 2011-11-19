@@ -110,9 +110,6 @@ class hclient:
 				#set the current device
 				self.currentDevice = self.client.devices[code][0]
 				self.currentDeviceCode = code
-				#get the device
-			
-				#device = self.client.devices[code][0]
 
 				self.setEntries()
 
@@ -817,8 +814,8 @@ class hclient:
 
 		self.tree.set_model(self.treestore)
 
-		selection = self.tree.get_selection()
-		selection.connect('changed', self.setCurrentDevice)
+		#selection = self.tree.get_selection()
+		#selection.connect('changed', self.setCurrentDevice)
 
 		self.tree.expand_all()
 
@@ -1309,6 +1306,9 @@ class hclient:
 
 		#create the device tree
 		self.setDeviceTree()
+
+		selection = self.tree.get_selection()
+		selection.connect('changed', self.setCurrentDevice)
 		
 		hboxBelowEntries.pack_end(self.applyButton, False, True, 0)
 		hboxBelowEntries.pack_end(self.resetButton, False, True, 0)
