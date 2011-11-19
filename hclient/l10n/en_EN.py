@@ -33,10 +33,10 @@ ENTRIES_HELP_TEXT = {
 				"all"	:	"Choose the type of the device if it is wrong. You can change the type only if the device has not been inserted in the detabase yet.",
 			},
 		"model_name"	:	{
-				"all"	:	"Write here the model name obtained by the lspci command (for PCI devices) or lsusb command (for USB devices)",
+				"all"	:	"This is the model name obtained by the lspci command (for PCI devices) or lsusb command (for USB devices)",
 			},
 		"other_names"	:	{
-				"all"	:	"Add here the device name as written on the device itself or on the device box. Add it only if it is different from the model name already inserted inside the above entry. Add the new name in such a way that there is one name per row.",
+				"all"	:	"This is the subsystem name. It is automatically retrieved by means of the lspci command.",
 			},
 		"distribution"	:	{
 				"all"	:	"Choose the GNU/Linux distribution used for the test. Only distributions that are considered fully free can be used to test the hardware that will be submitted to h-node.",
@@ -53,7 +53,7 @@ ENTRIES_HELP_TEXT = {
 		"it_tracks_users"	:	{
 				"all"	:	"entry used only for printers",
 
-				"printer"	:	"Some color laser printer models print yellow tracking dots on their output.\n\nThis is a list in progress of printer models that do or do not print yellow tracking dots on their output:\nhttps://www.eff.org/pages/list-printers-which-do-or-do-not-display-tracking-dots\n\nIn most cases, we are confident that the arrangement of dots is intentional and is intended to track users.\n\nPlease choose not-specified if your printer is not in the list or if you have verified that your printer does not print yellow dots",
+				"printer"	:	"Some color laser printer models print yellow tracking dots on their output.\n\nThis is a list in progress (maintained by EFF - https://www.eff.org/) of printer models that do or do not print yellow tracking dots on their output:\nhttps://www.eff.org/pages/list-printers-which-do-or-do-not-display-tracking-dots\n\nIn most cases, we are confident that the arrangement of dots is intentional and is intended to track users.\n\nPlease choose not-specified if your printer is not in the list or if you have verified that your printer does not print yellow dots",
 
 			},
 		"vendorid_productid"	:	{
