@@ -92,9 +92,10 @@ missing-locals: $(SRCS) Makefile
 		echo "$${bad_files}" ; \
 		exit 1 ; fi
 
-style: pyflakes pylint-srcs pylint-tests pep8 Makefile
+style: pyflakes pylint-srcs pylint-tests pep8 missing-locals Makefile
 
 %.html: %.txt Makefile
 	$(RST2HTML) $< $@
 
-.PHONY: all pep8 style check pyflakes pylint pylint-src pylint-tests
+.PHONY: all pep8 style check pyflakes pylint pylint-src pylint-tests \
+	missing-locals
