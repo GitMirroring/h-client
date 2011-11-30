@@ -987,6 +987,90 @@ Device Descriptor:
         bInterval               0
 """
 
+
+_LSUSB_OUTPUT_SINGLEDIGIT_SUBCLASS = """Bus 003 Device 003: ID 0483:2016 SGS Thomson Microelectronics Fingerprint Reader
+Device Descriptor:
+  bLength                18
+  bDescriptorType         1
+  bcdUSB               1.00
+  bDeviceClass            0 (Defined at Interface level)
+  bDeviceSubClass         0 
+  bDeviceProtocol         0 
+  bMaxPacketSize0         8
+  idVendor           0x0483 SGS Thomson Microelectronics
+  idProduct          0x2016 Fingerprint Reader
+  bcdDevice            0.01
+  iManufacturer           1 
+  iProduct                2 
+  iSerial                 0 
+  bNumConfigurations      1
+  Configuration Descriptor:
+    bLength                 9
+    bDescriptorType         2
+    wTotalLength           39
+    bNumInterfaces          1
+    bConfigurationValue     1
+    iConfiguration          0 
+    bmAttributes         0xa0
+      (Bus Powered)
+      Remote Wakeup
+    MaxPower              100mA
+    Interface Descriptor:
+      bLength                 9
+      bDescriptorType         4
+      bInterfaceNumber        0
+      bAlternateSetting       0
+      bNumEndpoints           3
+      bInterfaceClass       255 Vendor Specific Class
+      bInterfaceSubClass      0 
+      bInterfaceProtocol      0 
+      iInterface              0 
+      Endpoint Descriptor:
+        bLength                 7
+        bDescriptorType         5
+        bEndpointAddress     0x81  EP 1 IN
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        wMaxPacketSize     0x0040  1x 64 bytes
+        bInterval               0
+      Endpoint Descriptor:
+        bLength                 7
+        bDescriptorType         5
+        bEndpointAddress     0x02  EP 2 OUT
+        bmAttributes            2
+          Transfer Type            Bulk
+          Synch Type               None
+          Usage Type               Data
+        wMaxPacketSize     0x0040  1x 64 bytes
+        bInterval               0
+      Endpoint Descriptor:
+        bLength                 7
+        bDescriptorType         5
+        bEndpointAddress     0x83  EP 3 IN
+        bmAttributes            3
+          Transfer Type            Interrupt
+          Synch Type               None
+          Usage Type               Data
+        wMaxPacketSize     0x0004  1x 4 bytes
+        bInterval              20
+"""
+
+
+_DEVICES_SINGLEDIGIT_SUBCLASS = ({
+        'classId': 'ff',
+        'vendorId': '0483',
+        'subclassName': '',
+        'protocolId': '00',
+        'productName': 'Fingerprint Reader',
+        'className': 'Vendor Specific Class',
+        'protocolName': '',
+        'subclassId': '00',
+        'vendorName': 'SGS Thomson Microelectronics',
+        'productId': '2016'},)
+
+
 class CreatingDevicesTestCase(unittest.TestCase):
 
     """Tests for creating devices."""
@@ -1013,3 +1097,9 @@ class CreatingDevicesTestCase(unittest.TestCase):
         devices = createDevices(pci_devices=(),
                                 usb_devices=_PARSED_LSUSB_OUTPUT)
         self.assertEquals(devices, {})
+
+    def test_singledigit_subclass(self):
+        """Test that single digit unnamed subclass numbers are accepted"""
+        from hclient import machine
+        usb_devices = machine.parse_lsusb(_LSUSB_OUTPUT_SINGLEDIGIT_SUBCLASS)
+        self.assertEquals(tuple(usb_devices), _DEVICES_SINGLEDIGIT_SUBCLASS)
