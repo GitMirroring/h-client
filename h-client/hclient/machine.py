@@ -385,11 +385,13 @@ def createDevices(pci_devices=None, usb_devices=None):
 		dev.setBus("PCI")
 		dev.setVendorId("%04x" % pci_device["Vendor"][1])
 		dev.setProductId("%04x" % pci_device["Device"][1])
-		dev.setSubVendorId("%04x" % pci_device["SVendor"][1])
-		dev.setSubProductId("%04x" % pci_device["SDevice"][1])
+		if "SVendor" in pci_device:
+			dev.setSubVendorId("%04x" % pci_device["SVendor"][1])
+			dev.setSubsystemVendor(pci_device["SVendor"][0])
+		if "SDevice" in pci_device:
+			dev.setSubProductId("%04x" % pci_device["SDevice"][1])
+			dev.setSubsystemName(pci_device["SDevice"][0])
 		dev.setModel(pci_device["Device"][0])
-		dev.setSubsystemVendor(pci_device["SVendor"][0])
-		dev.setSubsystemName(pci_device["SDevice"][0])
 		dev.kernel = KERNEL_VERSION
 		if "Rev" in pci_device:
 			dev.setModel("%s (rev %s)" % (dev.getModel(), pci_device["Rev"]))
