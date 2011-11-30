@@ -78,7 +78,19 @@ pylint-tests: $(TESTS) Makefile
 	    tests_hclient
 
 pep8: $(SRCS) Makefile
-	@-pep8 hclient tests_hclient
+	@-pep8 \
+		--ignore=W191 \
+		hclient tests_hclient
+
+missing-locals: $(SRCS) Makefile
+	# TODO it would be better to check also if the other lines are
+	# present.
+	@-bad_files=$$(grep -FL '# Local Variables:' $(SRCS) $(TESTS)) ; \
+		if [ ! -z "$${bad_files}" ] ; \
+		then echo "The following files don't specify Emacs" \
+			"local variables:" ; \
+		echo "$${bad_files}" ; \
+		exit 1 ; fi
 
 style: pyflakes pylint-srcs pylint-tests pep8 Makefile
 

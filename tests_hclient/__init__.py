@@ -10,5 +10,12 @@ from tests_hclient.machine import *
 
 
 if __name__ == "__main__":
-    import unittest
-    unittest.main()
+	import unittest
+	unittest.main()
+
+# Local Variables:
+# indent-tabs-mode: t
+# python-guess-indent: nil
+# python-indent: 4
+# tab-width: 4
+# End:
