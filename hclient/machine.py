@@ -73,35 +73,12 @@ def userDistribution():
 #: Version string of the currently running kernel.
 KERNEL_VERSION = os.uname()[2]
 
+# TODO: use the function from hclient.devices directly instead.
 def getObject(Class):
 	"""Return a device object."""
 	from hclient import devices
-	if Class == '0403':
-		return devices.Soundcard()
-	elif Class == '0280':
-		return devices.Wifi()
-	elif Class == '0200':
-		return devices.Ethernetcard()
-	elif Class == '0300':
-		return devices.Videocard()
-	elif Class == '0400' or Class == '0401' or Class == '0480':
-		return devices.Acquisitioncard()
-	elif Class == '0805':
-		return devices.Sdcardreader()
-	elif Class == '070100' or Class == '070101' or Class == '070102' or Class == '070103' or Class == '0701ff':
-		return devices.Printer()
-	elif Class == '0e0100' or Class == 'ff0100':
-		return devices.Webcam()
-	elif Class == 'e00101':
-		return devices.Bluetooth()
-	elif Class == '060101':
-		return devices.Scanner()
-	elif Class == '0d0000':
-		return devices.Fingerprintreader()
-	elif Class == '020205':
-		return devices.Threegcard()
-	elif Class == 'ffffff':
-		return devices.Unknown()
+	class_ = int(Class, 16)
+	return devices.get_device_for_class(class_)
 
 
 def getObjectFromType(Type):

@@ -72,6 +72,9 @@ class Device(object):
 
 	errors = []
 
+	#: A sequence of device classes used for this type of devices.
+	classes = ()
+
 	def __init__(self):
 		self._post = {}
 		self._type = ''
@@ -334,6 +337,8 @@ class Videocard(Device):
 	_interfaces = ['not-specified','PCI','AGP','PCI-E','ISA','MCA','VLB']
 	_howItWorksOptions = ['works_with_3D','works_without_3D','does_not_work']
 
+	classes = (0x0300,)
+
 	def __init__(self):
 		super(Videocard, self).__init__()
 		self._type = 'videocard'
@@ -348,6 +353,8 @@ class Wifi(Device):
 
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
 
+	classes = (0x0280,)
+
 	def __init__(self):
 		super(Wifi, self).__init__()
 		self._type = 'wifi'
@@ -361,6 +368,8 @@ class Wifi(Device):
 class Soundcard(Device):
 
 	_interfaces = ['not-specified','PCI','ISA','USB','Firewire','Parallel','PCI-E','PCMCIA']
+
+	classes = (0x0403,)
 
 	def __init__(self):
 		super(Soundcard, self).__init__()
@@ -378,6 +387,8 @@ class Printer(Device):
 	_howItWorksOptions = ['A-Full','B-Partial','C-None']
 	_subtypes = ['not-specified','laser','inkjet','other']
 	_it_tracks_users_options = ['not-specified','no','yes']
+
+	classes = (0x070100, 0x070101, 0x070102, 0x070103, 0x0701ff)
 
 	def __init__(self):
 		super(Printer, self).__init__()
@@ -397,6 +408,8 @@ class Scanner(Device):
 	_interfaces = ['not-specified','USB','Serial','Parallel','Firewire','SCSI','Ethernet']
 	_howItWorksOptions = ['A-Full','B-Partial','C-None']
 
+	classes = (0x060101,)
+
 	def __init__(self):
 		super(Scanner, self).__init__()
 		self._type = 'scanner'
@@ -410,6 +423,8 @@ class Scanner(Device):
 class Threegcard(Device):
 
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
+
+	classes = (0x020205,)
 
 	def __init__(self):
 		super(Threegcard, self).__init__()
@@ -425,6 +440,8 @@ class Webcam(Device):
 
 	_interfaces = ['not-specified','USB','Firewire','Parallel','Wifi','Serial']
 
+	classes = (0x0e0100, 0xff0100)
+
 	def __init__(self):
 		super(Webcam, self).__init__()
 		self._type = 'webcam'
@@ -438,6 +455,8 @@ class Webcam(Device):
 class Bluetooth(Device):
 
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
+
+	classes = (0xe00101,)
 
 	def __init__(self):
 		super(Bluetooth, self).__init__()
@@ -453,6 +472,8 @@ class Acquisitioncard(Device):
 
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
 
+	classes = (0x0400, 0x0401, 0x0480)
+
 	def __init__(self):
 		super(Acquisitioncard, self).__init__()
 		self._type = 'acquisition-card'
@@ -466,6 +487,8 @@ class Acquisitioncard(Device):
 class Fingerprintreader(Device):
 
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
+
+	classes = (0x0d0000,)
 
 	def __init__(self):
 		super(Fingerprintreader, self).__init__()
@@ -482,6 +505,8 @@ class Ethernetcard(Device):
 
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
 
+	classes = (0x0200,)
+
 	def __init__(self):
 		super(Ethernetcard, self).__init__()
 		self._type = 'ethernet-card'
@@ -495,6 +520,8 @@ class Ethernetcard(Device):
 class Sdcardreader(Device):
 
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
+
+	classes = (0x0805,)
 
 	def __init__(self):
 		super(Sdcardreader, self).__init__()
@@ -510,11 +537,37 @@ class Unknown(Device):
 
 	_interfaces = ['not-specified','USB']
 
+	classes = (0xffffff),
+
 	def __init__(self):
 		super(Unknown, self).__init__()
 		self._type = 'unknown'
 		self._howItWorks = 'no'
 		self._icon = 'unknown.png'
+
+
+#: Dictionary mapping a device class to a subclass of `Device`.
+_CLASS_TO_DEVICE = {}
+
+
+def get_device_for_class(class_):
+	"""Return a `Device` object of type used for a class of devices.
+
+	The argument is an `int` specifying the device class.  Its
+	typically a two octet number for PCI devices or a three octet
+	number for USB devices.
+
+	If no subclass of `Device` handles this device class, `None` is
+	returned.
+	"""
+	try:
+		return _CLASS_TO_DEVICE[class_]()
+	except KeyError:
+		for subclass in Device.__subclasses__():
+			if class_ in subclass.classes:
+				_CLASS_TO_DEVICE[class_] = subclass
+				return subclass()
+		return None
 
 
 # Local Variables:
