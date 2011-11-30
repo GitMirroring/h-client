@@ -81,32 +81,10 @@ def getObject(Class):
 	return devices.get_device_for_class(class_)
 
 
+# TODO: use the function from hclient.devices directly instead.
 def getObjectFromType(Type):
 	from hclient import devices
-	if Type == 'soundcard':
-		return devices.Soundcard()
-	elif Type == 'wifi':
-		return devices.Wifi()
-	elif Type == 'videocard':
-		return devices.Videocard()
-	elif Type == 'printer':
-		return devices.Printer()
-	elif Type == 'webcam':
-		return devices.Webcam()
-	elif Type == 'bluetooth':
-		return devices.Bluetooth()
-	elif Type == 'scanner':
-		return devices.Scanner()
-	elif Type == 'acquisition-card':
-		return devices.Acquisitioncard()
-	elif Type == 'fingerprint-reader':
-		return devices.Fingerprintreader()
-	elif Type == '3G-card':
-		return devices.Threegcard()
-	elif Type == 'ethernet-card':
-		return devices.Ethernetcard()
-	elif Type == 'sd-card-reader':
-		return devices.Sdcardreader()
+	return devices.get_device_for_type(Type)
 
 
 def addLeadingZero(string):

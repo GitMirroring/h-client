@@ -75,6 +75,12 @@ class Device(object):
 	#: A sequence of device classes used for this type of devices.
 	classes = ()
 
+	# TODO: document what the "type name" is, since it's not the class
+	# name used in Python.
+
+	#: Type name used for this device.
+	type_name = ""
+
 	def __init__(self):
 		self._post = {}
 		self._type = ''
@@ -338,6 +344,7 @@ class Videocard(Device):
 	_howItWorksOptions = ['works_with_3D','works_without_3D','does_not_work']
 
 	classes = (0x0300,)
+	type_name = "videocard"
 
 	def __init__(self):
 		super(Videocard, self).__init__()
@@ -354,6 +361,7 @@ class Wifi(Device):
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
 
 	classes = (0x0280,)
+	type_name = "wifi"
 
 	def __init__(self):
 		super(Wifi, self).__init__()
@@ -370,6 +378,7 @@ class Soundcard(Device):
 	_interfaces = ['not-specified','PCI','ISA','USB','Firewire','Parallel','PCI-E','PCMCIA']
 
 	classes = (0x0403,)
+	type_name = "soundcard"
 
 	def __init__(self):
 		super(Soundcard, self).__init__()
@@ -389,6 +398,7 @@ class Printer(Device):
 	_it_tracks_users_options = ['not-specified','no','yes']
 
 	classes = (0x070100, 0x070101, 0x070102, 0x070103, 0x0701ff)
+	type_name = "printer"
 
 	def __init__(self):
 		super(Printer, self).__init__()
@@ -409,6 +419,7 @@ class Scanner(Device):
 	_howItWorksOptions = ['A-Full','B-Partial','C-None']
 
 	classes = (0x060101,)
+	type_name = "scanner"
 
 	def __init__(self):
 		super(Scanner, self).__init__()
@@ -425,6 +436,7 @@ class Threegcard(Device):
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
 
 	classes = (0x020205,)
+	type_name = "3G-card"
 
 	def __init__(self):
 		super(Threegcard, self).__init__()
@@ -441,6 +453,7 @@ class Webcam(Device):
 	_interfaces = ['not-specified','USB','Firewire','Parallel','Wifi','Serial']
 
 	classes = (0x0e0100, 0xff0100)
+	type_name = "webcam"
 
 	def __init__(self):
 		super(Webcam, self).__init__()
@@ -457,6 +470,7 @@ class Bluetooth(Device):
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
 
 	classes = (0xe00101,)
+	type_name = "bluetooth"
 
 	def __init__(self):
 		super(Bluetooth, self).__init__()
@@ -473,6 +487,7 @@ class Acquisitioncard(Device):
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
 
 	classes = (0x0400, 0x0401, 0x0480)
+	type_name = "acquisition-card"
 
 	def __init__(self):
 		super(Acquisitioncard, self).__init__()
@@ -489,6 +504,7 @@ class Fingerprintreader(Device):
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
 
 	classes = (0x0d0000,)
+	type_name = "fingerprint-reader"
 
 	def __init__(self):
 		super(Fingerprintreader, self).__init__()
@@ -506,6 +522,7 @@ class Ethernetcard(Device):
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
 
 	classes = (0x0200,)
+	type_name = "ethernet-card"
 
 	def __init__(self):
 		super(Ethernetcard, self).__init__()
@@ -522,6 +539,7 @@ class Sdcardreader(Device):
 	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
 
 	classes = (0x0805,)
+	type_name = "sd-card-reader"
 
 	def __init__(self):
 		super(Sdcardreader, self).__init__()
@@ -550,7 +568,37 @@ class Unknown(Device):
 _CLASS_TO_DEVICE = {}
 
 
-def get_device_for_class(class_):
+def _get_device(func):
+	"""A decorator returning a `Device` subclass for which the
+	decorated function returns `True`.
+
+	The decorated function gets the checked subclass in its first
+	argument and the arguments passed to the outer function in the
+	rest of its arguments.
+
+	The result is cached.
+
+	If *func* returns `False` for all subclasses of `Device`, then
+	`None` is returned.
+	"""
+	cache = {}
+
+	def inner(*args, **kwargs):
+		key = (tuple(args), tuple(sorted(kwargs.iteritems())))
+		try:
+			return cache[key]()
+		except KeyError:
+			for subclass in Device.__subclasses__():
+				if func(subclass, *args, **kwargs):
+					cache[key] = subclass
+					return subclass()
+		return None
+
+	return inner
+
+
+@_get_device
+def get_device_for_class(subclass, class_):
 	"""Return a `Device` object of type used for a class of devices.
 
 	The argument is an `int` specifying the device class.  Its
@@ -560,14 +608,16 @@ def get_device_for_class(class_):
 	If no subclass of `Device` handles this device class, `None` is
 	returned.
 	"""
-	try:
-		return _CLASS_TO_DEVICE[class_]()
-	except KeyError:
-		for subclass in Device.__subclasses__():
-			if class_ in subclass.classes:
-				_CLASS_TO_DEVICE[class_] = subclass
-				return subclass()
-		return None
+	return class_ in subclass.classes
+
+
+@_get_device
+def get_device_for_type(subclass, type_):
+	"""Return a `Device` subclass of type name specified in argument.
+
+	If no subclass of `Device` handles this type, `None` is returned.
+	"""
+	return subclass.type_name == type_
 
 
 # Local Variables:
