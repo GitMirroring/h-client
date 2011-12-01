@@ -27,6 +27,7 @@ import tempfile
 import pycurl
 
 from hclient.odict import OrderedDict
+from hclient import devices
 from hclient import machine
 
 
@@ -226,7 +227,7 @@ class Client:
 		deviceCode: the code of the device
 		nType: the new type of the device
 		"""
-		dev = machine.getObjectFromType(nType)
+		dev = devices.get_device_for_type(nType)
 
 		if dev != None:
 			dev.setModel(self.devices[deviceCode][0].getModel())

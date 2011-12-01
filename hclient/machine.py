@@ -73,19 +73,6 @@ def userDistribution():
 #: Version string of the currently running kernel.
 KERNEL_VERSION = os.uname()[2]
 
-# TODO: use the function from hclient.devices directly instead.
-def getObject(Class):
-	"""Return a device object."""
-	from hclient import devices
-	class_ = int(Class, 16)
-	return devices.get_device_for_class(class_)
-
-
-# TODO: use the function from hclient.devices directly instead.
-def getObjectFromType(Type):
-	from hclient import devices
-	return devices.get_device_for_type(Type)
-
 
 def addLeadingZero(string):
 	if len(string) == 1:
@@ -325,15 +312,14 @@ def createDevices(pci_devices=None, usb_devices=None):
 	The optional *pci_devices* and *usb_devices* are used if set
 	instead of return values of `get_lspci_data` and `get_lsusb_data`.
 	"""
+	from hclient.devices import get_device_for_class
 	devices = {}
 	if pci_devices is None:
 		pci_devices = get_lspci_data()
 	if usb_devices is None:
 		usb_devices = get_lsusb_data()
 	for pci_device in pci_devices:
-		# TODO it would be more elegant to use ints here 
-		device_class = "%04x" % pci_device["Class"][1]
-		dev = getObject(device_class)
+		dev = get_device_for_class(pci_device["Class"][1])
 		if not dev:
 			continue
 		dev.setType(getType(pci_device["Class"][1]))
@@ -353,13 +339,14 @@ def createDevices(pci_devices=None, usb_devices=None):
 		if "Driver" in pci_device:
 			dev.setDriver(pci_device["Driver"])
 		key = "p_%s:%s" % (dev.getVendorId(), dev.getProductId())
+		# TODO it would be more elegant to use ints here
+		device_class = "%04x" % pci_device["Class"][1]
 		devices[key] = [dev, device_class, "insert", "0"]
 	for device in usb_devices:
 		classcode = "".join((device["classId"],
 							 device["subclassId"],
 							 device["protocolId"]))
-		#get the USB object
-		dev = getObject(classcode)
+		dev = get_device_for_class(int(classcode, 16))
 		if not dev:
 			continue
 		dev.setType(getType(classcode))
