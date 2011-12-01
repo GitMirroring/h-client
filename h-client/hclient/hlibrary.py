@@ -103,8 +103,9 @@ class Client:
 		
 		self.request = Mycurl(url)
 
-		#create the allowedDistros ordered dictionary
-		self.allowedDistros = OrderedDict([
+		#: An `OrderedDict` of distros which the server allows to be
+		#: listed as tested with the device.
+		self.allowedDistros = OrderedDict((
 			('blag_90001','BLAG 90001'),
 			('blag_120000','BLAG 120000'),
 			('dragora_1_1','Dragora 1.1'),
@@ -122,15 +123,12 @@ class Client:
 			('ututo_xs_2009','UTUTO XS 2009'),
 			('ututo_xs_2010','UTUTO XS 2010'),
 			('venenux_0_8','VENENUX 0.8'),
-			('venenux_0_8_2','VENENUX-EC 0.8.2')]
+			('venenux_0_8_2','VENENUX-EC 0.8.2'))
 		)
 
 	def distroIsAllowed(self,distroCode):
 		"""Check if a distro code is allowed or not."""
-		allowedDistroCodes = self.allowedDistros.keys()
-		if distroCode in allowedDistroCodes:
-			return True
-		return False
+		return distroCode in self.allowedDistros
 
 	def getNode(self):
 		return self.request.getDomain()
