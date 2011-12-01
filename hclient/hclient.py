@@ -434,8 +434,9 @@ class hclient:
 		checkedDistros = self.distributionEntry.get_text().split(',')
 		
 		for distro in checkedDistros:
-			if distro != '' and self.client.distroIsAllowed(distro.lstrip().rstrip()):
-				self._tempDistributions.append(distro.lstrip().rstrip())
+			distro = distro.strip()
+			if self.client.distroIsAllowed(distro):
+				self._tempDistributions.append(distro)
 
 		#create and pack the checkButtons
 		for distroCode,distroLabel in self.client.allowedDistros.iteritems():
