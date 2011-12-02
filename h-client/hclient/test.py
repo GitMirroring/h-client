@@ -19,7 +19,7 @@
 from hlibrary import *
 
 client = Client()
-client.setNode('http://h-source/')
+client.node = 'http://h-source/'
 client.createDevices()
 #client.request.perform('download/all/it')
 #print client.request.url

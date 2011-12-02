@@ -308,7 +308,7 @@ class hclient:
 	def setNode(self,widget):
 		self.client.logout()
 		self.client.errors = []
-		self.client.setNode(self.serverEntry.get_text())
+		self.client.node = self.serverEntry.get_text()
 		self.updateStatus()
 		self.synchronize(None)
 		self.prefWindow.destroy()
@@ -608,14 +608,14 @@ class hclient:
 		table.attach(self.passwordEntry, 1, 2, 1, 2)
 
 		### create new account
-		label = gtk.Label("<a href='http://"+self.client.getNode()+"users/add/en'>Create new account</a>")
+		label = gtk.Label("<a href='http://%susers/add/en'>Create new account</a>" % self.client.node)
 		label.set_use_markup(True)
 		label.set_alignment(0.98,0.5)
 		#add the label
 		table.attach(label, 0, 2, 2, 3)
 
 		### request new password
-		label = gtk.Label("<a href='http://"+self.client.getNode()+"users/forgot/en'>Request new password</a>")
+		label = gtk.Label("<a href='http://%susers/forgot/en'>Request new password</a>" % self.client.node)
 		label.set_use_markup(True)
 		label.set_alignment(0.98,0.5)
 		#add the label
@@ -706,7 +706,7 @@ class hclient:
 		table.attach(serverLabel, 0, 1, 0, 1)
 
 		self.serverEntry = gtk.Entry()
-		self.serverEntry.set_text(self.client.getNode())
+		self.serverEntry.set_text(self.client.node)
 		#add the input to the table
 		table.attach(self.serverEntry, 1, 2, 0, 1)
 
@@ -834,7 +834,7 @@ class hclient:
 
 	def setConnectIconTooltip(self):
 		"""Set the tooltip of the connect icon"""
-		self.imageConnect.set_tooltip_text('You are connected to the server '+self.client.getNode()[:-1])
+		self.imageConnect.set_tooltip_text('You are connected to the server %s' % self.client.node[:-1])
 
 	def delete_event(self, widget, event, data=None):
 		self.client.logout()
@@ -895,7 +895,7 @@ class hclient:
 
 		#connected icon
 		self.imageConnect = gtk.Image()
-		self.imageConnect.set_tooltip_text('You are connected to the server '+self.client.getNode()[:-1])
+		self.imageConnect.set_tooltip_text('You are connected to the server %s' % self.client.node[:-1])
 		self.imageConnect.set_from_stock(gtk.STOCK_CONNECT,gtk.ICON_SIZE_LARGE_TOOLBAR)
 		self.isConnectedBox.pack_start(self.imageConnect, True, True, 0)
 
