@@ -6,6 +6,7 @@ Unit tests for h-client.
 """
 
 
+from tests_hclient.devices import *
 from tests_hclient.machine import *
 
 

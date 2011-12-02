@@ -243,7 +243,7 @@ class Client:
 			dev.setItTracksUsers(self.devices[deviceCode][0].getItTracksUsers())
 			dev.setIcon(nType+".png")
 
-			Class = machine.getClassFromType(nType)
+			Class = devices.get_class_for_type(nType)
 			self.devices[deviceCode][0] = dev
 			self.devices[deviceCode][1] = Class
 		
@@ -356,7 +356,7 @@ class Client:
 				post = dev[0].getPost()
 
 				#get the node controller
-				controller = machine.getController(dev[1])
+				controller = dev[0].controller
 
 				#get the user info
 				info = self.getUserInfo()
