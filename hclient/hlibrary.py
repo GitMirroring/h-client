@@ -94,13 +94,11 @@ class Mycurl:
 
 class Client:
 
-	devices = {}
-
 	_status = True
 	errors = []
 
-	def __init__(self,url = ''):
-		
+	def __init__(self, url = ""):
+
 		self.request = Mycurl(url)
 
 		#: An `OrderedDict` of distros which the server allows to be
@@ -126,14 +124,25 @@ class Client:
 			('venenux_0_8_2','VENENUX-EC 0.8.2'))
 		)
 
+		# TODO: document how it's organized or use another class for it.
+
+		#: A structure representing devices found on the system.
+		self.devices = {}
+
 	def distroIsAllowed(self,distroCode):
 		"""Check if a distro code is allowed or not."""
 		return distroCode in self.allowedDistros
 
-	def getNode(self):
+	# TODO: probably storing whole URL would be more useful (could
+	# support e.g. servers using HTTPS or a non-root path).
+	@property
+	def node(self):
+		"""Domain of the h-source server used, followed by a slash."""
 		return self.request.getDomain()
 
-	def setNode(self,domain):
+	@node.setter
+	def node(self, domain):
+		"""Change server."""
 		self.request.setDomain(domain)
 
 	def login(self, username, password):
