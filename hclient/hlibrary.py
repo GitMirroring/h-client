@@ -19,7 +19,6 @@
 
 from __future__ import absolute_import
 
-import os
 import urllib
 from xml.dom import minidom
 import tempfile
@@ -31,75 +30,78 @@ from hclient import devices
 from hclient import machine
 
 
-# TODO: remove the directory on exit
-_TMP_DIR = tempfile.mkdtemp()
+class HTTPClient(object):
 
+	"""Do HTTP requests."""
 
-class Mycurl:
-
-	"""A class to carry out HTTP requests using PycURL."""
-
-	_post = None
-
-	def __init__(self,domain):
-		"""Set the domain."""
-		self.contents = ''
-		self.setDomain(domain)
-
-	def getStatus(self):
-		return self._status
-
-	def setDomain(self,domain):
+	def __init__(self, domain):
+		"""Initialize for specific *domain*."""
+		self._contents = ""
+		self._cookiejar = tempfile.NamedTemporaryFile()
+		self._domain = ""
 		self.domain = domain
-		#check if the trailing slash is present
-		if len(self.domain) > 1:
-			if self.domain[len(self.domain)-1] != '/':
-				self.domain += '/'
 
-	def getDomain(self):
-		return self.domain
+	@property
+	def domain(self):
+		"""Domain of the server with added trailing slash."""
+		return self._domain
 
-	def setPost(self,post):
-		self._post = post
+	@domain.setter
+	def domain(self, domain):
+		"""Set domain."""
+		self._domain = domain
+		# Ensure that the trailing slash is present.
+		if domain and domain[-1] != '/':
+			self._domain += '/'
 
-	def body_callback(self, buf):
-		self.contents = self.contents + buf
+	def _body_callback(self, buf):
+		"""Process data fetched."""
+		self._contents = self._contents + buf
 
-	def perform(self,requestUri = ''):
-		"""Perform the HTTP request."""
-		self.url = self.domain + requestUri;
-		#print self.url
-		self.contents = ''
-		c = pycurl.Curl()
-		c.setopt(c.URL, self.url)
-		c.setopt(pycurl.COOKIEFILE, _TMP_DIR + '/cookies.txt')
-		c.setopt(pycurl.COOKIEJAR, _TMP_DIR + '/cookies.txt')
-		if self._post != None:
-			c.setopt(c.POSTFIELDS, urllib.urlencode(self._post))
-		c.setopt(c.WRITEFUNCTION, self.body_callback)
+	def perform(self, request_path="", post=None):
+		"""Fetch the document from ``http://`` + `domain` + *request_path*.
+
+		The optional argument *post* is a dictionary passed as input
+		to use the POST method.  If unspecified, GET is used.
+
+		Returns a pair of status (currently ony `False` on error and
+		`True` on success) and document content (a string).
+		"""
+		url = self.domain + request_path
+		self._contents = ""
+		curl = pycurl.Curl()
+		curl.setopt(curl.URL, url)
+		curl.setopt(pycurl.COOKIEFILE, self._cookiejar.name)
+		curl.setopt(pycurl.COOKIEJAR, self._cookiejar.name)
+		if post is not None:
+			curl.setopt(curl.POSTFIELDS, urllib.urlencode(post))
+		curl.setopt(curl.WRITEFUNCTION, self._body_callback)
 
 		try:
-			c.perform()
+			curl.perform()
 			result = True
 		except:
 			result = False
 
-		#print c.getinfo(c.HTTP_CODE)
-		#result = False
-		#if c.getinfo(c.HTTP_CODE) == 200:
-			#result = True
+		curl.close()
+		contents = self._contents
+		self._contents = ""
+		return (result, contents)
 
-		c.close()
-		return result
 
 class Client:
 
 	_status = True
 	errors = []
 
-	def __init__(self, url = ""):
+	def __init__(self, url = "", request_class=HTTPClient):
+		"""Initialize a client for specified h-source node at *url*.
 
-		self.request = Mycurl(url)
+		All HTTP requests are done using *request_class* which by
+		default is `HTTPClient`.
+		"""
+
+		self.request = request_class(url)
 
 		#: An `OrderedDict` of distros which the server allows to be
 		#: listed as tested with the device.
@@ -138,18 +140,17 @@ class Client:
 	@property
 	def node(self):
 		"""Domain of the h-source server used, followed by a slash."""
-		return self.request.getDomain()
+		return self.request.domain
 
 	@node.setter
 	def node(self, domain):
 		"""Change server."""
-		self.request.setDomain(domain)
+		self.request.domain = domain
 
 	def login(self, username, password):
 		"""Log in."""
-		self.request.setPost({'username' : username, 'password' : password})
-		result = self.request.perform('users/login/en')
-		self.request.setPost(None)
+		post = {'username': username, 'password': password}
+		result, content = self.request.perform('users/login/en', post)
 		if result:
 			if self.isLogged():
 				return True
@@ -160,13 +161,9 @@ class Client:
 
 		return False
 
-	def delete_temp_folder(self):
-		"""Delete the temporary folder."""
-		os.system('rm -fR %s' % _TMP_DIR)
-
 	def logout(self):
 		"""Log out."""
-		result = self.request.perform('users/logout/en')
+		result, content = self.request.perform('users/logout/en')
 
 		if result:
 			return True
@@ -176,11 +173,11 @@ class Client:
 
 	def getUserInfo(self):
 		"""Return info about the user logged."""
-		result = self.request.perform('client/userinfo/en')
+		result, content = self.request.perform('client/userinfo/en')
 
 		if result:
 			try:
-				xmldoc = minidom.parseString(self.request.contents)
+				xmldoc = minidom.parseString(content)
 				status = xmldoc.getElementsByTagName("status")[0].childNodes[0].data
 
 				username = ''
@@ -212,10 +209,10 @@ class Client:
 
 	def getLicenseNotice(self):
 		"""Return the license info."""
-		result = self.request.perform("client/licenseinfo/en");
+		result, content = self.request.perform("client/licenseinfo/en");
 		if result:
 			try:
-				xmldoc = minidom.parseString(self.request.contents)
+				xmldoc = minidom.parseString(content)
 				notice = xmldoc.getElementsByTagName("license_info")[0].childNodes[0].data.encode('utf-8')
 				return notice
 			except:
@@ -259,10 +256,7 @@ class Client:
 
 	def sync(self):
 		"""Synchronize with the XML database."""
-		#perform an http request
-		self.request.contents = ''
-
-		result = self.request.perform('download/all/en')
+		result, content = self.request.perform('download/all/en')
 		#print result
 		if result:
 			
@@ -278,7 +272,7 @@ class Client:
 
 				#parse the xml database
 				try:
-					xmldoc = minidom.parseString(self.request.contents)
+					xmldoc = minidom.parseString(content)
 					devices = xmldoc.getElementsByTagName("device")
 					for device in devices:
 
@@ -384,12 +378,11 @@ class Client:
 					post['insertAction'] = 'insert'
 					url = controller + '/insert/en/' + token
 
-				self.request.setPost(post)
-				self.request.perform(url.encode('utf-8'))
+				result, content = self.request.perform(url.encode('utf-8'), post)
 
 				try:
 					#parse the response
-					xmldoc = minidom.parseString(self.request.contents)
+					xmldoc = minidom.parseString(content)
 					response = xmldoc.getElementsByTagName("status")[0].childNodes[0].data.encode('utf-8')
 
 					notice = xmldoc.getElementsByTagName("notice")[0].childNodes[1].data.encode('utf-8')

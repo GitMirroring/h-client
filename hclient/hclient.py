@@ -25,7 +25,7 @@ import gtk
 import pkg_resources
 
 from hclient.hlibrary import Client
-from hclient import machine, devices
+from hclient import devices
 
 from hclient.l10n import l10n
 
@@ -838,7 +838,6 @@ class hclient:
 
 	def delete_event(self, widget, event, data=None):
 		self.client.logout()
-		self.client.delete_temp_folder()
 		gtk.main_quit()
 		return False
 
