@@ -74,133 +74,6 @@ def userDistribution():
 KERNEL_VERSION = os.uname()[2]
 
 
-def addLeadingZero(string):
-	if len(string) == 1:
-		return '0'+string
-	else:
-		return string
-
-
-_types = {
-	'0403'	: 	{
-		'type'		: 'soundcard',
-		'controller': 'soundcards'
-		},
-	'0280'	:	{
-		'type'		: 'wifi',
-		'controller': 'wifi'
-		},
-	'0200'	:	{
-		'type'		: 'ethernet-card',
-		'controller': 'ethernetcards'
-		},
-	'0300'	: 	{
-		'type'		: 'videocard',
-		'controller': 'videocards'
-		},
-	'0400'	: 	{
-		'type'		: 'acquisition-card',
-		'controller': 'acquisitioncards'
-		},
-	'0401'	: 	{
-		'type'		: 'acquisition-card',
-		'controller': 'acquisitioncards'
-		},
-	'0480'	: 	{
-		'type'		: 'acquisition-card',
-		'controller': 'acquisitioncards'
-		},
-	'0805'	: 	{
-		'type'		: 'sd-card-reader',
-		'controller': 'sdcardreaders'
-		},
-	'070100'	: 	{
-		'type'		: 'printer',
-		'controller': 'printers'
-		},
-	'070101'	: 	{
-		'type'		: 'printer',
-		'controller': 'printers'
-		},
-	'070102'	: 	{
-		'type'		: 'printer',
-		'controller': 'printers'
-		},
-	'070103'	: 	{
-		'type'		: 'printer',
-		'controller': 'printers'
-		},
-	'0701ff'	: 	{
-		'type'		: 'printer',
-		'controller': 'printers'
-		},
-	'e00101'	: 	{
-		'type'		: 'bluetooth',
-		'controller': 'bluetooth'
-		},
-	'020205'	: 	{
-		'type'		: '3G-card',
-		'controller': 'threegcards'
-		},
-	'0e0100'	: 	{
-		'type'		: 'webcam',
-		'controller': 'webcams'
-		},
-	'ff0100'	: 	{
-		'type'		: 'webcam',
-		'controller': 'webcams'
-		},
-	'060101'	: 	{
-		'type'		: 'scanner',
-		'controller': 'scanners'
-		},
-	'0d0000'	: 	{
-		'type'		: 'fingerprint-reader',
-		'controller': 'fingerprintreaders'
-		},
-	'ffffff'	: 	{
-		'type'		: 'unknown',
-		'controller': 'unknown'
-		}
-	}
-
-
-def getTypes():
-	"""Return the list of types."""
-	types = []
-	for Class,struct in _types.iteritems():
-		if struct['type'] not in types:
-			types.append(struct['type'])
-	return types
-
-
-def getType(Class):
-	"""Get the type from the Class id."""
-	if isinstance(Class, int):
-		Class = "%04x" % Class
-	Classes = _types.keys()
-	if Class in Classes:
-		return _types[Class]['type']
-	return None
-
-
-def getClassFromType(Type):
-	"""Return the class from the type."""
-	for Class,struct in _types.iteritems():
-		if struct['type'] == Type:
-			return Class
-
-
-def getController(Class):
-	"""Get the controller from the Class id."""
-	if isinstance(Class, int):
-		Class = "%04x" % Class
-	Classes = _types.keys()
-	if Class in Classes:
-		return _types[Class]['controller']
-	return None
-
-
 #: Regular expression object to parse ``lspci`` output value with
 #: string and numeric names.
 _CLASS = re.compile(r"^(.+)\s+\[([0-9a-f]+)\]$")
@@ -312,7 +185,7 @@ def createDevices(pci_devices=None, usb_devices=None):
 	The optional *pci_devices* and *usb_devices* are used if set
 	instead of return values of `get_lspci_data` and `get_lsusb_data`.
 	"""
-	from hclient.devices import get_device_for_class
+	from hclient.devices import get_device_for_class, get_type_for_class
 	devices = {}
 	if pci_devices is None:
 		pci_devices = get_lspci_data()
@@ -322,7 +195,7 @@ def createDevices(pci_devices=None, usb_devices=None):
 		dev = get_device_for_class(pci_device["Class"][1])
 		if not dev:
 			continue
-		dev.setType(getType(pci_device["Class"][1]))
+		dev.setType(get_type_for_class(pci_device["Class"][1]))
 		dev.setBus("PCI")
 		dev.setVendorId("%04x" % pci_device["Vendor"][1])
 		dev.setProductId("%04x" % pci_device["Device"][1])
@@ -349,7 +222,7 @@ def createDevices(pci_devices=None, usb_devices=None):
 		dev = get_device_for_class(int(classcode, 16))
 		if not dev:
 			continue
-		dev.setType(getType(classcode))
+		dev.setType(get_type_for_class(int(classcode, 16)))
 		dev.setBus("USB")
 		dev.setVendorId(device["vendorId"])
 		dev.setInterface("USB")

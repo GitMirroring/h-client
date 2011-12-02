@@ -81,6 +81,9 @@ class Device(object):
 	#: Type name used for this device.
 	type_name = ""
 
+	#: Controller name at h-source.
+	controller = ""
+
 	def __init__(self):
 		self._post = {}
 		self._type = ''
@@ -345,6 +348,7 @@ class Videocard(Device):
 
 	classes = (0x0300,)
 	type_name = "videocard"
+	controller = "videocards"
 
 	def __init__(self):
 		super(Videocard, self).__init__()
@@ -362,6 +366,7 @@ class Wifi(Device):
 
 	classes = (0x0280,)
 	type_name = "wifi"
+	controller = "wifi"
 
 	def __init__(self):
 		super(Wifi, self).__init__()
@@ -379,6 +384,7 @@ class Soundcard(Device):
 
 	classes = (0x0403,)
 	type_name = "soundcard"
+	controller = "soundcards"
 
 	def __init__(self):
 		super(Soundcard, self).__init__()
@@ -399,6 +405,7 @@ class Printer(Device):
 
 	classes = (0x070100, 0x070101, 0x070102, 0x070103, 0x0701ff)
 	type_name = "printer"
+	controller = "printers"
 
 	def __init__(self):
 		super(Printer, self).__init__()
@@ -420,6 +427,7 @@ class Scanner(Device):
 
 	classes = (0x060101,)
 	type_name = "scanner"
+	controller = "scanners"
 
 	def __init__(self):
 		super(Scanner, self).__init__()
@@ -437,6 +445,7 @@ class Threegcard(Device):
 
 	classes = (0x020205,)
 	type_name = "3G-card"
+	controller = "threegcards"
 
 	def __init__(self):
 		super(Threegcard, self).__init__()
@@ -454,6 +463,7 @@ class Webcam(Device):
 
 	classes = (0x0e0100, 0xff0100)
 	type_name = "webcam"
+	controller = "webcams"
 
 	def __init__(self):
 		super(Webcam, self).__init__()
@@ -471,6 +481,7 @@ class Bluetooth(Device):
 
 	classes = (0xe00101,)
 	type_name = "bluetooth"
+	controller = "bluetooth"
 
 	def __init__(self):
 		super(Bluetooth, self).__init__()
@@ -488,6 +499,7 @@ class Acquisitioncard(Device):
 
 	classes = (0x0400, 0x0401, 0x0480)
 	type_name = "acquisition-card"
+	controller = "acquisitioncards"
 
 	def __init__(self):
 		super(Acquisitioncard, self).__init__()
@@ -505,6 +517,7 @@ class Fingerprintreader(Device):
 
 	classes = (0x0d0000,)
 	type_name = "fingerprint-reader"
+	controller = "fingerprintreaders"
 
 	def __init__(self):
 		super(Fingerprintreader, self).__init__()
@@ -523,6 +536,7 @@ class Ethernetcard(Device):
 
 	classes = (0x0200,)
 	type_name = "ethernet-card"
+	controller = "ethernetcards"
 
 	def __init__(self):
 		super(Ethernetcard, self).__init__()
@@ -540,6 +554,7 @@ class Sdcardreader(Device):
 
 	classes = (0x0805,)
 	type_name = "sd-card-reader"
+	controller = "sdcardreaders"
 
 	def __init__(self):
 		super(Sdcardreader, self).__init__()
@@ -556,6 +571,9 @@ class Unknown(Device):
 	_interfaces = ['not-specified','USB']
 
 	classes = (0xffffff),
+
+	type_name = "unknown"
+	controller = "unknown"
 
 	def __init__(self):
 		super(Unknown, self).__init__()
@@ -618,6 +636,34 @@ def get_device_for_type(subclass, type_):
 	If no subclass of `Device` handles this type, `None` is returned.
 	"""
 	return subclass.type_name == type_
+
+
+def get_types():
+	"""Return a sequence of type names used for `Device` subclasses."""
+	types = []
+	for subclass in Device.__subclasses__():
+		types.append(subclass.type_name)
+	return types
+
+
+def get_type_for_class(class_):
+	"""Return the type name of specified PCI device class.
+
+	If no type is known to handle this class, `None` is returned.
+	"""
+	for subclass in Device.__subclasses__():
+		if class_ in subclass.classes:
+			return subclass.type_name
+
+
+def get_class_for_type(type_):
+	"""Return a PCI device class for specified type name.
+
+	If no class is known to be used for this type, `None` is returned.
+	"""
+	for subclass in Device.__subclasses__():
+		if type_ == subclass.type_name and subclass.classes:
+			return subclass.classes[0]
 
 
 # Local Variables:

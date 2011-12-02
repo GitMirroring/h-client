@@ -25,7 +25,7 @@ import gtk
 import pkg_resources
 
 from hclient.hlibrary import Client
-from hclient import machine
+from hclient import machine, devices
 
 from hclient.l10n import l10n
 
@@ -193,8 +193,8 @@ class hclient:
 
 	#set the subtype entry (in the case pf printers)
 	def setTypeEntry(self):
-		if self.currentDevice.getType() in machine.getTypes():
-			index = machine.getTypes().index(self.currentDevice.getType())
+		if self.currentDevice.getType() in devices.get_types():
+			index = devices.get_types().index(self.currentDevice.getType())
 		else:
 			index = 0
 
@@ -1065,7 +1065,7 @@ class hclient:
 
 		self.typeCombo = gtk.combo_box_new_text()
 
-		for dtype in machine.getTypes():
+		for dtype in devices.get_types():
 			self.typeCombo.append_text(dtype)
 		
 		#add the combo to the table
