@@ -33,13 +33,20 @@ import glob
 
 #: Mapping from codenames used by distros to h-source distro codes.
 DISTRO_CODENAMES = {
-		'deltah'			:	'gnewsense_2_3',
-		'metad'				:	'gnewsense_3_0',
-		'awen'				:	'trisquel_3_5',
-		'taranis'			:	'trisquel_4_0',
-		'slaine'			:	'trisquel_4_5',
-		'dagda'				:	'trisquel_5_0',
+	"deltah": "gnewsense_2_3",
+	"metad": "gnewsense_3_0",
+	"awen":	"trisquel_3_5",
+	"parabola": "parabola",
+	"taranis": "trisquel_4_0",
+	"slaine": "trisquel_4_5",
+	"spartakus": "blag_140000",
+	"dagda": "trisquel_5_0",
 	}
+
+
+#: Distro release files which don't contain the ``CODENAME`` keyword.
+_NONCODENAME_RELEASE = frozenset(("/etc/parabola-release",
+								  "/etc/system-release"))
 
 
 def getDistroCode(codenameString):
@@ -48,25 +55,28 @@ def getDistroCode(codenameString):
 	for codename in codenames:
 		if codenameString.find(codename) != -1:
 			return DISTRO_CODENAMES[codename]
-	return ''
+	return ""
 
 
 def userDistribution():
 	"""Return h-source distro code of the user distro."""
-	# Parabola GNU/Linux doesn't have useful /etc/*-release, so
-	# instead check if the system uses its package manager with its
-	# mirror.
+	for release in glob.glob("/etc/*-release"):
+		with open(release) as release_file:
+			for line in release_file:
+				if line.find("CODENAME") != -1 \
+						or release in _NONCODENAME_RELEASE:
+					code = getDistroCode(line.rstrip("\n").lower())
+					if code:
+						return code
+	# Parabola GNU/Linux by default doesn't have useful
+	# /etc/*-release, so check if the system uses its package manager
+	# with its mirror.
 	try:
 		with open("/etc/pacman.d/mirrorlist") as mirrors:
 			if mirrors.read().find("repo.parabolagnulinux.org") != -1:
 				return "parabola"
 	except IOError:
 		pass
-	for release in glob.glob("/etc/*-release"):
-		with open(release) as release_file:
-			for line in release_file:
-				if line.find("CODENAME") != -1:
-					return getDistroCode(line.rstrip("\n").lower())
 	return ""
 
 
