@@ -64,7 +64,7 @@ class HTTPClient(object):
 		"""Process data fetched."""
 		self._contents = self._contents + buf
 
-	def perform(self, request_path="", post=None):
+	def perform(self, request_path, post=None):
 		"""Fetch the document from ``http://`` + `domain` + *request_path*.
 
 		The optional argument *post* is a dictionary passed as input
