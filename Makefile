@@ -17,7 +17,8 @@
 
 # DOCS = README.html NEWS.html
 
-SRCS := $(shell find hclient -name '*.py' -not -name __init__.py)
+SRCS := $(shell find hclient -name '*.py' -not -name __init__.py \
+		-not -name odict.py -not -name test.py)
 TESTS := $(shell find tests_hclient -name '*.py')
 
 # # Support both Debian's modified docutils script names and the
@@ -53,7 +54,7 @@ check: $(SRCS) $(TESTS) Makefile
 	PYTHONPATH=.:$$PYTHONPATH \
 		$(COVERAGE) run --source=hclient --branch \
 			tests_hclient/__init__.py
-	$(COVERAGE) html
+	$(COVERAGE) html --omit='*hclient/odict.py,*hclient/test.py'
 else
 check: $(SRCS) $(TESTS) Makefile
 	PYTHONPATH=.:$$PYTHONPATH \
@@ -61,20 +62,26 @@ check: $(SRCS) $(TESTS) Makefile
 endif
 
 pyflakes: $(SRCS) Makefile
-	@-pyflakes hclient
+	@-pyflakes $(SRCS)
 
 pylint-srcs: $(SRCS) Makefile
 	@-pylint \
 	    --output-format=colorized \
 	    --include-ids=y \
 	    --report=n \
-	    hclient
+	    --disable=W0312 \
+	    --generated-members=__subclasses__ \
+	    $(SRCS)
 
 pylint-tests: $(TESTS) Makefile
 	@-pylint \
 	    --output-format=colorized \
 	    --include-ids=y \
 	    --report=n \
+	    --disable=W0312 \
+	    --disable=W0401 \
+	    --disable=C0301 \
+	    --max-public-methods=60 \
 	    tests_hclient
 
 pep8: $(SRCS) Makefile
