@@ -155,6 +155,173 @@ D-Link DWA-552 Xtreme N Desktop Adapter]]></other_names>
 	}
 
 
+#: A fragment of h-node.com database with both notebook and
+#: non-notebook devices.
+_WITH_NOTEBOOK = """<?xml version='1.0' encoding='UTF-8'?>
+<hardware>
+	<general_information>
+		<credits>h-node project</credits>
+		<link>www.h-node.com</link>
+		<date>2011-12-03 03:47:50</date>
+		<license>The contents of this page are in the Public Domain. (see the CC0 page at http://creativecommons.org/publicdomain/zero/1.0/ for detailed information). Anyone is free to copy, modify, publish, use, sell, or distribute the text for any purpose, commercial or non-commercial, and by any means.</license>
+	</general_information>
+	<device>
+		<id>53</id>
+		<type>3G-card</type>
+		<model_name>CDU-680</model_name>
+		<other_names><![CDATA[]]></other_names>
+		<vendorid_productid>16d8:6803</vendorid_productid>
+		<vendor>CMOTECH-Co.-Ltd.</vendor>
+		<kernel_libre>2.6.32-24-generic</kernel_libre>
+		<distribution>trisquel_4_0 </distribution>
+		<year>2009</year>
+		<interface>USB</interface>
+		<it_works>yes</it_works>
+		<driver></driver>
+		<description><![CDATA[[tab lang=en]
+[b]IUSACELL - Mexico[/b]
+
+[p]In order to work this card needs to be on Hybrid mode.[/p]
+Then run this on the terminal:
+[code]sudo modprobe usbserial vendor=0x16d8 product=0x6803[/code]
+[/tab]
+
+[tab lang=es]
+[b]IUSACELL - Mexico[/b]
+
+[p]Para funcionar, la tarjeta necesita estar en modo Hibrido.[/p]
+Despu&eacute;s ejecute esta orden en la terminal:
+[code]sudo modprobe usbserial vendor=0x16d8 product=0x6803[/code]
+[/tab]]]></description>
+		<link>http://www.h-node.com/threegcards/view/en/53/CDU-680</link>
+		<created_by>http://www.h-node.com/threegcards/history/en/53</created_by>
+	</device>
+	<device>
+		<id>4</id>
+		<type>notebook</type>
+		<subtype>notebook</subtype>
+		<architecture>x86-64/amd64</architecture>
+		<free_bios>no</free_bios>
+		<can_free_systems_be_installed>not-specified</can_free_systems_be_installed>
+		<model_name>Pavillion dv6530 el</model_name>
+		<vendor>Hewlett-Packard</vendor>
+		<kernel_libre>2.6.35-28-generic</kernel_libre>
+		<distribution>trisquel_4_5 </distribution>
+		<year>2007</year>
+		<compatibility>D-bronze</compatibility>
+		<wifi_card>BCM4311 (rev 02)</wifi_card>
+		<videocard>GeForce 8400M GS (rev a1)</videocard>
+		<webcam></webcam>
+		<wifi_works>no</wifi_works>
+		<videocard_works>yes_with_3D</videocard_works>
+		<webcam_works>no</webcam_works>
+		<description><![CDATA[[h1]Overview[/h1]
+
+[p]The notebook works fine except for the wifi card and the webcam that do not work. The video card works with the nouveau driver with 3D acceleration[/p]
+
+[h1]About webcam[/h1]
+
+[p]I was not able to find out the webcam model and I was not able to make it work.[/p]]]></description>
+		<link>http://www.h-node.com/notebooks/view/en/4/Pavillion-dv6530-el</link>
+		<created_by>http://www.h-node.com/notebooks/history/en/4</created_by>
+	</device>
+</hardware>
+"""
+
+
+#: A fragment with devices without vendorid:productid.
+_WITH_NOKEY = """<?xml version='1.0' encoding='UTF-8'?>
+<hardware>
+	<general_information>
+		<credits>h-node project</credits>
+		<link>www.h-node.com</link>
+		<date>2011-12-03 03:47:50</date>
+		<license>The contents of this page are in the Public Domain. (see the CC0 page at http://creativecommons.org/publicdomain/zero/1.0/ for detailed information). Anyone is free to copy, modify, publish, use, sell, or distribute the text for any purpose, commercial or non-commercial, and by any means.</license>
+	</general_information>
+	<device>
+		<id>458</id>
+		<type>modem</type>
+		<model_name>Xilinx Corporation Device 0300</model_name>
+		<other_names><![CDATA[Traverse Technologies Solos ADSL2+ PCI
+]]></other_names>
+		<vendorid_productid></vendorid_productid>
+		<vendor>Xilinx-Corporation</vendor>
+		<kernel_libre>2.6.35-28-generic</kernel_libre>
+		<distribution>trisquel_4_5 </distribution>
+		<year>not-specified</year>
+		<interface>PCI</interface>
+		<it_works>yes</it_works>
+		<driver>solos_pci</driver>
+		<description><![CDATA[[p]I successfully connected to the Internet with this device and pppd with pppoatm.so loaded, and the connection then used to add this entry to h-node.[/p]
+
+[code]trisquel@trisquel:~$ uname -a
+Linux trisquel 2.6.35-28-generic #50trisquel2-Ubuntu SMP Tue May 3 02:42:36 UTC 2011 x86_64 GNU/Linux
+
+trisquel@trisquel:~$ lspci -vvnnd 10ee:0300 
+04:08.0 ATM network controller [0203]: Xilinx Corporation Device [10ee:0300]
+	Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+	Status: Cap- 66MHz- UDF- FastB2B- ParErr- DEVSEL=medium &gt;TAbort- &lt;TAbort- &lt;MAbort- &gt;SERR- &lt;PERR- INTx-
+	Latency: 32
+	Interrupt: pin A routed to IRQ 20
+	Region 0: Memory at 90118000 (32-bit, non-prefetchable) [size=128]
+	Region 1: Memory at 90110000 (32-bit, non-prefetchable) [size=32K]
+	Kernel driver in use: solos
+	Kernel modules: solos-pci
+[/code]]]></description>
+		<link>http://www.h-node.com/modems/view/en/458/Xilinx-Corporation-Device-0300</link>
+		<created_by>http://www.h-node.com/modems/history/en/458</created_by>
+	</device>
+	<device>
+		<id>53</id>
+		<type>3G-card</type>
+		<model_name>CDU-680</model_name>
+		<other_names><![CDATA[]]></other_names>
+		<vendorid_productid>16d8:6803</vendorid_productid>
+		<vendor>CMOTECH-Co.-Ltd.</vendor>
+		<kernel_libre>2.6.32-24-generic</kernel_libre>
+		<distribution>trisquel_4_0 </distribution>
+		<year>2009</year>
+		<interface>USB</interface>
+		<it_works>yes</it_works>
+		<driver></driver>
+		<description><![CDATA[[tab lang=en]
+[b]IUSACELL - Mexico[/b]
+
+[p]In order to work this card needs to be on Hybrid mode.[/p]
+Then run this on the terminal:
+[code]sudo modprobe usbserial vendor=0x16d8 product=0x6803[/code]
+[/tab]
+
+[tab lang=es]
+[b]IUSACELL - Mexico[/b]
+
+[p]Para funcionar, la tarjeta necesita estar en modo Hibrido.[/p]
+Despu&eacute;s ejecute esta orden en la terminal:
+[code]sudo modprobe usbserial vendor=0x16d8 product=0x6803[/code]
+[/tab]]]></description>
+		<link>http://www.h-node.com/threegcards/view/en/53/CDU-680</link>
+		<created_by>http://www.h-node.com/threegcards/history/en/53</created_by>
+	</device>
+	<device>
+		<id>74</id>
+		<type>soundcard</type>
+		<model_name>CK804 AC 97 Audio Controller (rev a2)</model_name>
+		<other_names><![CDATA[]]></other_names>
+		<vendor>NVIDIA</vendor>
+		<kernel_libre></kernel_libre>
+		<distribution>trisquel_4_0 </distribution>
+		<year>not-specified</year>
+		<interface>not-specified</interface>
+		<it_works>yes</it_works>
+		<driver>snd-intel8x0</driver>
+		<description><![CDATA[]]></description>
+		<link>http://www.h-node.com/soundcards/view/en/74/CK804-AC-97-Audio-Controller--rev-a2-</link>
+		<created_by>http://www.h-node.com/soundcards/history/en/74</created_by>
+	</device>
+</hardware>
+"""
+
+
 def make_client(responses):
 	"""Return an `hclient.hlibrary.HTTPClient`-like class using
 	specified dictionary for responses.
@@ -216,6 +383,18 @@ class HSourceTestCase(unittest.TestCase):
 		client.sync()
 		self.assertEquals(client.devices,
 						  {"p_10de:0547": [device, 0x0500, "insert", "0"]})
+
+	def test_ignore_notebooks(self):
+		"""Test that notebooks are ignored"""
+		from hclient.hlibrary import get_devices_from_xml
+		self.assertEquals(["u_16d8:6803"],
+						  get_devices_from_xml(_WITH_NOTEBOOK).keys())
+
+	def test_ignore_nokey(self):
+		"""Test that devices without vendorid:productid are ignored"""
+		from hclient.hlibrary import get_devices_from_xml
+		self.assertEquals(["u_16d8:6803"],
+						  get_devices_from_xml(_WITH_NOKEY).keys())
 
 # Local Variables:
 # indent-tabs-mode: t
