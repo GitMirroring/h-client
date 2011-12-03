@@ -80,6 +80,32 @@ class FindSubclassesTestCase(unittest.TestCase):
 		from hclient import devices
 		self.assertTrue(devices.get_class_for_type("debugger") is None)
 
+
+def _make_devices():
+	"""Return a devices dictionary using example ``lspci`` output."""
+	from hclient.machine import createDevices, parse_lspci
+	from tests_hclient.machine import _LSPCI_OUTPUT
+
+	return createDevices(parse_lspci(_LSPCI_OUTPUT), {})
+
+
+class DevicesTestCase(unittest.TestCase):
+
+	"""Tests for methods of `Device` and subclasses."""
+
+	def test_othernames_has(self):
+		"""Test that other names can be made"""
+		device = _make_devices()["p_10de:054c"][0]
+		self.assertEquals("1043:82b3	ASUSTeK Computer Inc.	Device",
+						  device.createOtherNamesEntry())
+
+	def test_othernames_hasnt(self):
+		"""Tests that other names are not made if empty"""
+		device = _make_devices()["p_10de:01df"][0]
+		self.assertEquals("",
+						  device.createOtherNamesEntry())
+
+
 # Local Variables:
 # indent-tabs-mode: t
 # python-guess-indent: nil
