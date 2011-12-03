@@ -130,15 +130,15 @@ class Device(object):
 	def createOtherNamesEntry(self):
 		"""Create the other_names entry."""
 
-		if self._bus == "PCI":
+		if self._bus == "PCI" and self._subVendorId:
 			self._otherNames.append("%s:%s\t%s\t%s" % (self._subVendorId,self._subProductId,self._subsystemVendor,self._subsystemName))
 		
 		cleanNames = []
 		for name in self._otherNames:
-			if name != '':
-				cleanNames.append(name.lstrip().rstrip())
+			if name:
+				cleanNames.append(name.strip())
 
-		cleanNames = list(set(cleanNames))
+		cleanNames = set(cleanNames)
 
 		names = "\n".join(cleanNames)
 		
