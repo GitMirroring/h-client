@@ -209,8 +209,20 @@ def createDevices(pci_devices=None, usb_devices=None):
 		dev.kernel = KERNEL_VERSION
 		if "Rev" in pci_device:
 			dev.setModel("%s (rev %s)" % (dev.getModel(), pci_device["Rev"]))
+		driver = ""
 		if "Driver" in pci_device:
-			dev.setDriver(pci_device["Driver"])
+			driver = pci_device["Driver"]
+		if "Module" in pci_device:
+			modules = ", ".join(pci_device["Module"])
+			if driver and driver != modules:
+				if len(pci_device["Module"]) == 1:
+					driver += " (%s module)" % modules
+				else:
+					driver += " (%s modules)" % modules
+			else:
+				driver = modules
+		# TODO get X.Org driver for graphics cards
+		dev.setDriver(driver)
 		key = "p_%s:%s" % (dev.getVendorId(), dev.getProductId())
 		# TODO it would be more elegant to use ints here
 		device_class = "%04x" % pci_device["Class"][1]
@@ -231,6 +243,8 @@ def createDevices(pci_devices=None, usb_devices=None):
 		dev.setProductId(device["productId"])
 		dev.setModel(device["productName"])
 		dev.kernel = KERNEL_VERSION
+		# TODO get kernel modules, SANE driver for scanners or CUPS
+		# driver for printers
 		key = "u_%s:%s" % (dev.getVendorId(), dev.getProductId())
 		devices[key] = [dev, classcode, "insert", "0"]
 	return devices
