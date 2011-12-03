@@ -201,6 +201,21 @@ class HSourceTestCase(unittest.TestCase):
 		# needed methods in Device
 		self.assertEquals(["trisquel_4_0 ", " trisquel_4_5"],
 						  client.devices["p_168c:0029"][0].getDistributions())
+		# Check that the devices are updated.
+		for dev in client.devices.itervalues():
+			self.assertEquals("update", dev[2])
+
+	def test_unfound_device(self):
+		"""Test that having devices not known to server works"""
+		from hclient.hlibrary import Client
+		from hclient.devices import Device
+
+		client = Client("example.org", make_client(_RESPONSES))
+		device = Device()
+		client.devices = {"p_10de:0547": [device, 0x0500, "insert", "0"]}
+		client.sync()
+		self.assertEquals(client.devices,
+						  {"p_10de:0547": [device, 0x0500, "insert", "0"]})
 
 # Local Variables:
 # indent-tabs-mode: t

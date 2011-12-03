@@ -287,7 +287,11 @@ class Client:
 			dev[2] = 'insert'
 			dev[3] = '0'
 
-			device = xml_devices[key]
+			try:
+				device = xml_devices[key]
+			except KeyError:
+				continue  # device not found on the server
+
 			interface = device.getElementsByTagName("interface")[0].childNodes[0].data
 			device_type = device.getElementsByTagName("type")[0].childNodes[0].data
 
