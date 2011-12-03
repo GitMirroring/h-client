@@ -90,6 +90,34 @@ class HTTPClient(object):
 		return (result, contents)
 
 
+def get_devices_from_xml(content):
+	"""Return a dictionary of some objects for devices described in
+	*content* XML string.
+
+	This function should not be directly used, since the return value
+	format might change.  Use `Client.sync` instead.
+	"""
+	xmldoc = minidom.parseString(content)
+	xml_devices = {}
+	for device in xmldoc.getElementsByTagName("device"):
+		device_type = device.getElementsByTagName("type")[0].childNodes[0].data
+		if device_type == "notebook":
+			continue
+		try:
+			vendorid_productid = \
+				device.getElementsByTagName("vendorid_productid")[0] \
+				.childNodes[0].data
+		except IndexError:
+			continue
+		interface = device.getElementsByTagName("interface")[0].childNodes[0].data
+		if interface == "USB":
+			prefix = "u_"
+		else:
+			prefix = "p_"
+		xml_devices[prefix + vendorid_productid] = device
+	return xml_devices
+
+
 class Client:
 
 	_status = True
@@ -253,7 +281,6 @@ class Client:
 			Class = devices.get_class_for_type(nType)
 			self.devices[deviceCode][0] = dev
 			self.devices[deviceCode][1] = Class
-		
 
 	def sync(self):
 		"""Synchronize with the XML database."""
@@ -262,23 +289,7 @@ class Client:
 			self.errors.append("unable to connect to server")
 			return False
 		# Get data of devices on the server into a dictionary.
-		xmldoc = minidom.parseString(content)
-		xml_devices = {}
-		for device in xmldoc.getElementsByTagName("device"):
-			device_type = \
-				device.getElementsByTagName("type")[0].childNodes[0].data
-			if device_type == "notebook":
-				continue
-			code = device.getElementsByTagName("vendorid_productid")[0]
-			if not code.hasChildNodes():
-				continue
-			vendorid_productid = code.childNodes[0].data
-			interface = device.getElementsByTagName("interface")[0].childNodes[0].data.encode('utf-8')
-			if interface == "USB":
-				prefix = "u_"
-			else:
-				prefix = "p_"
-			xml_devices[prefix + vendorid_productid] = device
+		xml_devices = get_devices_from_xml(content)
 		# Check local devices if they are on the server.
 		for key, dev in self.devices.iteritems():
 			vendorid_productid = key[2:]
