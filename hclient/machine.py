@@ -116,13 +116,6 @@ def parse_lspci(lspci_output):
 		yield device
 
 
-def get_lspci_data():
-	"""Run ``lspci -vmmnnk`` and return output parsed by `parse_lspci`."""
-	process = subprocess.Popen(("lspci", "-vmmnnk"), stdout=subprocess.PIPE,
-							   stderr=subprocess.PIPE)
-	return parse_lspci(process.communicate()[0])
-
-
 #: Regular expression matching a row of ``lsusb`` output.
 _LSUSB_ROW = re.compile(r"^\s*((?:[a-zA-Z:]+ )*[a-zA-Z:]+)\s+((?:[^\s](?:.*[^\s])?)?)\s*$")
 #: Regular expression matching value of ``idVendor`` and similar fields.
@@ -172,13 +165,6 @@ def parse_lsusb(lsusb_output):
 		yield device
 
 
-def get_lsusb_data():
-	"""Run ``lsusb -v`` and return output parsed by `parse_lsusb`."""
-	process = subprocess.Popen(("lsusb", "-v"), stdout=subprocess.PIPE,
-							   stderr=subprocess.PIPE)
-	return parse_lsusb(process.communicate()[0])
-
-
 def createDevices(pci_devices=None, usb_devices=None):
 	"""Return a dictionary of device objects.
 
@@ -188,9 +174,13 @@ def createDevices(pci_devices=None, usb_devices=None):
 	from hclient.devices import get_device_for_class, get_type_for_class
 	devices = {}
 	if pci_devices is None:
-		pci_devices = get_lspci_data()
+		lspci = subprocess.Popen(("lspci", "-vmmnnk"), stdout=subprocess.PIPE,
+								 stderr=subprocess.PIPE)
 	if usb_devices is None:
-		usb_devices = get_lsusb_data()
+		lsusb = subprocess.Popen(("lsusb", "-v"), stdout=subprocess.PIPE,
+								 stderr=subprocess.PIPE)
+	if pci_devices is None:
+		pci_devices = parse_lspci(lspci.communicate()[0])
 	for pci_device in pci_devices:
 		dev = get_device_for_class(pci_device["Class"][1])
 		if not dev:
@@ -215,6 +205,8 @@ def createDevices(pci_devices=None, usb_devices=None):
 		# TODO it would be more elegant to use ints here
 		device_class = "%04x" % pci_device["Class"][1]
 		devices[key] = [dev, device_class, "insert", "0"]
+	if usb_devices is None:
+		usb_devices = parse_lsusb(lsusb.communicate()[0])
 	for device in usb_devices:
 		classcode = "".join((device["classId"],
 							 device["subclassId"],
