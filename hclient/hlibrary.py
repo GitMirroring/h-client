@@ -24,9 +24,14 @@ import urllib
 from xml.dom import minidom
 import tempfile
 
+try:
+	from collections import OrderedDict
+	assert OrderedDict is not None
+except ImportError:
+	from hclient.odict import OrderedDict
+
 import pycurl
 
-from hclient.odict import OrderedDict
 from hclient import devices
 from hclient import machine
 
@@ -292,8 +297,6 @@ class Client:
 		xml_devices = get_devices_from_xml(content)
 		# Check local devices if they are on the server.
 		for key, dev in self.devices.iteritems():
-			vendorid_productid = key[2:]
-
 			# Reset the device parameters.
 			dev[2] = 'insert'
 			dev[3] = '0'
