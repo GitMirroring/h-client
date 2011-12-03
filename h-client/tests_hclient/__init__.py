@@ -8,6 +8,7 @@ Unit tests for h-client.
 
 from tests_hclient.devices import *
 from tests_hclient.machine import *
+from tests_hclient.hsource import *
 
 
 if __name__ == "__main__":
