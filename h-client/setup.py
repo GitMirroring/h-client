@@ -36,7 +36,7 @@ setup(
     url="https://savannah.nongnu.org/projects/h-client/",
     packages=find_packages(),
     package_data = {
-        "": ["*.png"],
+        "": ["*.png", "*.mo"],
         },
     description="A client for an h-source server (such as http://www.h-node.com)",
 #    long_description=open("README.txt").read(),

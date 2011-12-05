@@ -21,6 +21,11 @@ SRCS := $(shell find hclient -name '*.py' -not -name __init__.py \
 		-not -name odict.py -not -name test.py)
 TESTS := $(shell find tests_hclient -name '*.py')
 
+# Language codes of all translations.
+L10N := pl_PL
+
+MOS := $(patsubst %,hclient/mo/%/LC_MESSAGES/hclient.mo,$(L10N))
+
 # # Support both Debian's modified docutils script names and the
 # # upstream ones.
 # ifdef RST2HTML
@@ -47,7 +52,26 @@ endif
 endif
 
 # all: $(DOCS) Makefile
-all:
+all: $(MOS)
+
+po/%.po: po/hclient.pot
+	@if [ -f $@ ] ; then \
+		msgmerge -U $@ po/hclient.pot ; \
+	else \
+		msginit -o $@ -i po/hclient.pot ; \
+	fi
+
+hclient/mo/%/LC_MESSAGES/hclient.mo: po/%.po
+	@if ! [ -f hclient/mo/$*/LC_MESSAGES/__init__.py ] ; then \
+		mkdir -p hclient/mo/$*/LC_MESSAGES ; \
+		for parent in hclient hclient/mo hclient/mo/$* \
+			hclient/mo/$*/LC_MESSAGES ; do \
+			cp hclient/mo/__init__.py $parent/ ; \
+	fi
+	msgfmt -o $@ $<
+
+po/hclient.pot: $(SRCS)
+	@xgettext -o $@ $(SRCS)
 
 ifdef COVERAGE
 check: $(SRCS) $(TESTS) Makefile
