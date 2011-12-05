@@ -52,7 +52,7 @@ setup(
     use_2to3=True,
     zip_safe=True,
     entry_points = {
-        "console_scripts": "h-client = hclient.hclient:main",
+        "console_scripts": "h-client = hclient.gtkclient:main",
         },
     install_requires=(
 #        "pygtk",  # tries to get an old version
