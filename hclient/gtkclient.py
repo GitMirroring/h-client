@@ -19,6 +19,8 @@
 
 from __future__ import absolute_import
 
+import gettext
+
 import pygtk
 pygtk.require('2.0')
 import gtk
@@ -144,9 +146,9 @@ class hclient:
 		if self.currentDeviceCode != None:
 			self.bigIcon.set_from_file(get_img_path("devices/big/"+self.currentDevice.getIcon()))
 			if self.client.devices[self.currentDeviceCode][2] == 'insert':
-				self.deviceInfoLabel.set_markup("this device is not present in the server database,\n would you like to <b>insert</b> it?")
+				self.deviceInfoLabel.set_markup(_("this device is not present in the server database,\n would you like to <b>insert</b> it?"))
 			else:
-				self.deviceInfoLabel.set_markup("this device is already present in the server database,\n would you like to <b>update</b> it?")
+				self.deviceInfoLabel.set_markup(_("this device is already present in the server database,\n would you like to <b>update</b> it?"))
 
 	def setEntries(self):
 		"""Set the pyGTK device entries."""
@@ -372,7 +374,7 @@ class hclient:
 		about.set_program_name("h-node client")
 		#about.set_version("")
 		about.set_copyright("(c) Antonio Gallo")
-		about.set_comments("simple client for h-node.com, licensed under the GPLv3")
+		about.set_comments(_("simple client for h-node.com, licensed under the GPLv3"))
 		about.set_website("http://www.h-node.com")
 		#about.set_logo(gtk.gdk.pixbuf_new_from_file("battery.png"))
 		about.run()
@@ -404,7 +406,7 @@ class hclient:
 		self._tempDistributions = []
 		
 		self.distroHelperWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
-		self.distroHelperWindow.set_title("choose the distribution")
+		self.distroHelperWindow.set_title(_("choose the distribution"))
 		self.distroHelperWindow.set_position(gtk.WIN_POS_CENTER)
 		self.distroHelperWindow.set_icon_from_file(get_img_path("icon.png"))
 		self.distroHelperWindow.set_size_request(300, -1)
@@ -446,7 +448,7 @@ class hclient:
 	def openHelpWindow(self, widget, data = None):
 		"""Open the window with the entry help."""
 		self.helpWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
-		self.helpWindow.set_title("help window")
+		self.helpWindow.set_title(_("help window"))
 		self.helpWindow.set_position(gtk.WIN_POS_CENTER)
 		self.helpWindow.set_icon_from_file(get_img_path("icon.png"))
 		self.helpWindow.set_size_request(300, -1)
@@ -482,7 +484,7 @@ class hclient:
 
 		if result:
 			self.licenseNoticeWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
-			self.licenseNoticeWindow.set_title("license notice")
+			self.licenseNoticeWindow.set_title(_("license notice"))
 			self.licenseNoticeWindow.set_position(gtk.WIN_POS_CENTER)
 			self.licenseNoticeWindow.set_icon_from_file(get_img_path("icon.png"))
 			self.licenseNoticeWindow.set_size_request(300, -1)
@@ -533,7 +535,7 @@ class hclient:
 		"""Open the login window."""
 		#window for preferences
 		self.loginWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
-		self.loginWindow.set_title("login")
+		self.loginWindow.set_title(_("login"))
 		self.loginWindow.set_position(gtk.WIN_POS_CENTER)
 		self.loginWindow.set_icon_from_file(get_img_path("icon.png"))
 		self.loginWindow.set_size_request(300, -1)
@@ -555,7 +557,7 @@ class hclient:
 		table = gtk.Table(4, 2, True)
 		table.set_border_width(10)
 
-		label = gtk.Label("<b>Login to the server</b>")
+		label = gtk.Label(_("<b>Login to the server</b>"))
 		label.set_use_markup(True)
 
 		vbox_inner = gtk.VBox(False, 0)
@@ -568,7 +570,7 @@ class hclient:
 		vbox_inner.pack_start(table, False, True, 0)
 		
 		### username
-		usernameLabel = gtk.Label("username:")
+		usernameLabel = gtk.Label(_("username:"))
 		usernameLabel.set_alignment(0.95,0.5)
 		#add the label
 		table.attach(usernameLabel, 0, 1, 0, 1)
@@ -578,7 +580,7 @@ class hclient:
 		table.attach(self.usernameEntry, 1, 2, 0, 1)
 
 		### password
-		passwordLabel = gtk.Label("password:")
+		passwordLabel = gtk.Label(_("password:"))
 		passwordLabel.set_alignment(0.95,0.5)
 		#add the label
 		table.attach(passwordLabel, 0, 1, 1, 2)
@@ -590,14 +592,14 @@ class hclient:
 		table.attach(self.passwordEntry, 1, 2, 1, 2)
 
 		### create new account
-		label = gtk.Label("<a href='http://%susers/add/en'>Create new account</a>" % self.client.node)
+		label = gtk.Label(_("<a href='http://%susers/add/en'>Create new account</a>") % self.client.node)
 		label.set_use_markup(True)
 		label.set_alignment(0.98,0.5)
 		#add the label
 		table.attach(label, 0, 2, 2, 3)
 
 		### request new password
-		label = gtk.Label("<a href='http://%susers/forgot/en'>Request new password</a>" % self.client.node)
+		label = gtk.Label(_("<a href='http://%susers/forgot/en'>Request new password</a>") % self.client.node)
 		label.set_use_markup(True)
 		label.set_alignment(0.98,0.5)
 		#add the label
@@ -614,7 +616,7 @@ class hclient:
 		vbox_inner.pack_start(hbox, False, True, 0)
 
 		#right box - anonymous submission
-		label = gtk.Label("<b>Anonymous submission</b>")
+		label = gtk.Label(_("<b>Anonymous submission</b>"))
 		label.set_use_markup(True)
 
 		vbox_inner_right.pack_start(label, False, True, 0)
@@ -633,7 +635,7 @@ class hclient:
 		noticeText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
 
 		textbuffer = gtk.TextBuffer(table=None)
-		textbuffer.set_text("If you do not have an account and you don't want to register you can submit your device information anyway (anonymous submission) but your contribution won't be published until an administrator approves it.")
+		textbuffer.set_text(_("If you do not have an account and you don't want to register you can submit your device information anyway (anonymous submission) but your contribution won't be published until an administrator approves it."))
 		noticeText.set_buffer(textbuffer)
 
 		sw.set_size_request(-1, 110)
@@ -643,7 +645,7 @@ class hclient:
 		vbox_inner_right.pack_start(sw, False, True, 10)
 
 		hbox = gtk.HBox(False, 0)
-		anonymousButton = gtk.Button("Submit anonymously")
+		anonymousButton = gtk.Button(_("Submit anonymously"))
 		anonymousButton.set_size_request(-1,33)
 		anonymousButton.connect("clicked", self.submitAnonymously)
 		hbox.pack_end(anonymousButton, False, True, 0)
@@ -665,7 +667,7 @@ class hclient:
 		"""Open the preferences window."""
 		#window for preferences
 		self.prefWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
-		self.prefWindow.set_title("preferences")
+		self.prefWindow.set_title(_("preferences"))
 		self.prefWindow.set_position(gtk.WIN_POS_CENTER)
 		self.prefWindow.set_icon_from_file(get_img_path("icon.png"))
 		self.prefWindow.set_size_request(300, -1)
@@ -682,7 +684,7 @@ class hclient:
 		vbox.pack_start(table, False, True, 0)
 		
 		### server
-		serverLabel = gtk.Label("Server URL:")
+		serverLabel = gtk.Label(_("Server URL:"))
 		#add the label
 		table.attach(serverLabel, 0, 1, 0, 1)
 
@@ -755,7 +757,7 @@ class hclient:
 			self.logoutButton.show()
 			info = self.client.getUserInfo()
 			if info != False:
-				self.statusLabel.set_markup("<i>hello</i> <b>"+info['username']+"</b>, <i>you are logged in</i>")
+				self.statusLabel.set_markup(_("<i>hello</i> <b>%s</b>, <i>you are logged in</i>") % info['username'])
 
 			if self.currentDeviceCode != None:
 				self.submitButton.set_sensitive(True)
@@ -763,7 +765,7 @@ class hclient:
 		else:
 			self.loginButton.show()
 			self.logoutButton.hide()
-			self.statusLabel.set_markup("<i>you are not logged in</i>")
+			self.statusLabel.set_markup(_("<i>you are not logged in</i>"))
 
 		self.printErrors()
 
@@ -781,8 +783,8 @@ class hclient:
 			
 		self.treestore = gtk.TreeStore(str,str,int,gtk.gdk.Pixbuf,int)
 
-		pci = self.treestore.append(None, ["Your PCI Devices","",800,gtk.gdk.pixbuf_new_from_file(get_img_path('title_png.png')),4])
-		usb = self.treestore.append(None, ["Your USB Devices","",800,gtk.gdk.pixbuf_new_from_file(get_img_path('title_png.png')),4])
+		pci = self.treestore.append(None, [_("Your PCI Devices"),"",800,gtk.gdk.pixbuf_new_from_file(get_img_path('title_png.png')),4])
+		usb = self.treestore.append(None, [_("Your USB Devices"),"",800,gtk.gdk.pixbuf_new_from_file(get_img_path('title_png.png')),4])
 		for key,dev in self.client.devices.iteritems():
 
 			if key[0] == 'p':
@@ -812,7 +814,7 @@ class hclient:
 
 	def setConnectIconTooltip(self):
 		"""Set the tooltip of the connect icon."""
-		self.imageConnect.set_tooltip_text('You are connected to the server %s' % self.client.node[:-1])
+		self.imageConnect.set_tooltip_text(_('You are connected to the server %s') % self.client.node[:-1])
 
 	def delete_event(self, widget, event, data=None):
 		self.client.logout()
@@ -823,7 +825,7 @@ class hclient:
 		"""Return an entry help button."""
 		img = gtk.Image()
 		img.set_from_stock(gtk.STOCK_DIALOG_QUESTION,gtk.ICON_SIZE_SMALL_TOOLBAR)
-		img.set_tooltip_text('More info')
+		img.set_tooltip_text(_('More info'))
 		helpButton = gtk.Button()
 		helpButton.set_image(img)
 		helpButton.props.relief = gtk.RELIEF_NONE
@@ -872,13 +874,13 @@ class hclient:
 
 		#connected icon
 		self.imageConnect = gtk.Image()
-		self.imageConnect.set_tooltip_text('You are connected to the server %s' % self.client.node[:-1])
+		self.imageConnect.set_tooltip_text(_('You are connected to the server %s') % self.client.node[:-1])
 		self.imageConnect.set_from_stock(gtk.STOCK_CONNECT,gtk.ICON_SIZE_LARGE_TOOLBAR)
 		self.isConnectedBox.pack_start(self.imageConnect, True, True, 0)
 
 		#not connected icon
 		imageDisconnect = gtk.Image()
-		imageDisconnect.set_tooltip_text('You are not connected to the server')
+		imageDisconnect.set_tooltip_text(_('You are not connected to the server'))
 		imageDisconnect.set_from_stock(gtk.STOCK_DISCONNECT,gtk.ICON_SIZE_LARGE_TOOLBAR)
 		self.isNotConnectedBox.pack_start(imageDisconnect, True, True, 0)
 		
@@ -897,13 +899,13 @@ class hclient:
 		#toolbar.set_style(gtk.TOOLBAR_BOTH)
 
 		pref = gtk.ToolButton(gtk.STOCK_PREFERENCES)
-		pref.set_tooltip_text('Preferences')
+		pref.set_tooltip_text(_('Preferences'))
 		pref.connect("clicked", self.openPrefWindow)
 		sync = gtk.ToolButton(gtk.STOCK_REFRESH)
-		sync.set_tooltip_text('Synchronize with the server: this will override the entries of your devices')
+		sync.set_tooltip_text(_('Synchronize with the server: this will override the entries of your devices'))
 		sync.connect("clicked", self.synchronize)
 		info = gtk.ToolButton(gtk.STOCK_INFO)
-		info.set_tooltip_text('Information')
+		info.set_tooltip_text(_('Information'))
 		info.connect("clicked",self.openInfoWindow);
 
 		toolbar.insert(sync, 0)
@@ -913,14 +915,14 @@ class hclient:
 
 		#create the menu
 		file_menu = gtk.Menu()
-		list_hardware = gtk.MenuItem("Scan computer and list hardware")
+		list_hardware = gtk.MenuItem(_("Scan computer and list hardware"))
 		list_hardware.connect("activate", self.listHardware)
 
 		file_menu.append(list_hardware)
 
 		menu_bar = gtk.MenuBar()
 
-		file_item = gtk.MenuItem("File")
+		file_item = gtk.MenuItem(_("File"))
 		file_item.set_submenu(file_menu)
 		menu_bar.append(file_item)
 		menu_bar.show_all()
@@ -950,7 +952,7 @@ class hclient:
 		self.tree = gtk.TreeView()
 		self.tree.set_headers_visible(False)
 
-		self.devices = gtk.TreeViewColumn("Your PCI and USB devices")
+		self.devices = gtk.TreeViewColumn(_("Your PCI and USB devices"))
 
 		device_icon = gtk.CellRendererPixbuf()
 		self.devices.pack_start(device_icon, True)
@@ -987,13 +989,13 @@ class hclient:
 		rthbox = gtk.HBox(False, 0)
 		rthbox.set_border_width(5)
 		#login button
-		self.loginButton = gtk.Button("Login")
+		self.loginButton = gtk.Button(_("Login"))
 		self.loginButton.set_sensitive(True)
 		self.loginButton.connect("clicked", self.openLoginWindow)
 		rthbox.pack_start(self.loginButton, False, True, 0)
 
 		#login button
-		self.logoutButton = gtk.Button("Logout")
+		self.logoutButton = gtk.Button(_("Logout"))
 		self.logoutButton.set_sensitive(True)
 		self.logoutButton.connect("clicked", self.logout)
 		rthbox.pack_start(self.logoutButton, False, True, 0)
@@ -1018,8 +1020,8 @@ class hclient:
 		notebook = gtk.Notebook()
 		notebook.set_tab_pos(gtk.POS_TOP)
 		notebook.show()
-		label_base = gtk.Label("Base")
-		label_adv = gtk.Label("Advanced")
+		label_base = gtk.Label(_("Base"))
+		label_adv = gtk.Label(_("Advanced"))
 
 		self.rightTable = gtk.Table(6, 3, False)
 		self.rightTableAdvances = gtk.Table(6, 3, False)
@@ -1035,7 +1037,7 @@ class hclient:
 
 		###type entry
 		#year of commercialization label
-		self.typeLabel = gtk.Label("Select the device category (if not correct):")
+		self.typeLabel = gtk.Label(_("Select the device category (if not correct):"))
 		self.typeLabel.set_alignment(0.75,0.5)
 		#add the label
 		self.rightTable.attach(self.typeLabel, 0, 1, 0, 1)
@@ -1054,7 +1056,7 @@ class hclient:
 		
 		### model
 		#model name label
-		self.modelNameLabel = gtk.Label("Model name:")
+		self.modelNameLabel = gtk.Label(_("Model name:"))
 		self.modelNameLabel.set_alignment(0.94,0.5)
 		#add the label
 		self.rightTable.attach(self.modelNameLabel, 0, 1, 1, 2)
@@ -1069,7 +1071,7 @@ class hclient:
 
 		### other names
 		#other names label
-		self.otherNamesLabel = gtk.Label("Possible other names of the device:\n( <i>write one name per row</i> )")
+		self.otherNamesLabel = gtk.Label(_("Possible other names of the device:\n(<i>write one name per row</i>)"))
 		self.otherNamesLabel.set_use_markup(True)
 		self.otherNamesLabel.set_alignment(0.83,0.5)
 		self.otherNamesLabel.set_justify(gtk.JUSTIFY_RIGHT)
@@ -1097,7 +1099,7 @@ class hclient:
 		
 		### vendorid:productid
 		#vendorid:productid label
-		self.vendorIdProductIdLabel = gtk.Label("VendorID:productID code:")
+		self.vendorIdProductIdLabel = gtk.Label(_("VendorID:productID code:"))
 		self.vendorIdProductIdLabel.set_size_request(230, -1)
 		self.vendorIdProductIdLabel.set_alignment(0.88,0.5)
 		#add the label
@@ -1115,7 +1117,7 @@ class hclient:
 		
 		###subtype
 		#subtype label
-		self.subtypeLabel = gtk.Label("Subtype:")
+		self.subtypeLabel = gtk.Label(_("Subtype:"))
 		self.subtypeLabel.set_alignment(0.94,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.subtypeLabel, 0, 1, 1, 2)
@@ -1130,7 +1132,7 @@ class hclient:
 		
 		###year of commercialization
 		#year of commercialization label
-		self.commYearLabel = gtk.Label("Year of commercialization:")
+		self.commYearLabel = gtk.Label(_("Year of commercialization:"))
 		self.commYearLabel.set_alignment(0.87,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.commYearLabel, 0, 1, 2, 3)
@@ -1145,7 +1147,7 @@ class hclient:
 		
 		###interface
 		#interface label
-		self.interfaceLabel = gtk.Label("Interface:")
+		self.interfaceLabel = gtk.Label(_("Interface:"))
 		self.interfaceLabel.set_alignment(0.94,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.interfaceLabel, 0, 1, 3, 4)
@@ -1164,7 +1166,7 @@ class hclient:
 		
 		### distribution
 		#distribution label
-		self.distributionLabel = gtk.Label("Distribution used: ")
+		self.distributionLabel = gtk.Label(_("Distribution used: "))
 		self.distributionLabel.set_alignment(0.95,0.5)
 		#add the label
 		self.rightTable.attach(self.distributionLabel, 0, 1, 3, 4)
@@ -1182,7 +1184,7 @@ class hclient:
 
 		### kernel
 		#kernel label
-		self.kernelLabel = gtk.Label("Kernel libre version:")
+		self.kernelLabel = gtk.Label(_("Kernel libre version:"))
 		self.kernelLabel.set_alignment(0.92,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.kernelLabel, 0, 1, 4, 5)
@@ -1197,7 +1199,7 @@ class hclient:
 		
 		###how it works
 		#how it works label
-		self.howItWorksLabel = gtk.Label("Does it work?")
+		self.howItWorksLabel = gtk.Label(_("Does it work?"))
 		self.howItWorksLabel.set_alignment(0.95,0.5)
 		#add the label
 		self.rightTable.attach(self.howItWorksLabel, 0, 1, 4, 5)
@@ -1212,7 +1214,7 @@ class hclient:
 		
 		###it tracks users
 		#how it works label
-		self.howItTracksUsersLabel = gtk.Label("Does it adopt any technique to track users?")
+		self.howItTracksUsersLabel = gtk.Label(_("Does it adopt any technique to track users?"))
 		self.howItTracksUsersLabel.set_alignment(0.70,0.5)
 		#add the label
 		self.rightTable.attach(self.howItTracksUsersLabel, 0, 1, 5, 6)
@@ -1227,7 +1229,7 @@ class hclient:
 		
 		### driver
 		#driver label
-		self.driverLabel = gtk.Label("Free driver used:")
+		self.driverLabel = gtk.Label(_("Free driver used:"))
 		self.driverLabel.set_alignment(0.94,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.driverLabel, 0, 1, 5, 6)
@@ -1242,7 +1244,7 @@ class hclient:
 		
 		### description
 		#description label
-		self.descriptionLabel = gtk.Label("Description:")
+		self.descriptionLabel = gtk.Label(_("Description:"))
 		self.descriptionLabel.set_alignment(0,0.5)
 
 		#description input
@@ -1270,17 +1272,17 @@ class hclient:
 		self.applyButton = gtk.Button(stock=gtk.STOCK_APPLY)
 		self.applyButton.set_sensitive(False)
 		self.applyButton.connect("clicked", self.applyChanges)
-		self.applyButton.set_tooltip_text('apply your local modifications: no change will be applied to the server')
+		self.applyButton.set_tooltip_text(_('apply your local modifications: no change will be applied to the server'))
 		#reset button
 		self.resetButton = gtk.Button(stock=gtk.STOCK_REVERT_TO_SAVED)
 		self.resetButton.set_sensitive(False)
 		self.resetButton.connect("clicked", self.resetChanges)
-		self.resetButton.set_tooltip_text('restore the entries')
+		self.resetButton.set_tooltip_text(_('restore the entries'))
 		#submit button
-		self.submitButton = gtk.Button("Submit")
+		self.submitButton = gtk.Button(_("Submit"))
 		self.submitButton.set_sensitive(False)
 		self.submitButton.connect("clicked", self.openLicenseNoticeWindow)
-		self.submitButton.set_tooltip_text('submit your modifications to the server')
+		self.submitButton.set_tooltip_text(_('submit your modifications to the server'))
 
 		#create the device tree
 		self.setDeviceTree()
@@ -1334,6 +1336,8 @@ class hclient:
 
 
 def main():
+	gettext.install("hclient",
+					pkg_resources.resource_filename("hclient.mo", "."))
 	Client = hclient()
 	# Avoid pyflakes unused variable warning, since hclient
 	# constructor has side effects.

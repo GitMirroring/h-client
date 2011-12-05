@@ -1,0 +1,236 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2011-12-05 21:17+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: hclient/gtkclient.py:149
+msgid ""
+"this device is not present in the server database,\n"
+" would you like to <b>insert</b> it?"
+msgstr ""
+
+#: hclient/gtkclient.py:151
+msgid ""
+"this device is already present in the server database,\n"
+" would you like to <b>update</b> it?"
+msgstr ""
+
+#: hclient/gtkclient.py:377
+msgid "simple client for h-node.com, licensed under the GPLv3"
+msgstr ""
+
+#: hclient/gtkclient.py:409
+msgid "choose the distribution"
+msgstr ""
+
+#: hclient/gtkclient.py:451
+msgid "help window"
+msgstr ""
+
+#: hclient/gtkclient.py:487
+msgid "license notice"
+msgstr ""
+
+#: hclient/gtkclient.py:538
+msgid "login"
+msgstr ""
+
+#: hclient/gtkclient.py:560
+msgid "<b>Login to the server</b>"
+msgstr ""
+
+#: hclient/gtkclient.py:573
+msgid "username:"
+msgstr ""
+
+#: hclient/gtkclient.py:583
+msgid "password:"
+msgstr ""
+
+#: hclient/gtkclient.py:595
+#, python-format
+msgid "<a href='http://%susers/add/en'>Create new account</a>"
+msgstr ""
+
+#: hclient/gtkclient.py:602
+#, python-format
+msgid "<a href='http://%susers/forgot/en'>Request new password</a>"
+msgstr ""
+
+#: hclient/gtkclient.py:619
+msgid "<b>Anonymous submission</b>"
+msgstr ""
+
+#: hclient/gtkclient.py:638
+msgid ""
+"If you do not have an account and you don't want to register you can submit "
+"your device information anyway (anonymous submission) but your contribution "
+"won't be published until an administrator approves it."
+msgstr ""
+
+#: hclient/gtkclient.py:648
+msgid "Submit anonymously"
+msgstr ""
+
+#: hclient/gtkclient.py:670
+msgid "preferences"
+msgstr ""
+
+#: hclient/gtkclient.py:687
+msgid "Server URL:"
+msgstr ""
+
+#: hclient/gtkclient.py:760
+#, python-format
+msgid "<i>hello</i> <b>%s</b>, <i>you are logged in</i>"
+msgstr ""
+
+#: hclient/gtkclient.py:768
+msgid "<i>you are not logged in</i>"
+msgstr ""
+
+#: hclient/gtkclient.py:786
+msgid "Your PCI Devices"
+msgstr ""
+
+#: hclient/gtkclient.py:787
+msgid "Your USB Devices"
+msgstr ""
+
+#: hclient/gtkclient.py:817 hclient/gtkclient.py:877
+#, python-format
+msgid "You are connected to the server %s"
+msgstr ""
+
+#: hclient/gtkclient.py:828
+msgid "More info"
+msgstr ""
+
+#: hclient/gtkclient.py:883
+msgid "You are not connected to the server"
+msgstr ""
+
+#: hclient/gtkclient.py:902
+msgid "Preferences"
+msgstr ""
+
+#: hclient/gtkclient.py:905
+msgid ""
+"Synchronize with the server: this will override the entries of your devices"
+msgstr ""
+
+#: hclient/gtkclient.py:908
+msgid "Information"
+msgstr ""
+
+#: hclient/gtkclient.py:918
+msgid "Scan computer and list hardware"
+msgstr ""
+
+#: hclient/gtkclient.py:925
+msgid "File"
+msgstr ""
+
+#: hclient/gtkclient.py:955
+msgid "Your PCI and USB devices"
+msgstr ""
+
+#: hclient/gtkclient.py:992
+msgid "Login"
+msgstr ""
+
+#: hclient/gtkclient.py:998
+msgid "Logout"
+msgstr ""
+
+#: hclient/gtkclient.py:1023
+msgid "Base"
+msgstr ""
+
+#: hclient/gtkclient.py:1024
+msgid "Advanced"
+msgstr ""
+
+#: hclient/gtkclient.py:1040
+msgid "Select the device category (if not correct):"
+msgstr ""
+
+#: hclient/gtkclient.py:1059
+msgid "Model name:"
+msgstr ""
+
+#: hclient/gtkclient.py:1074
+msgid ""
+"Possible other names of the device:\n"
+"(<i>write one name per row</i>)"
+msgstr ""
+
+#: hclient/gtkclient.py:1102
+msgid "VendorID:productID code:"
+msgstr ""
+
+#: hclient/gtkclient.py:1120
+msgid "Subtype:"
+msgstr ""
+
+#: hclient/gtkclient.py:1135
+msgid "Year of commercialization:"
+msgstr ""
+
+#: hclient/gtkclient.py:1150
+msgid "Interface:"
+msgstr ""
+
+#: hclient/gtkclient.py:1169
+msgid "Distribution used: "
+msgstr ""
+
+#: hclient/gtkclient.py:1187
+msgid "Kernel libre version:"
+msgstr ""
+
+#: hclient/gtkclient.py:1202
+msgid "Does it work?"
+msgstr ""
+
+#: hclient/gtkclient.py:1217
+msgid "Does it adopt any technique to track users?"
+msgstr ""
+
+#: hclient/gtkclient.py:1232
+msgid "Free driver used:"
+msgstr ""
+
+#: hclient/gtkclient.py:1247
+msgid "Description:"
+msgstr ""
+
+#: hclient/gtkclient.py:1275
+msgid "apply your local modifications: no change will be applied to the server"
+msgstr ""
+
+#: hclient/gtkclient.py:1280
+msgid "restore the entries"
+msgstr ""
+
+#: hclient/gtkclient.py:1282
+msgid "Submit"
+msgstr ""
+
+#: hclient/gtkclient.py:1285
+msgid "submit your modifications to the server"
+msgstr ""

@@ -23,13 +23,20 @@ For development these tools are used by included Makefile:
 * pep8
 * coverage
 
+To make translation files or to use translations when installing from
+SVN GNU Make and Gettext are also needed.
+
 == Installation ==
 
 Extract the tarball inside a folder of your filesystem.
 
 Move to the just extracted folder.
 
-Type the following command:
+Optionally run the following command to prepare translation files:
+
+make
+
+Type the following command to install the package:
 
 python ./setup.py install --user
 
@@ -58,6 +65,13 @@ or, to also get HTML report of which statements were run:
 
 make check
 
+== Translating ==
+
+To add a translation, add its language code xx_YY (as used in the LANG
+environment variable) to the L10N variable in the Makefile.  Run
+"make" and edit po/xx_YY.po to include translations.  Run "make" again
+to use the translation for running the program or to update it with
+texts changed in the program.
 
 
 h-client, a client for an h-source server (such as http://www.h-node.com)
