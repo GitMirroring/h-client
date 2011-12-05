@@ -29,6 +29,7 @@ from hclient import devices
 
 from hclient.l10n import l10n
 
+
 def get_img_path(name):
 	""""Return path to image resource file of specified name."""
 	return pkg_resources.resource_filename("hclient.img", name)
@@ -36,24 +37,22 @@ def get_img_path(name):
 
 class hclient:
 
-	#the device that has to be displaced in the right window
+	#: The device shown in the right window.
 	currentDevice = None
 	currentDeviceCode = None
 
 	def isInserting(self):
-		if self.client.devices[self.currentDeviceCode][2] == "insert":
-			return True
-		return False
+		return self.client.devices[self.currentDeviceCode][2] == "insert"
 
 	def isUpdating(self):
-		if self.client.devices[self.currentDeviceCode][2] == "update":
-			return True
-		return False
-		
-	#get the active text from a combo
-	#combo: the gtk combo instance
-	#default: default value if the active index < 0
-	def getActive(self, combo, default = 'not-specified'):
+		return self.client.devices[self.currentDeviceCode][2] == "update"
+
+	def getActive(self, combo, default="not-specified"):
+		"""Get the active text from a *combo*.
+
+		*combo* is the GTK combo instance.  If active index is
+        negative, the *default* value is used.
+		"""
 		model = combo.get_model()
 		active = combo.get_active()
 		if active < 0:
@@ -61,8 +60,8 @@ class hclient:
 		else:
 			return model[active][0]
 
-	#update the current device object by taking the values from the entries
-	def applyChanges(self,widget):
+	def applyChanges(self, widget):
+		"""Update the current device by taking the values from the entries."""
 		self.currentDevice.setModel(self.modelNameEntry.get_text())
 
 		otherNamesBuffer = self.otherNamesText.get_buffer()
@@ -91,15 +90,14 @@ class hclient:
 		startiter, enditer = descriptionBuffer.get_bounds()
 		self.currentDevice.setDescription(descriptionBuffer.get_text(startiter, enditer))
 
-
-	#reset the modifications
 	def resetChanges(self,widget):
+		"""Reset the modifications."""
 		self.setEntries()
-		
-		
-	#set the device that has to be displaced in the right window
-	#and fill the entries
+
 	def setCurrentDevice(self, selection):
+		"""Set the device that has to be displaced in the right window
+		and fill the entries.
+		"""
 		model, path = selection.get_selected()
 		if path:
 			#get the code:
@@ -129,20 +127,20 @@ class hclient:
 
 				#self.updateStatus()
 
-	#enable the bottom buttons
 	def enableButtons(self):
+		"""Enable the bottom buttons."""
 		self.applyButton.set_sensitive(True)
 		self.resetButton.set_sensitive(True)
 		self.submitButton.set_sensitive(True)
 
-	#disable the bottom buttons
 	def disableButtons(self):
+		"""Disable the bottom buttons."""
 		self.applyButton.set_sensitive(False)
 		self.resetButton.set_sensitive(False)
 		self.submitButton.set_sensitive(False)
 
-	#set the top label
 	def setDeviceInfoLabel(self):
+		"""Set the top label."""
 		if self.currentDeviceCode != None:
 			self.bigIcon.set_from_file(get_img_path("devices/big/"+self.currentDevice.getIcon()))
 			if self.client.devices[self.currentDeviceCode][2] == 'insert':
@@ -150,39 +148,39 @@ class hclient:
 			else:
 				self.deviceInfoLabel.set_markup("this device is already present in the server database,\n would you like to <b>update</b> it?")
 
-	#set the pyGTK device entries
 	def setEntries(self):
-		if self.currentDevice != None:
-			#set the type entry
-			self.setTypeEntry()
-			#set the model entry
-			self.setModelEntry()
-			#set the other names entry
-			self.setOtherNamesEntry()
-			#set the vendorid:productid entry
-			self.setVendorIdProductIDCode()
-			#set the subtype entry (in the case of printers)
-			self.setSubtypeEntry()
-			#set the commercialization year entry
-			self.setCommYearEntry()
-			#set the interface entry
-			self.setInterfaceEntry()
-			#set the distribution entry
-			self.setDistributionEntry()
-			#set the kernel entry
-			self.setKernelEntry()
-			#set the howItWorks entry
-			self.setHowItWorksEntry()
-			#set the driver entry
-			self.setDriverEntry()
-			#set the description entry
-			self.setDescriptionEntry()
-			#set the it_tracks_users entry
-			self.setItTracksUsersEntry()
+		"""Set the pyGTK device entries."""
+		if self.currentDevice == None:
+			return
+		#set the type entry
+		self.setTypeEntry()
+		#set the model entry
+		self.setModelEntry()
+		#set the other names entry
+		self.setOtherNamesEntry()
+		#set the vendorid:productid entry
+		self.setVendorIdProductIDCode()
+		#set the subtype entry (in the case of printers)
+		self.setSubtypeEntry()
+		#set the commercialization year entry
+		self.setCommYearEntry()
+		#set the interface entry
+		self.setInterfaceEntry()
+		#set the distribution entry
+		self.setDistributionEntry()
+		#set the kernel entry
+		self.setKernelEntry()
+		#set the howItWorks entry
+		self.setHowItWorksEntry()
+		#set the driver entry
+		self.setDriverEntry()
+		#set the description entry
+		self.setDescriptionEntry()
+		#set the it_tracks_users entry
+		self.setItTracksUsersEntry()
 
-	#change the type of a device
 	def changeType(self,widget):
-		#print self.client.devices[self.currentDeviceCode][2]
+		"""Change the type of a device."""
 		if self.isInserting():
 			Type = self.getActive(self.typeCombo)
 			if self.currentDevice.getType() != Type:
@@ -191,32 +189,31 @@ class hclient:
 		else:
 			self.setDeviceTree()
 
-	#set the subtype entry (in the case pf printers)
 	def setTypeEntry(self):
+		"""Set the subtype entry of a printer."""
 		if self.currentDevice.getType() in devices.get_types():
 			index = devices.get_types().index(self.currentDevice.getType())
 		else:
 			index = 0
 
 		self.typeCombo.set_active(index)
-		
-	#set the model name entry
+
 	def setModelEntry(self):
+		"""Set the model name entry."""
 		self.modelNameEntry.set_text(self.currentDevice.getModel())
 
-	#set the other names entry
 	def setOtherNamesEntry(self):
+		"""Set the other names entry."""
 		textbuffer = gtk.TextBuffer(table=None)
 		textbuffer.set_text(self.currentDevice.createOtherNamesEntry())
 		self.otherNamesText.set_buffer(textbuffer)
 
-	#set the vendorid:productid entry
 	def setVendorIdProductIDCode(self):
+		"""set the ``vendorid:productid`` entry."""
 		self.vendorIdProductIdEntry.set_text(self.currentDevice.getVendorId() + ':' + self.currentDevice.getProductId())
 
-
-	#set the subtype entry (in the case pf printers)
 	def setSubtypeEntry(self):
+		"""Set the subtype entry of a printer."""
 		self.subtypeCombo.get_model().clear()
 		for subtype in self.currentDevice.getSubtypes():
 			self.subtypeCombo.append_text(subtype)
@@ -229,7 +226,7 @@ class hclient:
 		self.subtypeCombo.set_active(index)
 
 	def setItTracksUsersEntry(self):
-		"""set the itTracksUsers entry (in the case pf printers)"""
+		"""Set the itTracksUsers entry of a printer."""
 		self.itTracksUsersCombo.get_model().clear()
 		for option in self.currentDevice.getItTracksUsersOptions():
 			self.itTracksUsersCombo.append_text(option)
@@ -240,27 +237,26 @@ class hclient:
 			index = 0
 
 		self.itTracksUsersCombo.set_active(index)
-		
-	#set the year of commercialization
+
 	def setCommYearEntry(self):
+		"""Set the year of commercialization."""
 		self.commYearCombo.get_model().clear()
 		for year in self.currentDevice.getYears():
 			self.commYearCombo.append_text(year)
-			
+
 		if self.currentDevice.getYear() in self.currentDevice.getYears():
 			index = self.currentDevice.getYears().index(self.currentDevice.getYear())
 		else:
 			index = 0
-			
+
 		self.commYearCombo.set_active(index)
 
-
-	#set the interface
 	def setInterfaceEntry(self):
+		"""Set the interface."""
 		self.interfaceCombo.get_model().clear()
 		for interface in self.currentDevice.getInterfaces():
 			self.interfaceCombo.append_text(interface)
-		
+
 		if self.currentDevice.getInterface() in self.currentDevice.getInterfaces():
 			index = self.currentDevice.getInterfaces().index(self.currentDevice.getInterface())
 		else:
@@ -268,19 +264,16 @@ class hclient:
 
 		self.interfaceCombo.set_active(index)
 
-
-	#set the distribution entry
 	def setDistributionEntry(self):
+		"""Set the distribution entry."""
 		self.distributionEntry.set_text(self.currentDevice.createDistroEntry())
 
-
-	#set the kernel libre entry
 	def setKernelEntry(self):
+		"""Set the kernel libre entry."""
 		self.kernelEntry.set_text(self.currentDevice.kernel)
 
-
-	#set the howItWorks entry
 	def setHowItWorksEntry(self):
+		"""Set the howItWorks entry."""
 		self.howItWorksCombo.get_model().clear()
 		for option in self.currentDevice.getHowItWorksOptions():
 			self.howItWorksCombo.append_text(option)
@@ -292,20 +285,18 @@ class hclient:
 
 		self.howItWorksCombo.set_active(index)
 
-	#set the driver entry
 	def setDriverEntry(self):
+		"""Set the driver entry."""
 		self.driverEntry.set_text(self.currentDevice.getDriver())
 
-
-	#set the description entry
 	def setDescriptionEntry(self):
+		"""Set the description entry."""
 		textbuffer = gtk.TextBuffer(table=None)
 		textbuffer.set_text(self.currentDevice.getDescription())
 		self.descriptionText.set_buffer(textbuffer)
 
-
-	#set the node
-	def setNode(self,widget):
+	def setNode(self, widget):
+		"""Set the node."""
 		self.client.logout()
 		self.client.errors = []
 		self.client.node = self.serverEntry.get_text()
@@ -313,12 +304,12 @@ class hclient:
 		self.synchronize(None)
 		self.prefWindow.destroy()
 
-	#close the preferences window
-	def closePref(self,widget):
+	def closePref(self, widget):
+		"""Close the preferences window."""
 		self.prefWindow.destroy()
 
 	def submitAnonymously(self,widget):
-		"""submit anonymously to the server."""
+		"""Submit anonymously to the server."""
 		self._submitFlag = False
 		self.loginWindow.destroy()
 		
@@ -327,8 +318,8 @@ class hclient:
 		else:
 			self.printErrors()
 
-	#login to the server
 	def login(self,widget):
+		"""Login to the server."""
 		self.client.login(self.usernameEntry.get_text(),self.passwordEntry.get_text())
 		self.updateStatus()
 
@@ -345,11 +336,11 @@ class hclient:
 		#self.printErrors()
 		self.loginWindow.destroy()
 
-	#submit data to the server
 	def submit(self,widget):
+		"""Submit data to the server."""
 		self.applyChanges(None)
 		self.licenseNoticeWindow.destroy()
-		
+
 		if self.client.isLogged():
 			if self.client.submit(self.currentDeviceCode):
 				self.synchronize(None)
@@ -359,26 +350,24 @@ class hclient:
 			self._submitFlag = True
 			self.openLoginWindow(None)
 
-		
-
-	#logout to the server
 	def logout(self,widget):
+		"""Logout to the server."""
 		self.client.logout()
 		self.updateStatus()
 		#self.printErrors()
-		
-	#close the login window
+
 	def closeLoginWindow(self,widget):
+		"""Close the login window."""
 		self._submitFlag = False
 		self.updateStatus()
 		self.loginWindow.destroy()
 
-	#close the license notice window
 	def closeLicenseNoticeWindow(self,widget):
+		"""Close the license notice window."""
 		self.licenseNoticeWindow.destroy()
 
-	#open the dialog with the software info
 	def openInfoWindow(self,widget):
+		"""Open the dialog with the software info."""
 		about = gtk.AboutDialog()
 		about.set_program_name("h-node client")
 		#about.set_version("")
@@ -389,18 +378,18 @@ class hclient:
 		about.run()
 		about.destroy()
 
-	#close the window containing the list of allowed distribusions
 	def closeDistroHelperWindow(self,widget):
+		"""Close the window containing the list of allowed distributions."""
 		self.distroHelperWindow.destroy()
-		
-	#update the distribution entry
+
 	def setDistributions(self,widget):
+		"""Update the distribution entry."""
 		self.currentDevice.setDistributions(self._tempDistributions)
 		self.distributionEntry.set_text(self.currentDevice.createDistroEntry())
 		self.distroHelperWindow.destroy()
 
-	#add a distrocode to the self._tempDistributions property
 	def addTempDistribution(self,widget,data):
+		"""Add a distrocode to the self._tempDistributions property."""
 		if widget.get_active():
 			self._tempDistributions.append(data)
 		else:
@@ -408,13 +397,9 @@ class hclient:
 				del self._tempDistributions[self._tempDistributions.index(data)]
 			except:
 				pass
-			
-		#print self._tempDistributions
 
-
-	#window containing the list of allowed distribusions
 	def openDistroHelperWindow(self,widget,data):
-		
+		"""Open the window containing the list of allowed distributions."""
 		#used to temporarily save the list of distributions from the distribution entry or from the distribution checkButtons
 		self._tempDistributions = []
 		
@@ -459,7 +444,7 @@ class hclient:
 		self.distroHelperWindow.show_all()
 
 	def openHelpWindow(self, widget, data = None):
-		"""Open the window with the entry help"""
+		"""Open the window with the entry help."""
 		self.helpWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
 		self.helpWindow.set_title("help window")
 		self.helpWindow.set_position(gtk.WIN_POS_CENTER)
@@ -490,10 +475,9 @@ class hclient:
 
 		vbox.pack_start(sw, False, True, 5)
 		self.helpWindow.show_all()
-		
-		
-	#start the window containing the license notice
+
 	def openLicenseNoticeWindow(self,widget):
+		"""Start the window containing the license notice."""
 		result = self.client.getLicenseNotice();
 
 		if result:
@@ -544,11 +528,9 @@ class hclient:
 			self.licenseNoticeWindow.show_all()
 		else:
 			self.printErrors()
-		
-		
-	#start the login window
+
 	def openLoginWindow(self,widget):
-		
+		"""Open the login window."""
 		#window for preferences
 		self.loginWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
 		self.loginWindow.set_title("login")
@@ -673,15 +655,14 @@ class hclient:
 			ext_hbox.pack_start(vbox_inner_right, False, True, 10)
 		
 		self.loginWindow.show_all()
-		
 
 	def listHardware(self,widget):
-		"""Create the device objects from lspci and lsusb"""
+		"""Create the local device objects."""
 		self.client.createDevices()
 		self.synchronize(None)
-	
-	#start the preferences window
+
 	def openPrefWindow(self,widget):
+		"""Open the preferences window."""
 		#window for preferences
 		self.prefWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
 		self.prefWindow.set_title("preferences")
@@ -723,8 +704,8 @@ class hclient:
 		
 		self.prefWindow.show_all()
 
-	#synchronize with the server XML database
 	def synchronize(self,widget):
+		"""Synchronize with the server database."""
 		result = self.client.sync()
 		self.printErrors()
 		#print self.client.errors
@@ -767,9 +748,8 @@ class hclient:
 			
 			self.client.errors = []
 
-	#check if the user is logged
-	#hide or show the login/logout buttons
 	def updateStatus(self):
+		"""Hide or show the login/logout buttons."""
 		if self.client.isLogged() == True:
 			self.loginButton.hide()
 			self.logoutButton.show()
@@ -787,15 +767,13 @@ class hclient:
 
 		self.printErrors()
 
-	#delete event of the login window
 	def delete_event_login(self, widget, event, data=None):
+		"""Delete event of the login window."""
 		self._submitFlag = False
 		return False
 
-
-	#update the devices' tree
 	def setDeviceTree(self):
-
+		"""Update the device tree."""
 		#get the current selection
 		ts, itera = self.tree.get_selection().get_selected()
 		if itera:
@@ -833,7 +811,7 @@ class hclient:
 				self.tree.get_selection().select_path(path)
 
 	def setConnectIconTooltip(self):
-		"""Set the tooltip of the connect icon"""
+		"""Set the tooltip of the connect icon."""
 		self.imageConnect.set_tooltip_text('You are connected to the server %s' % self.client.node[:-1])
 
 	def delete_event(self, widget, event, data=None):
@@ -842,7 +820,7 @@ class hclient:
 		return False
 
 	def getHelpButton(self, data = None):
-		"""Return an entry help button"""
+		"""Return an entry help button."""
 		img = gtk.Image()
 		img.set_from_stock(gtk.STOCK_DIALOG_QUESTION,gtk.ICON_SIZE_SMALL_TOOLBAR)
 		img.set_tooltip_text('More info')
@@ -1353,13 +1331,15 @@ class hclient:
 		self.updateStatus()
 
 		#self.logoutButton.hide()
-		
+
+
 def main():
 	Client = hclient()
 	# Avoid pyflakes unused variable warning, since hclient
 	# constructor has side effects.
 	assert Client is not None
 	gtk.main()
+
 
 if __name__ == "__main__":
 	main()
