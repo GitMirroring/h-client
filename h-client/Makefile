@@ -64,9 +64,10 @@ po/%.po: po/hclient.pot
 hclient/mo/%/LC_MESSAGES/hclient.mo: po/%.po
 	@if ! [ -f hclient/mo/$*/LC_MESSAGES/__init__.py ] ; then \
 		mkdir -p hclient/mo/$*/LC_MESSAGES ; \
-		for parent in hclient hclient/mo hclient/mo/$* \
+		for parent in hclient/mo/$* \
 			hclient/mo/$*/LC_MESSAGES ; do \
-			cp hclient/mo/__init__.py $parent/ ; \
+			cp hclient/mo/__init__.py $$parent/ ; \
+		done ; \
 	fi
 	msgfmt -o $@ $<
 
