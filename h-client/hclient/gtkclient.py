@@ -1347,6 +1347,8 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	if False:
+		_ = lambda x: x  # avoid pyflakes and pylint warnings
 
 # Local Variables:
 # indent-tabs-mode: t
