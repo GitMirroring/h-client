@@ -24,7 +24,7 @@ import unittest
 #: A dictionary mapping triplets of domain, request path and post data
 #: to response body.
 #:
-#: The data is obtained from h-node.com and includes only a subset
+#: The data was obtained from h-node.com and includes only a subset
 #: used for tests.
 _RESPONSES = {
 	('example.org/', 'download/all/en', None): """<?xml version='1.0' encoding='UTF-8'?>
