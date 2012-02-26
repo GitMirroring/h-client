@@ -24,6 +24,7 @@ TESTS := $(shell find tests_hclient -name '*.py')
 # Language codes of all translations.
 L10N := pl_PL
 
+POS := $(patsubst %,po/%.po,$(L10N))
 MOS := $(patsubst %,hclient/mo/%/LC_MESSAGES/hclient.mo,$(L10N))
 
 # # Support both Debian's modified docutils script names and the
@@ -131,3 +132,5 @@ style: pyflakes pylint-srcs pylint-tests pep8 missing-locals Makefile
 
 .PHONY: all pep8 style check pyflakes pylint pylint-src pylint-tests \
 	missing-locals
+
+.SECONDARY: $(POS)
