@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2011-12-05 21:17+0100\n"
+"POT-Creation-Date: 2012-02-26 12:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgid ""
 msgstr ""
 
 #: hclient/gtkclient.py:377
-msgid "simple client for h-node.com, licensed under the GPLv3"
+msgid "simple client for h-node.org, licensed under the GPLv3"
 msgstr ""
 
 #: hclient/gtkclient.py:409

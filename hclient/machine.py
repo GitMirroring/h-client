@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# h-client, a client for an h-source server (such as http://www.h-node.com)
+# h-client, a client for an h-source server (such as http://www.h-node.org/)
 # Copyright (C) 2011  Antonio Gallo
 # Copyright (C) 2011  Michał Masłowski  <mtjm@mtjm.eu>
 #
