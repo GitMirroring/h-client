@@ -108,16 +108,16 @@ pylint-tests: $(TESTS) Makefile
 	    --disable=W0401 \
 	    --disable=C0301 \
 	    --max-public-methods=60 \
-	    tests_hclient
+	    $(TESTS)
 
 pep8: $(SRCS) Makefile
 	@-pep8 \
 		--ignore=W191 \
-		hclient tests_hclient
+		$(SRCS) $(TESTS)
 
 missing-locals: $(SRCS) Makefile
-	# TODO it would be better to check also if the other lines are
-	# present.
+	@# TODO it would be better to check also if the other lines are
+	@# present.
 	@-bad_files=$$(grep -FL '# Local Variables:' $(SRCS) $(TESTS)) ; \
 		if [ ! -z "$${bad_files}" ] ; \
 		then echo "The following files don't specify Emacs" \
