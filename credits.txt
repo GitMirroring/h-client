@@ -42,6 +42,12 @@ The fingerprint icons (listed below) are a derived work from a wikipedia fingerp
 img/devices/small/fingerprint-reader.png
 img/devices/big/fingerprint-reader.png
 
+The h icon is based on h-node logo made by Antonio Gallo and licensed
+under the GNU GPL version 3:
+
+media/h-client.svg
+media/h-client-96.png
+media/h-client-48.png
 
 
 Libraries:
