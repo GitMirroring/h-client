@@ -28,24 +28,24 @@ class FindSubclassesTestCase(unittest.TestCase):
 	def test_class_none(self):
 		"""Test getting device objects for an unknown PCI device class"""
 		from hclient import devices
-		self.assertTrue(devices.get_device_for_class(12345) is None)
+		self.assertTrue(devices.get_device_type_for_class(12345) is None)
 
 	def test_class_known(self):
 		"""Test getting device objects for an known USB device class"""
-		from hclient import devices
-		self.assertTrue(isinstance(devices.get_device_for_class(0xffffff),
-								   devices.Unknown))
+		from hclient import devices, devicetypes
+		self.assertEquals(devices.get_device_type_for_class(0xffffff),
+						  devicetypes.Unknown)
 
 	def test_type_none(self):
 		"""Test getting device objects for an unknown device type"""
 		from hclient import devices
-		self.assertTrue(devices.get_device_for_type("kind") is None)
+		self.assertTrue(devices.get_device_type_for_type("kind") is None)
 
 	def test_type_known(self):
-		"""Test getting device objects for an known USB device class"""
-		from hclient import devices
-		self.assertTrue(isinstance(devices.get_device_for_type("soundcard"),
-								   devices.Soundcard))
+		"""Test getting device objects for an known device type"""
+		from hclient import devices, devicetypes
+		self.assertEquals(devices.get_device_type_for_type("soundcard"),
+						  devicetypes.SoundCard)
 
 	def test_types(self):
 		"""Test that all type names are listed"""

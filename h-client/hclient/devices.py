@@ -24,69 +24,19 @@ Classes representing devices for h-client.
 
 from __future__ import absolute_import
 
-import htmlentitydefs
-
+from hclient.devicetypes import DeviceType, Unknown
 from hclient.machine import userDistribution
 
 
 class Device(object):
 
-	#: List of options for the howItWorks entry.
-	_howItWorksOptions = ['yes','no']
-
-	#: List of subtypes.
-	_subtypes = []
-
-	#: list of options for the entry "Does it adopt any technique to track users?"
-	_it_tracks_users_options = []
-	
-	#: Allowed years of commercialization.
-	_years = [
-		'not-specified',
-		'2011',
-		'2010',
-		'2009',
-		'2008',
-		'2007',
-		'2006',
-		'2005',
-		'2004',
-		'2003',
-		'2002',
-		'2001',
-		'2000',
-		'1999',
-		'1998',
-		'1997',
-		'1996',
-		'1995',
-		'1994',
-		'1993',
-		'1992'
-	]
-
-	#: List of allowed interfaces.
-	_interfaces = []
-
 	_status = True
 
 	errors = []
 
-	#: A sequence of device classes used for this type of devices.
-	classes = ()
-
-	# TODO: document what the "type name" is, since it's not the class
-	# name used in Python.
-
-	#: Type name used for this device.
-	type_name = ""
-
-	#: Controller name at h-source.
-	controller = ""
-
-	def __init__(self):
+	def __init__(self, type_=Unknown):
 		self._post = {}
-		self._type = ''
+		self._type = type_
 		self._vendor = ''
 		self._model = ''
 		self._otherNames = []
@@ -101,7 +51,6 @@ class Device(object):
 		self._description = ''
 		self._subtype = 'not-specified'
 		self._it_tracks_users = 'not-specified'
-		self._icon = 'unknown.png'
 		self._subsystemVendor = ''
 		self._subsystemName = ''
 		self._subVendorId = ''
@@ -119,13 +68,7 @@ class Device(object):
 		self._post['interface'] = self._interface
 		self._post['description'] = self._description.replace("\n","\r\n")
 		self._post['driver'] = self._driver
-
-	def htmlentitiesDecode(self,string):
-		"""Replace HTML entities with UTF-8 characters."""
-		for entity,code in htmlentitydefs.name2codepoint.iteritems():
-			string = string.replace("&"+entity+";",unichr(code))
-			string = string.replace("&#039;","'")
-		return string.encode('utf-8')
+		self._post = self._type.post_data(self._post)
 
 	def createOtherNamesEntry(self):
 		"""Create the other_names entry."""
@@ -199,19 +142,19 @@ class Device(object):
 		return self._it_tracks_users
 
 	def getItTracksUsersOptions(self):
-		return self._it_tracks_users_options
+		return self._type.tracks_users
 		
 	def getSubtypes(self):
-		return self._subtypes
+		return self._type.subtypes
 
 	def getHowItWorksOptions(self):
-		return self._howItWorksOptions
+		return self._type.how_it_works
 
 	def getInterfaces(self):
-		return self._interfaces
+		return self._type.interfaces
 
 	def getYears(self):
-		return self._years
+		return [str(year) for year in self._type.years]
 
 	def getType(self):
 		return self._type
@@ -261,7 +204,7 @@ class Device(object):
 		return self._description
 
 	def getIcon(self):
-		return self._icon
+		return self._type.icon
 
 	def getSubsystemVendor(self):
 		return self._subsystemVendor
@@ -279,6 +222,13 @@ class Device(object):
 		self._bus = bus
 
 	def setType(self,ttype):
+		try:
+			is_subclass = issubclass(ttype, DeviceType)
+		except TypeError:
+			raise TypeError("device type must be a subclass of DeviceType")
+		else:
+			if not is_subclass:
+				raise TypeError("device type must be a subclass of DeviceType")
 		self._type = ttype
 
 	def setItTracksUsers(self,it_tracks_users):
@@ -320,9 +270,6 @@ class Device(object):
 	def setSubtype(self,subtype):
 		self._subtype = subtype
 
-	def setIcon(self,icon):
-		self._icon = icon
-
 	def setSubsystemVendor(self,subsystemVendor):
 		self._subsystemVendor = subsystemVendor
 		
@@ -341,253 +288,13 @@ class Device(object):
 	def getPost(self):
 		return self._post
 
-class Videocard(Device):
-
-	_interfaces = ['not-specified','PCI','AGP','PCI-E','ISA','MCA','VLB']
-	_howItWorksOptions = ['works_with_3D','works_without_3D','does_not_work']
-
-	classes = (0x0300,)
-	type_name = "videocard"
-	controller = "videocards"
-
-	def __init__(self):
-		super(Videocard, self).__init__()
-		self._type = 'videocard'
-		self._howItWorks = 'does_not_work'
-		self._icon = 'videocard.png'
-
-	def setPost(self):
-		super(Videocard, self).setPost()
-		self._post['video_card_works'] = self._howItWorks
-
-class Wifi(Device):
-
-	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
-
-	classes = (0x0280,)
-	type_name = "wifi"
-	controller = "wifi"
-
-	def __init__(self):
-		super(Wifi, self).__init__()
-		self._type = 'wifi'
-		self._howItWorks = 'no'
-		self._icon = 'wifi.png'
-
-	def setPost(self):
-		super(Wifi, self).setPost()
-		self._post['wifi_works'] = self._howItWorks
-
-class Soundcard(Device):
-
-	_interfaces = ['not-specified','PCI','ISA','USB','Firewire','Parallel','PCI-E','PCMCIA']
-
-	classes = (0x0403,)
-	type_name = "soundcard"
-	controller = "soundcards"
-
-	def __init__(self):
-		super(Soundcard, self).__init__()
-		self._type = 'soundcard'
-		self._howItWorks = 'no'
-		self._icon = 'soundcard.png'
-
-	def setPost(self):
-		super(Soundcard, self).setPost()
-		self._post['sound_card_works'] = self._howItWorks
-
-class Printer(Device):
-
-	_interfaces = ['not-specified','USB','Serial','Parallel','Firewire','SCSI','Ethernet']
-	_howItWorksOptions = ['A-Full','B-Partial','C-None']
-	_subtypes = ['not-specified','laser','inkjet','other']
-	_it_tracks_users_options = ['not-specified','no','yes']
-
-	classes = (0x070100, 0x070101, 0x070102, 0x070103, 0x0701ff)
-	type_name = "printer"
-	controller = "printers"
-
-	def __init__(self):
-		super(Printer, self).__init__()
-		self._type = 'printer'
-		self._howItWorks = 'C-None'
-		self._icon = 'printer.png'
-
-	def setPost(self):
-		super(Printer, self).setPost()
-		self._post['compatibility'] = self._howItWorks
-		self._post['subtype'] = self._subtype
-		self._post['it_tracks_users'] = self._it_tracks_users
-
-
-class Scanner(Device):
-
-	_interfaces = ['not-specified','USB','Serial','Parallel','Firewire','SCSI','Ethernet']
-	_howItWorksOptions = ['A-Full','B-Partial','C-None']
-
-	classes = (0x060101,)
-	type_name = "scanner"
-	controller = "scanners"
-
-	def __init__(self):
-		super(Scanner, self).__init__()
-		self._type = 'scanner'
-		self._howItWorks = 'C-None'
-		self._icon = 'scanner.png'
-
-	def setPost(self):
-		super(Scanner, self).setPost()
-		self._post['compatibility'] = self._howItWorks
-
-class Threegcard(Device):
-
-	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
-
-	classes = (0x020205,)
-	type_name = "3G-card"
-	controller = "threegcards"
-
-	def __init__(self):
-		super(Threegcard, self).__init__()
-		self._type = '3G-card'
-		self._howItWorks = 'no'
-		self._icon = '3G-card.png'
-
-	def setPost(self):
-		super(Threegcard, self).setPost()
-		self._post['wifi_works'] = self._howItWorks
-
-class Webcam(Device):
-
-	_interfaces = ['not-specified','USB','Firewire','Parallel','Wifi','Serial']
-
-	classes = (0x0e0100, 0xff0100)
-	type_name = "webcam"
-	controller = "webcams"
-
-	def __init__(self):
-		super(Webcam, self).__init__()
-		self._type = 'webcam'
-		self._howItWorks = 'no'
-		self._icon = 'webcam.png'
-
-	def setPost(self):
-		super(Webcam, self).setPost()
-		self._post['webcam_works'] = self._howItWorks
-
-class Bluetooth(Device):
-
-	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card']
-
-	classes = (0xe00101,)
-	type_name = "bluetooth"
-	controller = "bluetooth"
-
-	def __init__(self):
-		super(Bluetooth, self).__init__()
-		self._type = 'bluetooth'
-		self._howItWorks = 'no'
-		self._icon = 'bluetooth.png'
-
-	def setPost(self):
-		super(Bluetooth, self).setPost()
-		self._post['bluetooth_works'] = self._howItWorks
-
-class Acquisitioncard(Device):
-
-	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
-
-	classes = (0x0400, 0x0401, 0x0480)
-	type_name = "acquisition-card"
-	controller = "acquisitioncards"
-
-	def __init__(self):
-		super(Acquisitioncard, self).__init__()
-		self._type = 'acquisition-card'
-		self._howItWorks = 'no'
-		self._icon = 'acquisition-card.png'
-
-	def setPost(self):
-		super(Acquisitioncard, self).setPost()
-		self._post['compatibility'] = self._howItWorks
-
-class Fingerprintreader(Device):
-
-	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
-
-	classes = (0x0d0000,)
-	type_name = "fingerprint-reader"
-	controller = "fingerprintreaders"
-
-	def __init__(self):
-		super(Fingerprintreader, self).__init__()
-		self._type = 'fingerprint-reader'
-		self._howItWorks = 'no'
-		self._icon = 'fingerprint-reader.png'
-
-	def setPost(self):
-		super(Fingerprintreader, self).setPost()
-		self._post['fingerprint_works'] = self._howItWorks
-
-
-class Ethernetcard(Device):
-
-	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
-
-	classes = (0x0200,)
-	type_name = "ethernet-card"
-	controller = "ethernetcards"
-
-	def __init__(self):
-		super(Ethernetcard, self).__init__()
-		self._type = 'ethernet-card'
-		self._howItWorks = 'no'
-		self._icon = 'ethernet-card.png'
-
-	def setPost(self):
-		super(Ethernetcard, self).setPost()
-		self._post['ethernet_card_works'] = self._howItWorks
-
-class Sdcardreader(Device):
-
-	_interfaces = ['not-specified','USB','PCI','PCI-E','mini-PCI','mini-PCI-E','ExpressCard','PC-Card','Firewire','Parallel','Serial']
-
-	classes = (0x0805,)
-	type_name = "sd-card-reader"
-	controller = "sdcardreaders"
-
-	def __init__(self):
-		super(Sdcardreader, self).__init__()
-		self._type = 'sd-card-reader'
-		self._howItWorks = 'no'
-		self._icon = 'sd-card-reader.png'
-
-	def setPost(self):
-		super(Sdcardreader, self).setPost()
-		self._post['sd_card_works'] = self._howItWorks
-
-class Unknown(Device):
-
-	_interfaces = ['not-specified','USB']
-
-	classes = (0xffffff),
-
-	type_name = "unknown"
-	controller = "unknown"
-
-	def __init__(self):
-		super(Unknown, self).__init__()
-		self._type = 'unknown'
-		self._howItWorks = 'no'
-		self._icon = 'unknown.png'
-
 
 #: Dictionary mapping a device class to a subclass of `Device`.
 _CLASS_TO_DEVICE = {}
 
 
 def _get_device(func):
-	"""A decorator returning a `Device` subclass for which the
+	"""A decorator returning a `DeviceType` subclass for which the
 	decorated function returns `True`.
 
 	The decorated function gets the checked subclass in its first
@@ -604,44 +311,44 @@ def _get_device(func):
 	def inner(*args, **kwargs):
 		key = (tuple(args), tuple(sorted(kwargs.iteritems())))
 		try:
-			return cache[key]()
+			return cache[key]
 		except KeyError:
-			for subclass in Device.__subclasses__():
+			for subclass in DeviceType.__subclasses__():
 				if func(subclass, *args, **kwargs):
 					cache[key] = subclass
-					return subclass()
+					return subclass
 		return None
 
 	return inner
 
 
 @_get_device
-def get_device_for_class(subclass, class_):
-	"""Return a `Device` object of type used for a class of devices.
+def get_device_type_for_class(subclass, class_):
+	"""Return a `DeviceType` subclass used for a class of devices.
 
 	The argument is an `int` specifying the device class.  Its
 	typically a two octet number for PCI devices or a three octet
 	number for USB devices.
 
-	If no subclass of `Device` handles this device class, `None` is
+	If no subclass of `DeviceType` handles this device class, `None` is
 	returned.
 	"""
 	return class_ in subclass.classes
 
 
 @_get_device
-def get_device_for_type(subclass, type_):
-	"""Return a `Device` subclass of type name specified in argument.
+def get_device_type_for_type(subclass, type_):
+	"""Return a `DeviceType` subclass of type name specified in argument.
 
-	If no subclass of `Device` handles this type, `None` is returned.
+	If no subclass of `DeviceType` handles this type, `None` is returned.
 	"""
 	return subclass.type_name == type_
 
 
 def get_types():
-	"""Return a sequence of type names used for `Device` subclasses."""
+	"""Return a sequence of type names used for `DeviceType` subclasses."""
 	types = []
-	for subclass in Device.__subclasses__():
+	for subclass in DeviceType.__subclasses__():
 		types.append(subclass.type_name)
 	return types
 
@@ -651,7 +358,7 @@ def get_type_for_class(class_):
 
 	If no type is known to handle this class, `None` is returned.
 	"""
-	for subclass in Device.__subclasses__():
+	for subclass in DeviceType.__subclasses__():
 		if class_ in subclass.classes:
 			return subclass.type_name
 
@@ -661,7 +368,7 @@ def get_class_for_type(type_):
 
 	If no class is known to be used for this type, `None` is returned.
 	"""
-	for subclass in Device.__subclasses__():
+	for subclass in DeviceType.__subclasses__():
 		if type_ == subclass.type_name and subclass.classes:
 			return subclass.classes[0]
 
