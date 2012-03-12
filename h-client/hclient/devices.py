@@ -46,7 +46,7 @@ class Device(object):
 		self._year = 'not-specified'
 		self._vendorId = ''
 		self._productId = ''
-		self._howItWorks = ''
+		self._howItWorks = type_.default_how_it_works
 		self._driver = ''
 		self._description = ''
 		self._subtype = 'not-specified'
@@ -193,8 +193,17 @@ class Device(object):
 	def getProductId(self):
 		return self._productId
 
-	def getHowItWorks(self):
+	@property
+	def how_it_works(self):
+		"""Return the index of how it works in type's tuple."""
 		return self._howItWorks
+
+	@how_it_works.setter
+	def how_it_works(self, index):
+		"""Set how the device works."""
+		if not (0 <= index < len(self.type.how_it_works)):
+			raise ValueError("how_it_works must be in type's range")
+		self._howItWorks = index
 
 	def getDriver(self):
 		return self._driver
@@ -243,9 +252,6 @@ class Device(object):
 
 	def setProductId(self,productId):
 		self._productId = productId
-
-	def setHowItWorks(self,howItWorks):
-		self._howItWorks = howItWorks
 
 	def setDriver(self,driver):
 		self._driver = driver
