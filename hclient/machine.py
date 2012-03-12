@@ -181,7 +181,7 @@ def createDevices(pci_devices=None, usb_devices=None):
 	The optional *pci_devices* and *usb_devices* are used if set
 	instead of return values of `get_lspci_data` and `get_lsusb_data`.
 	"""
-	from hclient.devices import get_device_for_class, get_type_for_class
+	from hclient.devices import Device, get_device_type_for_class
 	devices = {}
 	if pci_devices is None:
 		lspci = subprocess.Popen(("lspci", "-vmmnnk"), stdout=subprocess.PIPE,
@@ -192,10 +192,10 @@ def createDevices(pci_devices=None, usb_devices=None):
 	if pci_devices is None:
 		pci_devices = parse_lspci(lspci.communicate()[0])
 	for pci_device in pci_devices:
-		dev = get_device_for_class(pci_device["Class"][1])
-		if not dev:
+		dev_type = get_device_type_for_class(pci_device["Class"][1])
+		if not dev_type:
 			continue
-		dev.setType(get_type_for_class(pci_device["Class"][1]))
+		dev = Device(dev_type)
 		dev.setBus("PCI")
 		dev.setVendorId("%04x" % pci_device["Vendor"][1])
 		dev.setProductId("%04x" % pci_device["Device"][1])
@@ -233,10 +233,10 @@ def createDevices(pci_devices=None, usb_devices=None):
 		classcode = "".join((device["classId"],
 							 device["subclassId"],
 							 device["protocolId"]))
-		dev = get_device_for_class(int(classcode, 16))
-		if not dev:
+		dev_type = get_device_type_for_class(int(classcode, 16))
+		if not dev_type:
 			continue
-		dev.setType(get_type_for_class(int(classcode, 16)))
+		dev = Device(dev_type)
 		dev.setBus("USB")
 		dev.setVendorId(device["vendorId"])
 		dev.setInterface("USB")

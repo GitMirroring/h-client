@@ -20,6 +20,7 @@
 
 from __future__ import absolute_import
 
+import htmlentitydefs
 import urllib
 from xml.dom import minidom
 import tempfile
@@ -34,6 +35,14 @@ import pycurl
 
 from hclient import devices
 from hclient import machine
+
+
+def htmlentitiesDecode(string):
+	"""Replace HTML entities with UTF-8 characters."""
+	for entity,code in htmlentitydefs.name2codepoint.iteritems():
+		string = string.replace("&"+entity+";",unichr(code))
+		string = string.replace("&#039;","'")
+	return string.encode('utf-8')
 
 
 class HTTPClient(object):
@@ -267,26 +276,11 @@ class Client:
 		deviceCode: the code of the device
 		nType: the new type of the device
 		"""
-		dev = devices.get_device_for_type(nType)
+		dev_type = devices.get_device_type_for_type(nType)
 
-		if dev != None:
-			dev.setModel(self.devices[deviceCode][0].getModel())
-			dev.setOtherNames(self.devices[deviceCode][0].getOtherNames())
-			dev.kernel = self.devices[deviceCode][0].kernel
-			dev.setDistributions(self.devices[deviceCode][0].getDistributions())
-			dev.setInterface(self.devices[deviceCode][0].getInterface())
-			dev.setYear(self.devices[deviceCode][0].getYear())
-			dev.setVendorId(self.devices[deviceCode][0].getVendorId())
-			dev.setProductId(self.devices[deviceCode][0].getProductId())
-			dev.setHowItWorks(self.devices[deviceCode][0].getHowItWorks())
-			dev.setDriver(self.devices[deviceCode][0].getDriver())
-			dev.setDescription(self.devices[deviceCode][0].getDescription())
-			dev.setSubtype(self.devices[deviceCode][0].getSubtype())
-			dev.setItTracksUsers(self.devices[deviceCode][0].getItTracksUsers())
-			dev.setIcon(nType+".png")
-
+		if dev_type is not None:
 			Class = devices.get_class_for_type(nType)
-			self.devices[deviceCode][0] = dev
+			self.devices[deviceCode][0].setType(dev_type)
 			self.devices[deviceCode][1] = Class
 
 	def sync(self):
@@ -345,7 +339,7 @@ class Client:
 
 			if device.getElementsByTagName("description")[0].hasChildNodes():
 				description = device.getElementsByTagName("description")[0].childNodes[0].data
-				dev[0].setDescription(dev[0].htmlentitiesDecode(description))
+				dev[0].setDescription(htmlentitiesDecode(description))
 			else:
 				dev[0].setDescription("")
 

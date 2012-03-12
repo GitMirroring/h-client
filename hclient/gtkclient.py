@@ -27,7 +27,7 @@ import gtk
 import pkg_resources
 
 from hclient.hlibrary import Client
-from hclient import devices
+from hclient import devices, devicetypes
 
 
 def get_img_path(name):
@@ -112,7 +112,7 @@ class hclient:
 				self.setEntries()
 
 				#make sensitive the apply button
-				if self.currentDevice.getType() != 'unknown':
+				if self.currentDevice.getType() is not devicetypes.Unknown:
 					self.enableButtons()
 				else:
 					self.disableButtons()
@@ -183,16 +183,15 @@ class hclient:
 		"""Change the type of a device."""
 		if self.isInserting():
 			Type = self.getActive(self.typeCombo)
-			if self.currentDevice.getType() != Type:
-				self.client.changeType(self.currentDeviceCode,Type)
-				self.setDeviceTree()
-		else:
-			self.setDeviceTree()
+			if self.currentDevice.getType().type_name == Type:
+				return
+			self.client.changeType(self.currentDeviceCode,Type)
+		self.setDeviceTree()
 
 	def setTypeEntry(self):
 		"""Set the subtype entry of a printer."""
-		if self.currentDevice.getType() in devices.get_types():
-			index = devices.get_types().index(self.currentDevice.getType())
+		if self.currentDevice.getType().type_name in devices.get_types():
+			index = devices.get_types().index(self.currentDevice.getType().type_name)
 		else:
 			index = 0
 
@@ -791,10 +790,10 @@ class hclient:
 		for key,dev in self.client.devices.iteritems():
 
 			if key[0] == 'p':
-				self.treestore.append(pci, [dev[0].getType(),key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].getIcon())),4])
+				self.treestore.append(pci, [dev[0].getType().type_name,key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].getIcon())),4])
 
 			if key[0] == 'u':
-				self.treestore.append(usb, [dev[0].getType(),key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].getIcon())),4])
+				self.treestore.append(usb, [dev[0].getType().type_name,key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].getIcon())),4])
 
 		self.tree.set_model(self.treestore)
 
@@ -1214,11 +1213,11 @@ class hclient:
 
 		##create the help icon widget
 		def does_it_work_help(device_type):
-			if device_type == "videocard":
+			if device_type is devicetypes.VideoCard:
 				return _("How does it work with free software? You can also specify if the 3D acceleration works or not with the free driver.")
-			elif device_type == "printer":
+			elif device_type is devicetypes.Printer:
 				return _("Choose the compatibility level with free software.\n\n There are three levels:\n - Class A (Full): all device functions and features are supported\n - Class B (Partial): printing supported but possibly at limited speed or print quality; scanning and/or faxing on some multifunction devices may not be supported\n - Class C (None): the printer does not work with free software")
-			elif device_type == "scanner":
+			elif device_type is devicetypes.Scanner:
 				return _("Choose the compatibility level with free software.\n\n There are three levels:\n - Class A (Full): all device functions and features are supported\n - Class B (Partial): scanning supported but possibly at limited speed or quality; some other features may not be supported\n - Class C (None): the scanner does not work with free software")
 			else:
 				return _("Does it work with free software?")
