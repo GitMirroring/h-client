@@ -141,23 +141,22 @@ class Device(object):
 	def getItTracksUsers(self):
 		return self._it_tracks_users
 
-	def getItTracksUsersOptions(self):
-		return self._type.tracks_users
-		
-	def getSubtypes(self):
-		return self._type.subtypes
-
-	def getHowItWorksOptions(self):
-		return self._type.how_it_works
-
-	def getInterfaces(self):
-		return self._type.interfaces
-
-	def getYears(self):
-		return [str(year) for year in self._type.years]
-
-	def getType(self):
+	@property
+	def type(self):
+		"""A subclass of `hclient.devicetypes.DeviceType` describing
+		devices like this one."""
 		return self._type
+
+	@type.setter
+	def type(self, new_type):
+		"""Change type of the device."""
+		try:
+			is_subclass = issubclass(new_type, DeviceType)
+		except TypeError:
+			is_subclass = False
+		if not is_subclass:
+			raise TypeError("device type must be a subclass of DeviceType")
+		self._type = new_type
 
 	def getVendor(self):
 		return self._vendor
@@ -203,9 +202,6 @@ class Device(object):
 	def getDescription(self):
 		return self._description
 
-	def getIcon(self):
-		return self._type.icon
-
 	def getSubsystemVendor(self):
 		return self._subsystemVendor
 		
@@ -220,16 +216,6 @@ class Device(object):
 
 	def setBus(self,bus):
 		self._bus = bus
-
-	def setType(self,ttype):
-		try:
-			is_subclass = issubclass(ttype, DeviceType)
-		except TypeError:
-			raise TypeError("device type must be a subclass of DeviceType")
-		else:
-			if not is_subclass:
-				raise TypeError("device type must be a subclass of DeviceType")
-		self._type = ttype
 
 	def setItTracksUsers(self,it_tracks_users):
 		self._it_tracks_users = it_tracks_users

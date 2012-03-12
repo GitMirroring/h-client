@@ -280,7 +280,7 @@ class Client:
 
 		if dev_type is not None:
 			Class = devices.get_class_for_type(nType)
-			self.devices[deviceCode][0].setType(dev_type)
+			self.devices[deviceCode][0].type = dev_type
 			self.devices[deviceCode][1] = Class
 
 	def sync(self):
@@ -305,7 +305,7 @@ class Client:
 			interface = device.getElementsByTagName("interface")[0].childNodes[0].data
 			device_type = device.getElementsByTagName("type")[0].childNodes[0].data
 
-			if device_type != dev[0].getType():
+			if device_type != dev[0].type.type_name:
 				self.changeType(key, device_type)
 
 			model_name = device.getElementsByTagName("model_name")[0].childNodes[0].data
