@@ -155,6 +155,7 @@ class Client:
 			('trisquel_4_0','Trisquel 4.0 Taranis'),
 			('trisquel_4_5','Trisquel 4.5 Slaine'),
 			('trisquel_5_0','Trisquel 5.0 Dagda'),
+			('trisquel_5_5', 'Trisquel 5.5 Brigantia'),
 			('ututo_xs_2009','UTUTO XS 2009'),
 			('ututo_xs_2010','UTUTO XS 2010'),
 			('venenux_0_8','VENENUX 0.8'),
