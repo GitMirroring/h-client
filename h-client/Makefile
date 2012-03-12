@@ -105,7 +105,7 @@ check: $(SRCS) $(TESTS) Makefile
 	PYTHONPATH=.:$$PYTHONPATH \
 		$(COVERAGE) run --source=hclient --branch \
 			tests_hclient/__init__.py
-	$(COVERAGE) html --omit='*hclient/odict.py,*hclient/test.py'
+	$(COVERAGE) html --omit='*hclient/odict.py,*hclient/test.py,*hclient/*__init__*'
 else
 check: $(SRCS) $(TESTS) Makefile
 	PYTHONPATH=.:$$PYTHONPATH \
