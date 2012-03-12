@@ -72,8 +72,12 @@ class hclient:
 		self.currentDevice.setSubtype(self.getActive(self.subtypeCombo))
 
 		self.currentDevice.setItTracksUsers(self.getActive(self.itTracksUsersCombo))
-		
-		self.currentDevice.setYear(self.getActive(self.commYearCombo))
+
+		year = self.getActive(self.commYearCombo)
+		try:
+			self.currentDevice.setYear(int(year))
+		except ValueError:
+			self.currentDevice.setYear(None)
 
 		self.currentDevice.setInterface(self.getActive(self.interfaceCombo))
 
@@ -112,7 +116,7 @@ class hclient:
 				self.setEntries()
 
 				#make sensitive the apply button
-				if self.currentDevice.getType() is not devicetypes.Unknown:
+				if self.currentDevice.type is not devicetypes.Unknown:
 					self.enableButtons()
 				else:
 					self.disableButtons()
@@ -142,7 +146,7 @@ class hclient:
 	def setDeviceInfoLabel(self):
 		"""Set the top label."""
 		if self.currentDeviceCode != None:
-			self.bigIcon.set_from_file(get_img_path("devices/big/"+self.currentDevice.getIcon()))
+			self.bigIcon.set_from_file(get_img_path("devices/big/"+self.currentDevice.type.icon))
 			if self.client.devices[self.currentDeviceCode][2] == 'insert':
 				self.deviceInfoLabel.set_markup(_("this device is not present in the server database,\n would you like to <b>insert</b> it?"))
 			else:
@@ -183,15 +187,15 @@ class hclient:
 		"""Change the type of a device."""
 		if self.isInserting():
 			Type = self.getActive(self.typeCombo)
-			if self.currentDevice.getType().type_name == Type:
+			if self.currentDevice.type.type_name == Type:
 				return
 			self.client.changeType(self.currentDeviceCode,Type)
 		self.setDeviceTree()
 
 	def setTypeEntry(self):
 		"""Set the subtype entry of a printer."""
-		if self.currentDevice.getType().type_name in devices.get_types():
-			index = devices.get_types().index(self.currentDevice.getType().type_name)
+		if self.currentDevice.type.type_name in devices.get_types():
+			index = devices.get_types().index(self.currentDevice.type.type_name)
 		else:
 			index = 0
 
@@ -214,11 +218,12 @@ class hclient:
 	def setSubtypeEntry(self):
 		"""Set the subtype entry of a printer."""
 		self.subtypeCombo.get_model().clear()
-		for subtype in self.currentDevice.getSubtypes():
+		device_type = self.currentDevice.type
+		for subtype in device_type.subtypes:
 			self.subtypeCombo.append_text(subtype)
 
-		if self.currentDevice.getSubtype() in self.currentDevice.getSubtypes():
-			index = self.currentDevice.getSubtypes().index(self.currentDevice.getSubtype())
+		if self.currentDevice.getSubtype() in device_type.subtypes:
+			index = device_type.subtypes.index(self.currentDevice.getSubtype())
 		else:
 			index = 0
 
@@ -227,11 +232,12 @@ class hclient:
 	def setItTracksUsersEntry(self):
 		"""Set the itTracksUsers entry of a printer."""
 		self.itTracksUsersCombo.get_model().clear()
-		for option in self.currentDevice.getItTracksUsersOptions():
+		device_type = self.currentDevice.type
+		for option in device_type.tracks_users:
 			self.itTracksUsersCombo.append_text(option)
 
-		if self.currentDevice.getItTracksUsers() in self.currentDevice.getItTracksUsersOptions():
-			index = self.currentDevice.getItTracksUsersOptions().index(self.currentDevice.getItTracksUsers())
+		if self.currentDevice.getItTracksUsers() in device_type.tracks_users:
+			index = device_type.tracks_users.index(self.currentDevice.getItTracksUsers())
 		else:
 			index = 0
 
@@ -240,11 +246,20 @@ class hclient:
 	def setCommYearEntry(self):
 		"""Set the year of commercialization."""
 		self.commYearCombo.get_model().clear()
-		for year in self.currentDevice.getYears():
-			self.commYearCombo.append_text(year)
+		device_type = self.currentDevice.type
+		for year in device_type.years:
+			if year is not None:
+				self.commYearCombo.append_text(str(year))
+			else:
+				self.commYearCombo.append_text(_("not specified"))
 
-		if self.currentDevice.getYear() in self.currentDevice.getYears():
-			index = self.currentDevice.getYears().index(self.currentDevice.getYear())
+		try:
+			year = int(self.currentDevice.getYear())
+		except ValueError:
+			year = None
+
+		if year in device_type.years:
+			index = device_type.years.index(year)
 		else:
 			index = 0
 
@@ -253,11 +268,12 @@ class hclient:
 	def setInterfaceEntry(self):
 		"""Set the interface."""
 		self.interfaceCombo.get_model().clear()
-		for interface in self.currentDevice.getInterfaces():
+		device_type = self.currentDevice.type
+		for interface in device_type.interfaces:
 			self.interfaceCombo.append_text(interface)
 
-		if self.currentDevice.getInterface() in self.currentDevice.getInterfaces():
-			index = self.currentDevice.getInterfaces().index(self.currentDevice.getInterface())
+		if self.currentDevice.getInterface() in device_type.interfaces:
+			index = device_type.interfaces.index(self.currentDevice.getInterface())
 		else:
 			index = 0
 
@@ -274,11 +290,12 @@ class hclient:
 	def setHowItWorksEntry(self):
 		"""Set the howItWorks entry."""
 		self.howItWorksCombo.get_model().clear()
-		for option in self.currentDevice.getHowItWorksOptions():
+		device_type = self.currentDevice.type
+		for option in device_type.how_it_works:
 			self.howItWorksCombo.append_text(option)
 
-		if self.currentDevice.getHowItWorks() in self.currentDevice.getHowItWorksOptions():
-			index = self.currentDevice.getHowItWorksOptions().index(self.currentDevice.getHowItWorks())
+		if self.currentDevice.getHowItWorks() in device_type.how_it_works:
+			index = device_type.how_it_works.index(self.currentDevice.getHowItWorks())
 		else:
 			index = 0
 
@@ -469,7 +486,7 @@ class hclient:
 		if isinstance(data, basestring):
 			helpText = data
 		elif self.currentDevice is not None:
-			helpText = data(self.currentDevice.getType())
+			helpText = data(self.currentDevice.type)
 		else:
 			helpText = data(None)
 		textbuffer.set_text(helpText)
@@ -790,10 +807,10 @@ class hclient:
 		for key,dev in self.client.devices.iteritems():
 
 			if key[0] == 'p':
-				self.treestore.append(pci, [dev[0].getType().type_name,key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].getIcon())),4])
+				self.treestore.append(pci, [dev[0].type.type_name,key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].type.icon)),4])
 
 			if key[0] == 'u':
-				self.treestore.append(usb, [dev[0].getType().type_name,key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].getIcon())),4])
+				self.treestore.append(usb, [dev[0].type.type_name,key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].type.icon)),4])
 
 		self.tree.set_model(self.treestore)
 
