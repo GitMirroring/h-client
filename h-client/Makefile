@@ -15,6 +15,12 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 
+# GNU-style variables for directories where the files will be
+# installed.
+prefix = /usr/local
+datarootdir = $(prefix)/share
+
+
 # DOCS = README.html NEWS.html
 
 SRCS := $(shell find hclient -name '*.py' -not -name __init__.py \
@@ -52,8 +58,27 @@ PYTHON=python
 endif
 endif
 
+# Commands for installation of files.
+INSTALL = install
+INSTALL_DATA = $(INSTALL) -m 644
+
 # all: $(DOCS) Makefile
 all: $(MOS)
+
+# Might be useful in packaging scripts calling setup.py with other
+# arguments than in the above rule.
+install-data:
+	mkdir -p ${DESTDIR}$(datarootdir)/icons/hicolor/scalable/apps
+	mkdir -p ${DESTDIR}$(datarootdir)/icons/hicolor/96x96/apps
+	mkdir -p ${DESTDIR}$(datarootdir)/applications
+	$(INSTALL_DATA) media/h-client.svg \
+		$(DESTDIR)$(datarootdir)/icons/hicolor/scalable/apps/h-client.svg
+	for size in 48 96; do \
+	$(INSTALL_DATA) media/h-client-$$size.png \
+		$(DESTDIR)$(datarootdir)/icons/hicolor/$${size}x$${size}/apps/h-client.png; \
+	done
+	$(INSTALL_DATA) h-client.desktop \
+		$(DESTDIR)$(datarootdir)/applications/h-client.desktop
 
 po/%.po: po/hclient.pot
 	@if [ -f $@ ] ; then \
@@ -131,6 +156,6 @@ style: pyflakes pylint-srcs pylint-tests pep8 missing-locals Makefile
 	$(RST2HTML) $< $@
 
 .PHONY: all pep8 style check pyflakes pylint pylint-src pylint-tests \
-	missing-locals
+	missing-locals install-data
 
 .SECONDARY: $(POS)
