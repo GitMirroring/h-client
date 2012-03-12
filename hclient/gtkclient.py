@@ -19,14 +19,13 @@
 
 from __future__ import absolute_import
 
-import gettext
-
 import pygtk
 pygtk.require('2.0')
 import gtk
 import pkg_resources
 
 from hclient.hlibrary import Client
+from hclient.l10n import _
 from hclient import devices, devicetypes
 
 
@@ -86,7 +85,7 @@ class hclient:
 
 		self.currentDevice.kernel = self.kernelEntry.get_text()
 
-		self.currentDevice.setHowItWorks(self.getActive(self.howItWorksCombo))
+		self.currentDevice.how_it_works = self.howItWorksCombo.get_active()
 
 		self.currentDevice.setDriver(self.driverEntry.get_text())
 
@@ -255,7 +254,7 @@ class hclient:
 
 		try:
 			year = int(self.currentDevice.getYear())
-		except ValueError:
+		except (ValueError, TypeError):
 			year = None
 
 		if year in device_type.years:
@@ -290,16 +289,9 @@ class hclient:
 	def setHowItWorksEntry(self):
 		"""Set the howItWorks entry."""
 		self.howItWorksCombo.get_model().clear()
-		device_type = self.currentDevice.type
-		for option in device_type.how_it_works:
+		for option in self.currentDevice.type.how_it_works:
 			self.howItWorksCombo.append_text(option)
-
-		if self.currentDevice.getHowItWorks() in device_type.how_it_works:
-			index = device_type.how_it_works.index(self.currentDevice.getHowItWorks())
-		else:
-			index = 0
-
-		self.howItWorksCombo.set_active(index)
+		self.howItWorksCombo.set_active(self.currentDevice.how_it_works)
 
 	def setDriverEntry(self):
 		"""Set the driver entry."""
@@ -1363,8 +1355,6 @@ class hclient:
 
 
 def main():
-	gettext.install("hclient",
-					pkg_resources.resource_filename("hclient.mo", "."))
 	Client = hclient()
 	# Avoid pyflakes unused variable warning, since hclient
 	# constructor has side effects.
@@ -1374,8 +1364,6 @@ def main():
 
 if __name__ == "__main__":
 	main()
-	if False:
-		_ = lambda x: x  # avoid pyflakes and pylint warnings
 
 # Local Variables:
 # indent-tabs-mode: t

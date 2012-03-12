@@ -24,6 +24,9 @@ They are used as singletons, don't instantiate them.
 """
 
 
+from hclient.l10n import _
+
+
 DEFAULT_INTERFACES = ("not-specified", "USB", "PCI", "PCI-E", "mini-PCI",
 					"mini-PCI-E", "ExpressCard", "PC-Card")
 MOST_INTERFACES = ("not-specified", "USB", "PCI", "PCI-E", "mini-PCI",
@@ -36,8 +39,14 @@ class DeviceType(object):
 	"""Base class for device type objects."""
 
 	#: Tuple of options for the "how it works" field.
-	how_it_works = ("yes", "no")
-	default_how_it_works = "no"
+	how_it_works = (_("yes"), _("no"))
+	#: Tuple of protocol names for `how_it_works` entries.
+	how_it_works_post = ("yes", "no")
+	#: Index of the default `how_it_works` entry.
+	default_how_it_works = 0
+	#: Name of protocol field for `how_it_works` value, or `None` if
+	#: it's not sent.
+	how_it_works_post_name = None
 	#: Tuple of device subtypes.
 	subtypes = ()
 	#: Tuple of options for the "it tracks users" field.
@@ -62,9 +71,12 @@ class DeviceType(object):
 		raise TypeError("DeviceType instantiated")
 
 	@classmethod
-	def post_data(self, device):
+	def post_data(cls, device):
 		"""Return additional data to send when reporting a *device* of
 		this type."""
+		if cls.how_it_works_post_name():
+			device[cls.how_it_works_post_name] \
+				= cls.how_it_works_post[device.how_it_works]
 		return device
 
 
@@ -73,19 +85,15 @@ class VideoCard(DeviceType):
 	"""Video card."""
 
 	interfaces = ("not-specified", "PCI", "AGP", "PCI-E", "ISA", "MCA", "VLB")
-	how_it_works_ = ("works_with_3D", "works_without_3D", "does_not_work")
-	default_how_it_works = "does_not_work"
+	how_it_works = (_("works with 3D"), _("works without 3D"),
+					_("does not work"))
+	how_it_works_post = ("works_with_3D", "works_without_3D", "does_not_work")
+	how_it_works_post_name = "video_card_works"
+	default_how_it_works = 2
 	classes = (0x0300,)
 	type_name = "videocard"
 	controller = "videocards"
 	icon = "videocard.png"
-
-	@classmethod
-	def post_data(self, device):
-		"""Add additional data for this device type."""
-		data = super(VideoCard, self).post_data(device)
-		data["video_card_works"] = device._howItWorks
-		return data
 
 
 class Wifi(DeviceType):
@@ -93,16 +101,17 @@ class Wifi(DeviceType):
 	"""Wi-fi card."""
 
 	interfaces = DEFAULT_INTERFACES
+	how_it_works_post_name = "wifi_works"
 	classes = (0x0280,)
 	type_name = "wifi"
 	controller = "wifi"
 	icon = "wifi.png"
 
 	@classmethod
-	def post_data(self, device):
+	def post_data(cls, device):
 		"""Add additional data for this device type."""
 		data = super(Wifi, self).post_data(device)
-		data["wifi_works"] = device._howItWorks
+		data["wifi_works"] = device.how_it_works
 		return data
 
 
@@ -112,6 +121,7 @@ class SoundCard(DeviceType):
 
 	interfaces = ("not-specified", "PCI", "ISA", "USB", "Firewire",
 				"Parallel", "PCI-E", "PCMCIA")
+	how_it_works_post_name = "sound_card_works"
 	classes = (0x0403,)
 	type_name = "soundcard"
 	controller = "soundcards"
@@ -121,7 +131,7 @@ class SoundCard(DeviceType):
 	def post_data(self, device):
 		"""Add additional data for this device type."""
 		data = super(SoundCard, self).post_data(device)
-		data["sound_card_works"] = device._howItWorks
+		data["sound_card_works"] = device.how_it_works
 		return data
 
 
@@ -132,7 +142,8 @@ class Printer(DeviceType):
 	interfaces = ("not-specified", "USB", "Serial", "Parallel", "Firewire",
 				"SCSI", "Ethernet")
 	how_it_works = ("A-Full", "B-Partial", "C-None")
-	default_how_it_works = "C-None"
+	how_it_works_post_name = "compatibility"
+	default_how_it_works = 2
 	subtypes = ("not-specified", "laser", "inkjet", "other")
 	tracks_users = ("not-specified", "no", "yes")
 	classes = (0x070100, 0x070101, 0x070102, 0x070103, 0x0701ff)
@@ -141,10 +152,9 @@ class Printer(DeviceType):
 	icon = "printer.png"
 
 	@classmethod
-	def post_data(self, device):
+	def post_data(cls, device):
 		"""Add additional data for this device type."""
-		data = super(Printer, self).post_data(device)
-		data["compatibility"] = device._howItWorks
+		data = super(Printer).post_data(device)
 		data["subtype"] = device._subtype
 		data["it_tracks_users"] = device._it_tracks_users
 		return data
@@ -157,18 +167,12 @@ class Scanner(DeviceType):
 	interfaces = ("not-specified", "USB", "Serial", "Parallel", "Firewire",
 				"SCSI", "Ethernet")
 	how_it_works = ("A-Full", "B-Partial", "C-None")
-	default_how_it_works = "C-None"
+	how_it_works_post_name = "compatibility"
+	default_how_it_works = 2
 	classes = (0x060101,)
 	type_name = "scanner"
 	controller = "scanners"
 	icon = "scanner.png"
-
-	@classmethod
-	def post_data(self, device):
-		"""Add additional data for this device type."""
-		data = super(Scanner, self).post_data(device)
-		data["compatibility"] = device._howItWorks
-		return data
 
 
 class ThreeGCard(DeviceType):
@@ -176,17 +180,11 @@ class ThreeGCard(DeviceType):
 	"""3G Card."""
 
 	interfaces = DEFAULT_INTERFACES
+	how_it_works_post_name = "wifi_works"
 	classes = (0x020205,)
 	type_name = "3G-card"
 	controller = "threegcards"
 	icon = "3G-card.png"
-
-	@classmethod
-	def post_data(self, device):
-		"""Add additional data for this device type."""
-		data = super(ThreeGCard, self).post_data(device)
-		data["wifi_works"] = device._howItWorks
-		return data
 
 
 class Webcam(DeviceType):
@@ -195,17 +193,11 @@ class Webcam(DeviceType):
 
 	interfaces = ("not-specified", "USB", "Firewire", "Parallel", "Wifi",
 				"Serial")
+	how_it_works_post_name = "webcam_works"
 	classes = (0x0e0100, 0xff0100)
 	type_name = "webcam"
 	controller = "webcams"
 	icon = "webcam.png"
-
-	@classmethod
-	def post_data(self, device):
-		"""Add additional data for this device type."""
-		data = super(Webcam, self).post_data(device)
-		data["webcam_works"] = device._howItWorks
-		return data
 
 
 class Bluetooth(DeviceType):
@@ -213,17 +205,11 @@ class Bluetooth(DeviceType):
 	"""Bluetooth."""
 
 	interfaces = DEFAULT_INTERFACES
+	how_it_works_post_name = "bluetooth_works"
 	classes = (0xe00101,)
 	type_name = "bluetooth"
 	controller = "bluetooth"
 	icon = "bluetooth.png"
-
-	@classmethod
-	def post_data(self, device):
-		"""Add additional data for this device type."""
-		data = super(Webcam, self).post_data(device)
-		data["bluetooth_works"] = device._howItWorks
-		return data
 
 
 class AcquisitionCard(DeviceType):
@@ -231,17 +217,11 @@ class AcquisitionCard(DeviceType):
 	"""Acquisition card."""
 
 	interfaces = MOST_INTERFACES
+	how_it_works_post_name = "compatibility"
 	classes = (0x0400, 0x0401, 0x0480)
 	type_name = "acquisition-card"
 	controller = "acquisitioncards"
 	icon = "acquisition-card.png"
-
-	@classmethod
-	def post_data(self, device):
-		"""Add additional data for this device type."""
-		data = super(AcquisitionCard, self).post_data(device)
-		data["compatibility"] = device._howItWorks
-		return data
 
 
 class FingerprintReader(DeviceType):
@@ -249,17 +229,11 @@ class FingerprintReader(DeviceType):
 	"""Fingerprint reader."""
 
 	interfaces = MOST_INTERFACES
+	how_it_works_post_name = "fingerprint_works"
 	classes = (0x0d0000,)
 	type_name = "fingerprint-reader"
 	controller = "fingerprintreaders"
 	icon = "fingerprint-reader.png"
-
-	@classmethod
-	def post_data(self, device):
-		"""Add additional data for this device type."""
-		data = super(FingerprintReader, self).post_data(device)
-		data["fingerprint_works"] = device._howItWorks
-		return data
 
 
 class EthernetCard(DeviceType):
@@ -267,17 +241,11 @@ class EthernetCard(DeviceType):
 	"""Ethernet card."""
 
 	interfaces = MOST_INTERFACES
+	how_it_works_post_name = "ethernet_card_works"
 	classes = (0x0200,)
 	type_name = "ethernet-card"
 	controller = "ethernetcards"
 	icon = "ethernet-card.png"
-
-	@classmethod
-	def post_data(self, device):
-		"""Add additional data for this device type."""
-		data = super(EthernetCard, self).post_data(device)
-		data["ethernet_card_works"] = device._howItWorks
-		return data
 
 
 class SDCardReader(DeviceType):
@@ -285,17 +253,11 @@ class SDCardReader(DeviceType):
 	"""SD card reader."""
 
 	interfaces = MOST_INTERFACES
+	how_it_works_post_name = "sd_card_works"
 	classes = (0x0805,)
 	type_name = "sd-card-reader"
 	controller = "sdcardreaders"
 	icon = "sd-card-reader.png"
-
-	@classmethod
-	def post_data(self, device):
-		"""Add additional data for this device type."""
-		data = super(SDCardReader, self).post_data(device)
-		data["sd_card_works"] = device._howItWorks
-		return data
 
 
 class Unknown(DeviceType):

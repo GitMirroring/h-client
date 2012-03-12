@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2012-03-12 22:14+0100\n"
+"POT-Creation-Date: 2012-03-12 22:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,253 +17,273 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: hclient/gtkclient.py:151
+#: hclient/devicetypes.py:42
+msgid "yes"
+msgstr ""
+
+#: hclient/devicetypes.py:42
+msgid "no"
+msgstr ""
+
+#: hclient/devicetypes.py:88
+msgid "works with 3D"
+msgstr ""
+
+#: hclient/devicetypes.py:88
+msgid "works without 3D"
+msgstr ""
+
+#: hclient/devicetypes.py:89
+msgid "does not work"
+msgstr ""
+
+#: hclient/gtkclient.py:150
 msgid ""
 "this device is not present in the server database,\n"
 " would you like to <b>insert</b> it?"
 msgstr ""
 
-#: hclient/gtkclient.py:153
+#: hclient/gtkclient.py:152
 msgid ""
 "this device is already present in the server database,\n"
 " would you like to <b>update</b> it?"
 msgstr ""
 
-#: hclient/gtkclient.py:254
+#: hclient/gtkclient.py:253
 msgid "not specified"
 msgstr ""
 
-#: hclient/gtkclient.py:391
+#: hclient/gtkclient.py:383
 msgid "simple client for h-node.org, licensed under the GPLv3"
 msgstr ""
 
-#: hclient/gtkclient.py:423
+#: hclient/gtkclient.py:415
 msgid "choose the distribution"
 msgstr ""
 
-#: hclient/gtkclient.py:465
+#: hclient/gtkclient.py:457
 msgid "help window"
 msgstr ""
 
-#: hclient/gtkclient.py:506
+#: hclient/gtkclient.py:498
 msgid "license notice"
 msgstr ""
 
-#: hclient/gtkclient.py:557
+#: hclient/gtkclient.py:549
 msgid "login"
 msgstr ""
 
-#: hclient/gtkclient.py:579
+#: hclient/gtkclient.py:571
 msgid "<b>Login to the server</b>"
 msgstr ""
 
-#: hclient/gtkclient.py:592
+#: hclient/gtkclient.py:584
 msgid "username:"
 msgstr ""
 
-#: hclient/gtkclient.py:602
+#: hclient/gtkclient.py:594
 msgid "password:"
 msgstr ""
 
-#: hclient/gtkclient.py:614
+#: hclient/gtkclient.py:606
 #, python-format
 msgid "<a href='http://%susers/add/en'>Create new account</a>"
 msgstr ""
 
-#: hclient/gtkclient.py:621
+#: hclient/gtkclient.py:613
 #, python-format
 msgid "<a href='http://%susers/forgot/en'>Request new password</a>"
 msgstr ""
 
-#: hclient/gtkclient.py:638
+#: hclient/gtkclient.py:630
 msgid "<b>Anonymous submission</b>"
 msgstr ""
 
-#: hclient/gtkclient.py:657
+#: hclient/gtkclient.py:649
 msgid ""
 "If you do not have an account and you don't want to register you can submit "
 "your device information anyway (anonymous submission) but your contribution "
 "won't be published until an administrator approves it."
 msgstr ""
 
-#: hclient/gtkclient.py:667
+#: hclient/gtkclient.py:659
 msgid "Submit anonymously"
 msgstr ""
 
-#: hclient/gtkclient.py:689
+#: hclient/gtkclient.py:681
 msgid "preferences"
 msgstr ""
 
-#: hclient/gtkclient.py:706
+#: hclient/gtkclient.py:698
 msgid "Server URL:"
 msgstr ""
 
-#: hclient/gtkclient.py:779
+#: hclient/gtkclient.py:771
 #, python-format
 msgid "<i>hello</i> <b>%s</b>, <i>you are logged in</i>"
 msgstr ""
 
-#: hclient/gtkclient.py:787
+#: hclient/gtkclient.py:779
 msgid "<i>you are not logged in</i>"
 msgstr ""
 
-#: hclient/gtkclient.py:805
+#: hclient/gtkclient.py:797
 msgid "Your PCI Devices"
 msgstr ""
 
-#: hclient/gtkclient.py:806
+#: hclient/gtkclient.py:798
 msgid "Your USB Devices"
 msgstr ""
 
-#: hclient/gtkclient.py:836 hclient/gtkclient.py:896
+#: hclient/gtkclient.py:828 hclient/gtkclient.py:888
 #, python-format
 msgid "You are connected to the server %s"
 msgstr ""
 
-#: hclient/gtkclient.py:847
+#: hclient/gtkclient.py:839
 msgid "More info"
 msgstr ""
 
-#: hclient/gtkclient.py:902
+#: hclient/gtkclient.py:894
 msgid "You are not connected to the server"
 msgstr ""
 
-#: hclient/gtkclient.py:921
+#: hclient/gtkclient.py:913
 msgid "Preferences"
 msgstr ""
 
-#: hclient/gtkclient.py:924
+#: hclient/gtkclient.py:916
 msgid ""
 "Synchronize with the server: this will override the entries of your devices"
 msgstr ""
 
-#: hclient/gtkclient.py:927
+#: hclient/gtkclient.py:919
 msgid "Information"
 msgstr ""
 
-#: hclient/gtkclient.py:937
+#: hclient/gtkclient.py:929
 msgid "Scan computer and list hardware"
 msgstr ""
 
-#: hclient/gtkclient.py:944
+#: hclient/gtkclient.py:936
 msgid "File"
 msgstr ""
 
-#: hclient/gtkclient.py:974
+#: hclient/gtkclient.py:966
 msgid "Your PCI and USB devices"
 msgstr ""
 
-#: hclient/gtkclient.py:1011
+#: hclient/gtkclient.py:1003
 msgid "Login"
 msgstr ""
 
-#: hclient/gtkclient.py:1017
+#: hclient/gtkclient.py:1009
 msgid "Logout"
 msgstr ""
 
-#: hclient/gtkclient.py:1042
+#: hclient/gtkclient.py:1034
 msgid "Base"
 msgstr ""
 
-#: hclient/gtkclient.py:1043
+#: hclient/gtkclient.py:1035
 msgid "Advanced"
 msgstr ""
 
-#: hclient/gtkclient.py:1059
+#: hclient/gtkclient.py:1051
 msgid "Select the device category (if not correct):"
 msgstr ""
 
-#: hclient/gtkclient.py:1074
+#: hclient/gtkclient.py:1066
 msgid ""
 "Choose the type of the device if it is wrong. You can change the type only "
 "if the device has not been inserted in the detabase yet."
 msgstr ""
 
-#: hclient/gtkclient.py:1078
+#: hclient/gtkclient.py:1070
 msgid "Model name:"
 msgstr ""
 
-#: hclient/gtkclient.py:1089
+#: hclient/gtkclient.py:1081
 msgid ""
 "This is the model name obtained by the lspci command (for PCI devices) or "
 "lsusb command (for USB devices)"
 msgstr ""
 
-#: hclient/gtkclient.py:1093
+#: hclient/gtkclient.py:1085
 msgid ""
 "Possible other names of the device:\n"
 "(<i>write one name per row</i>)"
 msgstr ""
 
-#: hclient/gtkclient.py:1117
+#: hclient/gtkclient.py:1109
 msgid ""
 "This is the subsystem name. It is automatically retrieved by means of the "
 "lspci command."
 msgstr ""
 
-#: hclient/gtkclient.py:1121
+#: hclient/gtkclient.py:1113
 msgid "VendorID:productID code:"
 msgstr ""
 
-#: hclient/gtkclient.py:1135
+#: hclient/gtkclient.py:1127
 msgid ""
 "the vendorid:productid code is used to identify the chipset of your device"
 msgstr ""
 
-#: hclient/gtkclient.py:1139
+#: hclient/gtkclient.py:1131
 msgid "Subtype:"
 msgstr ""
 
-#: hclient/gtkclient.py:1150
+#: hclient/gtkclient.py:1142
 msgid "the type of printing process"
 msgstr ""
 
-#: hclient/gtkclient.py:1154
+#: hclient/gtkclient.py:1146
 msgid "Year of commercialization:"
 msgstr ""
 
-#: hclient/gtkclient.py:1165
+#: hclient/gtkclient.py:1157
 msgid "choose the year of commercialization of your device"
 msgstr ""
 
-#: hclient/gtkclient.py:1169
+#: hclient/gtkclient.py:1161
 msgid "Interface:"
 msgstr ""
 
-#: hclient/gtkclient.py:1184
+#: hclient/gtkclient.py:1176
 msgid "choose the interface used by your device"
 msgstr ""
 
-#: hclient/gtkclient.py:1188
+#: hclient/gtkclient.py:1180
 msgid "Distribution used: "
 msgstr ""
 
-#: hclient/gtkclient.py:1202
+#: hclient/gtkclient.py:1194
 msgid ""
 "Choose the GNU/Linux distribution used for the test. Only distributions that "
 "are considered fully free can be used to test the hardware that will be "
 "submitted to h-node."
 msgstr ""
 
-#: hclient/gtkclient.py:1206
+#: hclient/gtkclient.py:1198
 msgid "Kernel libre version:"
 msgstr ""
 
-#: hclient/gtkclient.py:1217
+#: hclient/gtkclient.py:1209
 msgid "the kernel libre used for the test"
 msgstr ""
 
-#: hclient/gtkclient.py:1221
+#: hclient/gtkclient.py:1213
 msgid "Does it work?"
 msgstr ""
 
-#: hclient/gtkclient.py:1234
+#: hclient/gtkclient.py:1226
 msgid ""
 "How does it work with free software? You can also specify if the 3D "
 "acceleration works or not with the free driver."
 msgstr ""
 
-#: hclient/gtkclient.py:1236
+#: hclient/gtkclient.py:1228
 msgid ""
 "Choose the compatibility level with free software.\n"
 "\n"
@@ -275,7 +295,7 @@ msgid ""
 " - Class C (None): the printer does not work with free software"
 msgstr ""
 
-#: hclient/gtkclient.py:1238
+#: hclient/gtkclient.py:1230
 msgid ""
 "Choose the compatibility level with free software.\n"
 "\n"
@@ -286,15 +306,15 @@ msgid ""
 " - Class C (None): the scanner does not work with free software"
 msgstr ""
 
-#: hclient/gtkclient.py:1240
+#: hclient/gtkclient.py:1232
 msgid "Does it work with free software?"
 msgstr ""
 
-#: hclient/gtkclient.py:1244
+#: hclient/gtkclient.py:1236
 msgid "Does it adopt any technique to track users?"
 msgstr ""
 
-#: hclient/gtkclient.py:1255
+#: hclient/gtkclient.py:1247
 msgid ""
 "Some color laser printer models print yellow tracking dots on their output.\n"
 "\n"
@@ -311,30 +331,30 @@ msgid ""
 "have verified that your printer does not print yellow dots"
 msgstr ""
 
-#: hclient/gtkclient.py:1259
+#: hclient/gtkclient.py:1251
 msgid "Free driver used:"
 msgstr ""
 
-#: hclient/gtkclient.py:1270
+#: hclient/gtkclient.py:1262
 msgid "the free driver used"
 msgstr ""
 
-#: hclient/gtkclient.py:1274
+#: hclient/gtkclient.py:1266
 msgid "Description:"
 msgstr ""
 
-#: hclient/gtkclient.py:1302
+#: hclient/gtkclient.py:1294
 msgid "apply your local modifications: no change will be applied to the server"
 msgstr ""
 
-#: hclient/gtkclient.py:1307
+#: hclient/gtkclient.py:1299
 msgid "restore the entries"
 msgstr ""
 
-#: hclient/gtkclient.py:1309
+#: hclient/gtkclient.py:1301
 msgid "Submit"
 msgstr ""
 
-#: hclient/gtkclient.py:1312
+#: hclient/gtkclient.py:1304
 msgid "submit your modifications to the server"
 msgstr ""
