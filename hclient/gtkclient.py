@@ -29,8 +29,6 @@ import pkg_resources
 from hclient.hlibrary import Client
 from hclient import devices
 
-from hclient.l10n import l10n
-
 
 def get_img_path(name):
 	""""Return path to image resource file of specified name."""
@@ -445,7 +443,7 @@ class hclient:
 		
 		self.distroHelperWindow.show_all()
 
-	def openHelpWindow(self, widget, data = None):
+	def openHelpWindow(self, widget, data):
 		"""Open the window with the entry help."""
 		self.helpWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
 		self.helpWindow.set_title(_("help window"))
@@ -469,7 +467,12 @@ class hclient:
 		noticeText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
 
 		textbuffer = gtk.TextBuffer(table=None)
-		helpText = l10n.getEntryHelp(data,self.currentDevice.getType())
+		if isinstance(data, basestring):
+			helpText = data
+		elif self.currentDevice is not None:
+			helpText = data(self.currentDevice.getType())
+		else:
+			helpText = data(None)
 		textbuffer.set_text(helpText)
 		noticeText.set_buffer(textbuffer)
 
@@ -821,7 +824,7 @@ class hclient:
 		gtk.main_quit()
 		return False
 
-	def getHelpButton(self, data = None):
+	def getHelpButton(self, data):
 		"""Return an entry help button."""
 		img = gtk.Image()
 		img.set_from_stock(gtk.STOCK_DIALOG_QUESTION,gtk.ICON_SIZE_SMALL_TOOLBAR)
@@ -1052,7 +1055,7 @@ class hclient:
 		self.typeCombo.connect("changed", self.changeType)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton("type"), 2, 3, 0, 1)
+		self.rightTable.attach(self.getHelpButton(_("Choose the type of the device if it is wrong. You can change the type only if the device has not been inserted in the detabase yet.")), 2, 3, 0, 1)
 		
 		### model
 		#model name label
@@ -1067,7 +1070,7 @@ class hclient:
 		self.rightTable.attach(self.modelNameEntry, 1, 2, 1, 2)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton("model_name"), 2, 3, 1, 2)
+		self.rightTable.attach(self.getHelpButton(_("This is the model name obtained by the lspci command (for PCI devices) or lsusb command (for USB devices)")), 2, 3, 1, 2)
 
 		### other names
 		#other names label
@@ -1095,7 +1098,7 @@ class hclient:
 		self.rightTable.attach(s, 1, 2, 2, 3)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton("other_names"), 2, 3, 2, 3)
+		self.rightTable.attach(self.getHelpButton(_("This is the subsystem name. It is automatically retrieved by means of the lspci command.")), 2, 3, 2, 3)
 		
 		### vendorid:productid
 		#vendorid:productid label
@@ -1113,7 +1116,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.vendorIdProductIdEntry, 1, 2, 0, 1)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton("vendorid_productid"), 2, 3, 0, 1)
+		self.rightTableAdvances.attach(self.getHelpButton(_("the vendorid:productid code is used to identify the chipset of your device")), 2, 3, 0, 1)
 		
 		###subtype
 		#subtype label
@@ -1128,7 +1131,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.subtypeCombo, 1, 2, 1, 2)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton("subtype"), 2, 3, 1, 2)
+		self.rightTableAdvances.attach(self.getHelpButton(_("the type of printing process")), 2, 3, 1, 2)
 		
 		###year of commercialization
 		#year of commercialization label
@@ -1143,7 +1146,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.commYearCombo, 1, 2, 2, 3)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton("year"), 2, 3, 2, 3)
+		self.rightTableAdvances.attach(self.getHelpButton(_("choose the year of commercialization of your device")), 2, 3, 2, 3)
 		
 		###interface
 		#interface label
@@ -1162,7 +1165,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.interfaceCombo, 1, 2, 3, 4)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton("interface"), 2, 3, 3, 4)
+		self.rightTableAdvances.attach(self.getHelpButton(_("choose the interface used by your device")), 2, 3, 3, 4)
 		
 		### distribution
 		#distribution label
@@ -1180,7 +1183,7 @@ class hclient:
 		self.rightTable.attach(self.distributionEntry, 1, 2, 3, 4)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton("distribution"), 2, 3, 3, 4)
+		self.rightTable.attach(self.getHelpButton(_("Choose the GNU/Linux distribution used for the test. Only distributions that are considered fully free can be used to test the hardware that will be submitted to h-node.")), 2, 3, 3, 4)
 
 		### kernel
 		#kernel label
@@ -1195,7 +1198,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.kernelEntry, 1, 2, 4, 5)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton("kernel_libre"), 2, 3, 4, 5)
+		self.rightTableAdvances.attach(self.getHelpButton(_("the kernel libre used for the test")), 2, 3, 4, 5)
 		
 		###how it works
 		#how it works label
@@ -1210,8 +1213,16 @@ class hclient:
 		self.rightTable.attach(self.howItWorksCombo, 1, 2, 4, 5)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton("it_works"), 2, 3, 4, 5)
-		
+		def does_it_work_help(device_type):
+			if device_type == "videocard":
+				return _("How does it work with free software? You can also specify if the 3D acceleration works or not with the free driver.")
+			elif device_type == "printer":
+				return _("Choose the compatibility level with free software.\n\n There are three levels:\n - Class A (Full): all device functions and features are supported\n - Class B (Partial): printing supported but possibly at limited speed or print quality; scanning and/or faxing on some multifunction devices may not be supported\n - Class C (None): the printer does not work with free software")
+			elif device_type == "scanner":
+				return _("Choose the compatibility level with free software.\n\n There are three levels:\n - Class A (Full): all device functions and features are supported\n - Class B (Partial): scanning supported but possibly at limited speed or quality; some other features may not be supported\n - Class C (None): the scanner does not work with free software")
+			else:
+				return _("Does it work with free software?")
+		self.rightTable.attach(self.getHelpButton(does_it_work_help), 2, 3, 4, 5)
 		###it tracks users
 		#how it works label
 		self.howItTracksUsersLabel = gtk.Label(_("Does it adopt any technique to track users?"))
@@ -1225,7 +1236,7 @@ class hclient:
 		self.rightTable.attach(self.itTracksUsersCombo, 1, 2, 5, 6)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton("it_tracks_users"), 2, 3, 5, 6)
+		self.rightTable.attach(self.getHelpButton(_("Some color laser printer models print yellow tracking dots on their output.\n\nThis is a list in progress (maintained by EFF - https://www.eff.org/) of printer models that do or do not print yellow tracking dots on their output:\nhttps://www.eff.org/pages/list-printers-which-do-or-do-not-display-tracking-dots\n\nIn most cases, we are confident that the arrangement of dots is intentional and is intended to track users.\n\nPlease choose not-specified if your printer is not in the list or if you have verified that your printer does not print yellow dots")), 2, 3, 5, 6)
 		
 		### driver
 		#driver label
@@ -1240,7 +1251,7 @@ class hclient:
 		self.rightTableAdvances.attach(self.driverEntry, 1, 2, 5, 6)
 
 		##create the help icon widget
-		self.rightTableAdvances.attach(self.getHelpButton("driver"), 2, 3, 5, 6)
+		self.rightTableAdvances.attach(self.getHelpButton(_("the free driver used")), 2, 3, 5, 6)
 		
 		### description
 		#description label
