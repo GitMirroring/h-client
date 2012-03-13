@@ -35,7 +35,6 @@ class Device(object):
 	errors = []
 
 	def __init__(self, type_=Unknown):
-		self._post = {}
 		self._type = type_
 		self._vendor = ''
 		self._model = ''
@@ -57,21 +56,25 @@ class Device(object):
 		self._subProductId = ''
 		self._bus = ''
 
-	def setPost(self):
-		self._post['model'] = self._model
-		#self._post['other_names'] = self._otherNames.replace("\n","\r\n")
-		self._post['other_names'] = self.createOtherNamesEntry().replace("\n","\r\n")
-		self._post['kernel'] = self._kernel
-		self._post['distribution'] = self.createDistroEntry()
+	@property
+	def data(self):
+		"""A dictionary representation of the device."""
+		post = {}
+		post["model"] = self._model
+		post["other_names"] = self.createOtherNamesEntry().replace("\n",
+																   "\r\n")
+		post["kernel"] = self._kernel
+		post["distribution"] = self.createDistroEntry()
 		if self._year is not None:
-			self._post["comm_year"] = str(self._year)
+			post["comm_year"] = str(self._year)
 		else:
-			self._post["comm_year"] = "not-specified"
-		self._post['pci_id'] = self._vendorId + ':' + self._productId
-		self._post['interface'] = self._type.interfaces_post[self._interface]
-		self._post['description'] = self._description.replace("\n","\r\n")
-		self._post['driver'] = self._driver
-		self._post = self._type.post_data(self._post)
+			post["comm_year"] = "not-specified"
+		post["pci_id"] = self._vendorId + ":" + self._productId
+		post["interface"] = self._type.interfaces_post[self._interface]
+		post["description"] = self._description.replace("\n", "\r\n")
+		post["driver"] = self._driver
+		post.update(self._type.post_data(self))
+		return post
 
 	def createOtherNamesEntry(self):
 		"""Create the other_names entry."""
@@ -266,15 +269,19 @@ class Device(object):
 		self._otherNames = otherNames
 
 	def setDistributions(self,distributions):
-		self._distributions = distributions
+		self._distributions = list(distributions)
 
 	def setYear(self,year):
 		self._year = year
 
 	def setVendorId(self,vendorId):
+		if isinstance(vendorId, int):
+			vendorId = "%04x" % vendorId
 		self._vendorId = vendorId
 
 	def setProductId(self,productId):
+		if isinstance(productId, int):
+			productId = "%04x" % productId
 		self._productId = productId
 
 	def setDriver(self,driver):
@@ -285,21 +292,22 @@ class Device(object):
 
 	def setSubsystemVendor(self,subsystemVendor):
 		self._subsystemVendor = subsystemVendor
-		
+
 	def setSubsystemName(self,subsystemName):
 		self._subsystemName = subsystemName
 
 	def setSubVendorId(self,subVendorId):
+		if isinstance(subVendorId, int):
+			subVendorId = "%04x" % subVendorId
 		self._subVendorId = subVendorId
 
 	def setSubProductId(self,subProductId):
+		if isinstance(subProductId, int):
+			subProductId = "%04x" % subProductId
 		self._subProductId = subProductId
 
 	def getStatus(self):
 		return self._status
-
-	def getPost(self):
-		return self._post
 
 
 #: Dictionary mapping a device class to a subclass of `Device`.

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Copyright (C) 2011  Michał Masłowski  <mtjm@mtjm.eu>
+# Copyright (C) 2011, 2012  Michał Masłowski  <mtjm@mtjm.eu>
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -104,6 +104,62 @@ class DevicesTestCase(unittest.TestCase):
 		device = _make_devices()["p_10de:01df"][0]
 		self.assertEquals("",
 						  device.createOtherNamesEntry())
+
+
+class DataTestCase(unittest.TestCase):
+
+	"""Tests for serialization of `Device`."""
+
+	def test_wifi_serialization(self):
+		"""Test serialization of a wifi card"""
+		from hclient.devices import Device
+		from hclient.devicetypes import Wifi
+		# From http://www.h-node.org/wifi/view/en/8/Atheros-Communications-Inc--AR922X-Wireless-Network-Adapter/8/1
+		device = Device(Wifi)
+		device.setModel("Atheros Communications Inc. AR922X Wireless Network Adapter")
+		device.setYear(2008)
+		device.setDistributions(("trisquel_4_0",))
+		device.addDistribution("trisquel_4_5")
+		device.addOtherName("TP-LINK TL-WN851N")
+		device.addOtherName("TP-LINK TL-WN861N")
+		device.addOtherName("D-Link DWA-552 Xtreme N Desktop Adapter")
+		device.kernel = "2.6.32-24-generic"
+		device.how_it_works = device.type.how_it_works_post.index("yes")
+		device.setBus("PCI")
+		device.setVendor("Atheros")
+		device.setVendorId(0x168c)
+		device.setProductId(0x0029)
+		device.setSubsystemVendor("Atheros Communications Inc.")
+		device.setSubVendorId(0x168c)
+		device.setSubsystemName("Device")
+		device.setSubProductId(0x2091)
+		device.setDriver("ath9k")
+		device.setDescription("""[p]This is an Atheros AR9223 chipset, which uses the officially supported free ath9k Linux driver.[/p]
+
+[p]The [a]http://www.tp-link.com/en/products/prodetail.aspx?id=389|TP-LINK TL-WN851N[/a] is a PCI card.[/p]
+
+[p]The [a]http://www.tp-link.com/en/products/prodetail.aspx?id=717|TP-LINK TL-WN861N[/a] is a Mini-PCI card.[/p]
+
+[p]The [a]http://www.dlink.com/products/?pid=531|D-Link DWA-552 Xtreme N Desktop Adapter[/a] is a PCI card.[/p]
+
+[p]This chipset has been tested with IEEE 802.11g and 802.11n networks, unsecured and secured (WPA2-PSK).[/p]
+
+[code]$ lspci -nnkd 168c:0029
+06:02.0 Network controller [0280]: Atheros Communications Inc. AR922X Wireless Network Adapter [168c:0029] (rev 01)
+        Subsystem: Atheros Communications Inc. Device [168c:2091]
+        Kernel driver in use: ath9k
+        Kernel modules: ath9k[/code]""")
+		self.assertEquals(device.data, {
+				'kernel': '2.6.32-24-generic',
+				'wifi_works': 'yes',
+				'comm_year': '2008',
+				'driver': 'ath9k',
+				'other_names': '168c:2091\tAtheros Communications Inc.\tDevice\r\nTP-LINK TL-WN861N\r\nTP-LINK TL-WN851N\r\nD-Link DWA-552 Xtreme N Desktop Adapter',
+				'pci_id': '168c:0029',
+				'interface': 'not-specified',
+				'model': 'Atheros Communications Inc. AR922X Wireless Network Adapter',
+				'distribution': 'trisquel_4_0 , trisquel_4_5',
+				'description': '[p]This is an Atheros AR9223 chipset, which uses the officially supported free ath9k Linux driver.[/p]\r\n\r\n[p]The [a]http://www.tp-link.com/en/products/prodetail.aspx?id=389|TP-LINK TL-WN851N[/a] is a PCI card.[/p]\r\n\r\n[p]The [a]http://www.tp-link.com/en/products/prodetail.aspx?id=717|TP-LINK TL-WN861N[/a] is a Mini-PCI card.[/p]\r\n\r\n[p]The [a]http://www.dlink.com/products/?pid=531|D-Link DWA-552 Xtreme N Desktop Adapter[/a] is a PCI card.[/p]\r\n\r\n[p]This chipset has been tested with IEEE 802.11g and 802.11n networks, unsecured and secured (WPA2-PSK).[/p]\r\n\r\n[code]$ lspci -nnkd 168c:0029\r\n06:02.0 Network controller [0280]: Atheros Communications Inc. AR922X Wireless Network Adapter [168c:0029] (rev 01)\r\n        Subsystem: Atheros Communications Inc. Device [168c:2091]\r\n        Kernel driver in use: ath9k\r\n        Kernel modules: ath9k[/code]'})
 
 
 # Local Variables:
