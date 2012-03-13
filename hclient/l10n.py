@@ -24,7 +24,16 @@ import pkg_resources
 
 
 translation = gettext.translation("hclient", pkg_resources.\
-                                      resource_filename("hclient.mo", "."))
+								resource_filename("hclient.mo", "."),
+								fallback=True)
 
 
 _ = translation.gettext
+
+
+# Local Variables:
+# indent-tabs-mode: t
+# python-guess-indent: nil
+# python-indent: 4
+# tab-width: 4
+# End:
