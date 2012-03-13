@@ -366,8 +366,7 @@ class Client:
 	def submit(self,deviceCode = None):
 		for key,dev in self.devices.iteritems():
 			if key == deviceCode or deviceCode == None:
-				dev[0].setPost()
-				post = dev[0].getPost()
+				post = dev[0].data
 
 				#get the node controller
 				controller = dev[0].controller

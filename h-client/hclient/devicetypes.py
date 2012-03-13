@@ -86,15 +86,16 @@ class DeviceType(object):
 	def post_data(cls, device):
 		"""Return additional data to send when reporting a *device* of
 		this type."""
+		data = {}
 		if cls.how_it_works_post_name is not None:
-			device[cls.how_it_works_post_name] \
+			data[cls.how_it_works_post_name] \
 				= cls.how_it_works_post[device.how_it_works]
 		if cls.subtypes_post:
 			data["subtype"] = cls.subtypes_post[device._subtype]
 		if cls.tracks_users_post:
 			data["it_tracks_users"] \
 				= cls.tracks_users_post[device.it_tracks_users]
-		return device
+		return data
 
 
 class VideoCard(DeviceType):
