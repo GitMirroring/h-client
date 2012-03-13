@@ -70,10 +70,10 @@ def userDistribution():
 						return code
 	# Parabola GNU/Linux by default doesn't have useful
 	# /etc/*-release, so check if the system uses its package manager
-	# with its mirror.
+	# with a mirror with its name in URL.
 	try:
 		with open("/etc/pacman.d/mirrorlist") as mirrors:
-			if mirrors.read().find("repo.parabolagnulinux.org") != -1:
+			if mirrors.read().find("parabola") != -1:
 				return "parabola"
 	except IOError:
 		pass
