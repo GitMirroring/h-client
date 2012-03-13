@@ -197,6 +197,18 @@ class DataTestCase(unittest.TestCase):
 							   'pci_id', 'interface', 'model', 'distribution',
 							   'description')))
 
+	def test_printer(self):
+		"""Test serializing printer-specific fields"""
+		from hclient.devices import Device
+		from hclient.devicetypes import Printer
+		device = Device(Printer)
+		device.tracks_users = device.type.tracks_users_post.index("yes")
+		device.how_it_works = device.type.how_it_works_post.index("C-None")
+		device.subtype = device.type.subtypes_post.index("other")
+		self.assertEquals(device.data["it_tracks_users"], "yes")
+		self.assertEquals(device.data["compatibility"], "C-None")
+		self.assertEquals(device.data["subtype"], "other")
+
 # Local Variables:
 # indent-tabs-mode: t
 # python-guess-indent: nil
