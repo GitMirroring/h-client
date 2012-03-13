@@ -110,8 +110,8 @@ class DataTestCase(unittest.TestCase):
 
 	"""Tests for serialization of `Device`."""
 
-	def test_wifi_serialization(self):
-		"""Test serialization of a wifi card"""
+	def prepare_device(self):
+		"""Return a device for tests."""
 		from hclient.devices import Device
 		from hclient.devicetypes import Wifi
 		# From http://www.h-node.org/wifi/view/en/8/Atheros-Communications-Inc--AR922X-Wireless-Network-Adapter/8/1
@@ -149,18 +149,53 @@ class DataTestCase(unittest.TestCase):
         Subsystem: Atheros Communications Inc. Device [168c:2091]
         Kernel driver in use: ath9k
         Kernel modules: ath9k[/code]""")
-		self.assertEquals(device.data, {
-				'kernel': '2.6.32-24-generic',
-				'wifi_works': 'yes',
-				'comm_year': '2008',
-				'driver': 'ath9k',
-				'other_names': '168c:2091\tAtheros Communications Inc.\tDevice\r\nTP-LINK TL-WN861N\r\nTP-LINK TL-WN851N\r\nD-Link DWA-552 Xtreme N Desktop Adapter',
-				'pci_id': '168c:0029',
-				'interface': 'not-specified',
-				'model': 'Atheros Communications Inc. AR922X Wireless Network Adapter',
-				'distribution': 'trisquel_4_0 , trisquel_4_5',
-				'description': '[p]This is an Atheros AR9223 chipset, which uses the officially supported free ath9k Linux driver.[/p]\r\n\r\n[p]The [a]http://www.tp-link.com/en/products/prodetail.aspx?id=389|TP-LINK TL-WN851N[/a] is a PCI card.[/p]\r\n\r\n[p]The [a]http://www.tp-link.com/en/products/prodetail.aspx?id=717|TP-LINK TL-WN861N[/a] is a Mini-PCI card.[/p]\r\n\r\n[p]The [a]http://www.dlink.com/products/?pid=531|D-Link DWA-552 Xtreme N Desktop Adapter[/a] is a PCI card.[/p]\r\n\r\n[p]This chipset has been tested with IEEE 802.11g and 802.11n networks, unsecured and secured (WPA2-PSK).[/p]\r\n\r\n[code]$ lspci -nnkd 168c:0029\r\n06:02.0 Network controller [0280]: Atheros Communications Inc. AR922X Wireless Network Adapter [168c:0029] (rev 01)\r\n        Subsystem: Atheros Communications Inc. Device [168c:2091]\r\n        Kernel driver in use: ath9k\r\n        Kernel modules: ath9k[/code]'})
+		return device, {
+			'kernel': '2.6.32-24-generic',
+			'wifi_works': 'yes',
+			'comm_year': '2008',
+			'driver': 'ath9k',
+			'other_names': '168c:2091\tAtheros Communications Inc.\tDevice\r\nTP-LINK TL-WN861N\r\nTP-LINK TL-WN851N\r\nD-Link DWA-552 Xtreme N Desktop Adapter',
+			'pci_id': '168c:0029',
+			'interface': 'not-specified',
+			'model': 'Atheros Communications Inc. AR922X Wireless Network Adapter',
+			'distribution': 'trisquel_4_0 , trisquel_4_5',
+			'description': '[p]This is an Atheros AR9223 chipset, which uses the officially supported free ath9k Linux driver.[/p]\r\n\r\n[p]The [a]http://www.tp-link.com/en/products/prodetail.aspx?id=389|TP-LINK TL-WN851N[/a] is a PCI card.[/p]\r\n\r\n[p]The [a]http://www.tp-link.com/en/products/prodetail.aspx?id=717|TP-LINK TL-WN861N[/a] is a Mini-PCI card.[/p]\r\n\r\n[p]The [a]http://www.dlink.com/products/?pid=531|D-Link DWA-552 Xtreme N Desktop Adapter[/a] is a PCI card.[/p]\r\n\r\n[p]This chipset has been tested with IEEE 802.11g and 802.11n networks, unsecured and secured (WPA2-PSK).[/p]\r\n\r\n[code]$ lspci -nnkd 168c:0029\r\n06:02.0 Network controller [0280]: Atheros Communications Inc. AR922X Wireless Network Adapter [168c:0029] (rev 01)\r\n        Subsystem: Atheros Communications Inc. Device [168c:2091]\r\n        Kernel driver in use: ath9k\r\n        Kernel modules: ath9k[/code]'}
 
+	def test_wifi_serialization(self):
+		"""Test serialization of a wifi card"""
+		device, data = self.prepare_device()
+		self.assertEquals(device.data, data)
+
+	def test_no_year(self):
+		"""Test serialization of a device without a commercialization year"""
+		device, data = self.prepare_device()
+		device.setYear(None)
+		data["comm_year"] = "not-specified"
+		self.assertEquals(device.data, data)
+
+	def test_no_empty_othernames(self):
+		"""Test that empty other names are ignored"""
+		device, data = self.prepare_device()
+		device.addOtherName(" \t\f")
+		self.assertEquals(device.data, data)
+
+	def test_distro(self):
+		"""Test creative lists of distros"""
+		device, data = self.prepare_device()
+		device.setDistributions(("", "trisquel_4_0", "gnewsense_2_3",
+								 "parabola", "trisquel_4_0"))
+		self.assertEquals(device.data["distribution"],
+						  "gnewsense_2_3 , parabola , trisquel_4_0")
+
+	def test_unknown_device(self):
+		"""Test that unknown devices don't work"""
+		from hclient.devices import Device
+		from hclient.devicetypes import Unknown
+		device = Device(Unknown)
+		self.assertEquals(set(device.data.keys()),
+						  set(('kernel', 'comm_year','driver', 'other_names',
+							   'pci_id', 'interface', 'model', 'distribution',
+							   'description')))
 
 # Local Variables:
 # indent-tabs-mode: t

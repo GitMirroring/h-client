@@ -84,8 +84,9 @@ class Device(object):
 		
 		cleanNames = []
 		for name in self._otherNames:
+			name = name.strip()
 			if name:
-				cleanNames.append(name.strip())
+				cleanNames.append(name)
 
 		cleanNames = set(cleanNames)
 
@@ -95,22 +96,11 @@ class Device(object):
 		
 		
 	def createDistroEntry(self):
-		"""Create the distribution entry."""
-		cleanDistros = []
-		for distro in self._distributions:
-			cleanDistros.append(distro.lstrip().rstrip())
-
-		#remove duplicates
-		cleanDistros = list(set(cleanDistros))
-		#sort the elements
-		cleanDistros = sorted(cleanDistros)
-
-		dis = ' , '.join(cleanDistros)
-		#correct a strange python behaviour
-		if dis != '':
-			if dis[0] == ' , ':
-				dis = dis[3:]
-		return dis
+		"""Return the canonical representation of the set of distros tested."""
+		can_distros = set(distro.strip() for distro in self._distributions)
+		can_distros.discard("")
+		can_distros = sorted(can_distros)
+		return " , ".join(can_distros)
 
 	def addDistribution(self,distroName):
 		"""Add a distribution."""
