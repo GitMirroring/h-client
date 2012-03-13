@@ -42,15 +42,15 @@ class Device(object):
 		self._otherNames = []
 		self._kernel = ''
 		self._distributions = [userDistribution()]
-		self._interface = 'not-specified'
-		self._year = 'not-specified'
+		self._interface = 0
+		self._year = None
 		self._vendorId = ''
 		self._productId = ''
 		self._howItWorks = type_.default_how_it_works
 		self._driver = ''
 		self._description = ''
 		self._subtype = 0
-		self._it_tracks_users = 'not-specified'
+		self._it_tracks_users = 0
 		self._subsystemVendor = ''
 		self._subsystemName = ''
 		self._subVendorId = ''
@@ -63,9 +63,12 @@ class Device(object):
 		self._post['other_names'] = self.createOtherNamesEntry().replace("\n","\r\n")
 		self._post['kernel'] = self._kernel
 		self._post['distribution'] = self.createDistroEntry()
-		self._post['comm_year'] = self._year
+		if self._year is not None:
+			self._post["comm_year"] = str(self._year)
+		else:
+			self._post["comm_year"] = "not-specified"
 		self._post['pci_id'] = self._vendorId + ':' + self._productId
-		self._post['interface'] = self._interface
+		self._post['interface'] = self._type.interfaces_post[self._interface]
 		self._post['description'] = self._description.replace("\n","\r\n")
 		self._post['driver'] = self._driver
 		self._post = self._type.post_data(self._post)
@@ -147,8 +150,17 @@ class Device(object):
 			raise ValueError("subtype must be in type's range")
 		self._subtype = index
 
-	def getItTracksUsers(self):
+	@property
+	def tracks_users(self):
+		"""Index of type's "tracks users" tuple."""
 		return self._it_tracks_users
+
+	@tracks_users.setter
+	def tracks_users(self, index):
+		"""Set tracks users."""
+		if not (0 <= index < len(self.type.tracks_users_post)):
+			raise ValueError("tracks users must be in type's range")
+		self._it_tracks_users = index
 
 	@property
 	def type(self):
@@ -243,9 +255,6 @@ class Device(object):
 
 	def setBus(self,bus):
 		self._bus = bus
-
-	def setItTracksUsers(self,it_tracks_users):
-		self._it_tracks_users = it_tracks_users
 
 	def setVendor(self,vendor):
 		self._vendor = vendor

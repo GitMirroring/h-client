@@ -59,6 +59,8 @@ class DeviceType(object):
 	subtypes_post = ()
 	#: Tuple of options for the "it tracks users" field.
 	tracks_users = ()
+	#: Protocol names for "it tracks users".
+	tracks_users_post = ()
 	#: Tuple of years of commercialization.
 	years = tuple([None] + range(2012, 1991, -1))
 	#: Tuple of interface types.
@@ -89,6 +91,9 @@ class DeviceType(object):
 				= cls.how_it_works_post[device.how_it_works]
 		if cls.subtypes_post:
 			data["subtype"] = cls.subtypes_post[device._subtype]
+		if cls.tracks_users_post:
+			data["it_tracks_users"] \
+				= cls.tracks_users_post[device.it_tracks_users]
 		return device
 
 
@@ -123,13 +128,6 @@ class Wifi(DeviceType):
 	controller = "wifi"
 	icon = "wifi.png"
 
-	@classmethod
-	def post_data(cls, device):
-		"""Add additional data for this device type."""
-		data = super(Wifi, self).post_data(device)
-		data["wifi_works"] = device.how_it_works
-		return data
-
 
 class SoundCard(DeviceType):
 
@@ -145,13 +143,6 @@ class SoundCard(DeviceType):
 	controller = "soundcards"
 	icon = "soundcard.png"
 
-	@classmethod
-	def post_data(self, device):
-		"""Add additional data for this device type."""
-		data = super(SoundCard, self).post_data(device)
-		data["sound_card_works"] = device.how_it_works
-		return data
-
 
 class Printer(DeviceType):
 
@@ -166,18 +157,12 @@ class Printer(DeviceType):
 	default_how_it_works = 2
 	subtypes = (_("not specified"), _("laser"), _("inkjet"), _("other"))
 	subtypes_post = ("not-specified", "laser", "inkjet", "other")
-	tracks_users = ("not-specified", "no", "yes")
+	tracks_users = (_("not specified"), _("no"), _("yes"))
+	tracks_users_post = ("not-specified", "no", "yes")
 	classes = (0x070100, 0x070101, 0x070102, 0x070103, 0x0701ff)
 	type_name = "printer"
 	controller = "printers"
 	icon = "printer.png"
-
-	@classmethod
-	def post_data(cls, device):
-		"""Add additional data for this device type."""
-		data = super(Printer).post_data(device)
-		data["it_tracks_users"] = device._it_tracks_users
-		return data
 
 
 class Scanner(DeviceType):
