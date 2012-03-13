@@ -354,7 +354,7 @@ class Client:
 				dev[0].setDriver("")
 
 			dev[0].setModel(model_name)
-			dev[0].setInterface(interface)
+			dev[0].interface = dev[0].type.interfaces_post.index(interface)
 			dev[0].setDistributions([])
 			dev[0].addDistributions(distribution)
 			dev[0].how_it_works = dev[0].type.how_it_works_post.index(works)
