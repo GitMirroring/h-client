@@ -360,7 +360,7 @@ class hclient:
 		"""Open the dialog with the software info."""
 		about = gtk.AboutDialog()
 		about.set_program_name("h-node client")
-		#about.set_version("")
+		about.set_version(pkg_resources.get_distribution("hclient").version)
 		about.set_copyright("(c) Antonio Gallo")
 		about.set_comments(_("simple client for h-node.org, licensed under the GPLv3"))
 		about.set_website("http://www.h-node.org/")
