@@ -68,7 +68,7 @@ class hclient:
 		self.currentDevice.setOtherNames([])
 		self.currentDevice.addOtherNames(otherNamesBuffer.get_text(startiter, enditer))
 
-		self.currentDevice.setSubtype(self.getActive(self.subtypeCombo))
+		self.currentDevice.subtype = self.subtypeCombo.get_active()
 
 		self.currentDevice.setItTracksUsers(self.getActive(self.itTracksUsersCombo))
 
@@ -220,13 +220,7 @@ class hclient:
 		device_type = self.currentDevice.type
 		for subtype in device_type.subtypes:
 			self.subtypeCombo.append_text(subtype)
-
-		if self.currentDevice.getSubtype() in device_type.subtypes:
-			index = device_type.subtypes.index(self.currentDevice.getSubtype())
-		else:
-			index = 0
-
-		self.subtypeCombo.set_active(index)
+		self.subtypeCombo.set_active(self.currentDevice.subtype)
 
 	def setItTracksUsersEntry(self):
 		"""Set the itTracksUsers entry of a printer."""

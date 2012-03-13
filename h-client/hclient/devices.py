@@ -49,7 +49,7 @@ class Device(object):
 		self._howItWorks = type_.default_how_it_works
 		self._driver = ''
 		self._description = ''
-		self._subtype = 'not-specified'
+		self._subtype = 0
 		self._it_tracks_users = 'not-specified'
 		self._subsystemVendor = ''
 		self._subsystemName = ''
@@ -135,8 +135,17 @@ class Device(object):
 	def getBus(self):
 		return self._bus
 
-	def getSubtype(self):
+	@property
+	def subtype(self):
+		"""Index in the subtypes tuple of this device type."""
 		return self._subtype
+
+	@subtype.setter
+	def subtype(self, index):
+		"""Set the subtype."""
+		if not (0 <= index < len(self.type.subtypes_post)):
+			raise ValueError("subtype must be in type's range")
+		self._subtype = index
 
 	def getItTracksUsers(self):
 		return self._it_tracks_users
@@ -264,9 +273,6 @@ class Device(object):
 
 	def setDescription(self,description):
 		self._description = description
-
-	def setSubtype(self,subtype):
-		self._subtype = subtype
 
 	def setSubsystemVendor(self,subsystemVendor):
 		self._subsystemVendor = subsystemVendor
