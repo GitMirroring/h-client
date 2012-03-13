@@ -55,6 +55,8 @@ class DeviceType(object):
 	how_it_works_post_name = None
 	#: Tuple of device subtypes.
 	subtypes = ()
+	#: Protocol names for subtypes.
+	subtypes_post = ()
 	#: Tuple of options for the "it tracks users" field.
 	tracks_users = ()
 	#: Tuple of years of commercialization.
@@ -82,9 +84,11 @@ class DeviceType(object):
 	def post_data(cls, device):
 		"""Return additional data to send when reporting a *device* of
 		this type."""
-		if cls.how_it_works_post_name():
+		if cls.how_it_works_post_name is not None:
 			device[cls.how_it_works_post_name] \
 				= cls.how_it_works_post[device.how_it_works]
+		if cls.subtypes_post:
+			data["subtype"] = cls.subtypes_post[device._subtype]
 		return device
 
 
@@ -160,7 +164,8 @@ class Printer(DeviceType):
 	how_it_works = ("A-Full", "B-Partial", "C-None")
 	how_it_works_post_name = "compatibility"
 	default_how_it_works = 2
-	subtypes = ("not-specified", "laser", "inkjet", "other")
+	subtypes = (_("not specified"), _("laser"), _("inkjet"), _("other"))
+	subtypes_post = ("not-specified", "laser", "inkjet", "other")
 	tracks_users = ("not-specified", "no", "yes")
 	classes = (0x070100, 0x070101, 0x070102, 0x070103, 0x0701ff)
 	type_name = "printer"
@@ -171,7 +176,6 @@ class Printer(DeviceType):
 	def post_data(cls, device):
 		"""Add additional data for this device type."""
 		data = super(Printer).post_data(device)
-		data["subtype"] = device._subtype
 		data["it_tracks_users"] = device._it_tracks_users
 		return data
 
