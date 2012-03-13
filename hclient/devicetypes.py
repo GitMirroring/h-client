@@ -94,7 +94,7 @@ class DeviceType(object):
 			data["subtype"] = cls.subtypes_post[device._subtype]
 		if cls.tracks_users_post:
 			data["it_tracks_users"] \
-				= cls.tracks_users_post[device.it_tracks_users]
+				= cls.tracks_users_post[device.tracks_users]
 		return data
 
 
@@ -153,7 +153,8 @@ class Printer(DeviceType):
 				_("FireWire"), _("SCSI"), _("Ethernet"))
 	interfaces_post = ("not-specified", "USB", "Serial", "Parallel", "Firewire",
 					"SCSI", "Ethernet")
-	how_it_works = ("A-Full", "B-Partial", "C-None")
+	how_it_works = (_("A-Full"), _("B-Partial"), _("C-None"))
+	how_it_works_post = ("A-Full", "B-Partial", "C-None")
 	how_it_works_post_name = "compatibility"
 	default_how_it_works = 2
 	subtypes = (_("not specified"), _("laser"), _("inkjet"), _("other"))
@@ -174,7 +175,8 @@ class Scanner(DeviceType):
 				_("FireWire"), _("SCSI"), _("Ethernet"))
 	interfaces_post = ("not-specified", "USB", "Serial", "Parallel", "Firewire",
 					"SCSI", "Ethernet")
-	how_it_works = ("A-Full", "B-Partial", "C-None")
+	how_it_works = (_("A-Full"), _("B-Partial"), _("C-None"))
+	how_it_works_post = ("A-Full", "B-Partial", "C-None")
 	how_it_works_post_name = "compatibility"
 	default_how_it_works = 2
 	classes = (0x060101,)
