@@ -239,7 +239,7 @@ def createDevices(pci_devices=None, usb_devices=None):
 		dev = Device(dev_type)
 		dev.setBus("USB")
 		dev.setVendorId(device["vendorId"])
-		dev.setInterface("USB")
+		dev.interface = dev_type.interfaces.index("USB")
 		dev.setProductId(device["productId"])
 		dev.setModel(device["productName"])
 		dev.kernel = KERNEL_VERSION

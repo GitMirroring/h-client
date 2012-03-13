@@ -181,8 +181,17 @@ class Device(object):
 	def getDistributions(self):
 		return self._distributions
 
-	def getInterface(self):
+	@property
+	def interface(self):
+		"""Index in interface tuple of the device type."""
 		return self._interface
+
+	@interface.setter
+	def interface(self, index):
+		"""Set interface."""
+		if not (0 <= index < len(self.type.interfaces)):
+			raise ValueError("interface must be in type's range")
+		self._interface = index
 
 	def getYear(self):
 		return self._year
@@ -240,9 +249,6 @@ class Device(object):
 
 	def setDistributions(self,distributions):
 		self._distributions = distributions
-
-	def setInterface(self,interface):
-		self._interface = interface
 
 	def setYear(self,year):
 		self._year = year

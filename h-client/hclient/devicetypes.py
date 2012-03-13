@@ -27,11 +27,17 @@ They are used as singletons, don't instantiate them.
 from hclient.l10n import _
 
 
-DEFAULT_INTERFACES = ("not-specified", "USB", "PCI", "PCI-E", "mini-PCI",
-					"mini-PCI-E", "ExpressCard", "PC-Card")
-MOST_INTERFACES = ("not-specified", "USB", "PCI", "PCI-E", "mini-PCI",
-				"mini-PCI-E", "ExpressCard", "PC-Card", "Firewire",
-				"Parallel", "Serial")
+DEFAULT_INTERFACES = (_("not specified"), _("USB"), _("PCI"), _("PCI-E"),
+					_("mini-PCI"), _("mini-PCI-E"), _("ExpressCard"),
+					_("PC-Card"))
+DEFAULT_INTERFACES_POST = ("not-specified", "USB", "PCI", "PCI-E", "mini-PCI",
+						"mini-PCI-E", "ExpressCard", "PC-Card")
+MOST_INTERFACES = (_("not specified"), _("USB"), _("PCI"), _("PCI-E"),
+				_("mini-PCI"), _("mini-PCI-E"), _("ExpressCard"), _("PC-Card"),
+				_("FireWire"), _("Parallel"), _("Serial"))
+MOST_INTERFACES_POST = ("not-specified", "USB", "PCI", "PCI-E", "mini-PCI",
+						"mini-PCI-E", "ExpressCard", "PC-Card", "Firewire",
+						"Parallel", "Serial")
 
 
 class DeviceType(object):
@@ -55,6 +61,8 @@ class DeviceType(object):
 	years = tuple([None] + range(2012, 1991, -1))
 	#: Tuple of interface types.
 	interfaces = ()
+	#: Tuple of protocol names for interface types.
+	interfaces_post = ()
 	#: A sequence of device classes used for this type of devices.
 	classes = ()
 	# TODO: document what the "type name" is, since it's not the class
@@ -84,7 +92,10 @@ class VideoCard(DeviceType):
 
 	"""Video card."""
 
-	interfaces = ("not-specified", "PCI", "AGP", "PCI-E", "ISA", "MCA", "VLB")
+	interfaces = (_("not specified"), _("PCI"), _("AGP"), _("PCI-E"), _("ISA"),
+				_("MCA"), _("VLB"))
+	interfaces_post = ("not-specified", "PCI", "AGP", "PCI-E", "ISA", "MCA",
+					"VLB")
 	how_it_works = (_("works with 3D"), _("works without 3D"),
 					_("does not work"))
 	how_it_works_post = ("works_with_3D", "works_without_3D", "does_not_work")
@@ -101,6 +112,7 @@ class Wifi(DeviceType):
 	"""Wi-fi card."""
 
 	interfaces = DEFAULT_INTERFACES
+	interfaces_post = DEFAULT_INTERFACES_POST
 	how_it_works_post_name = "wifi_works"
 	classes = (0x0280,)
 	type_name = "wifi"
@@ -119,8 +131,10 @@ class SoundCard(DeviceType):
 
 	"""Sound card."""
 
-	interfaces = ("not-specified", "PCI", "ISA", "USB", "Firewire",
-				"Parallel", "PCI-E", "PCMCIA")
+	interfaces = (_("not specified"), _("PCI"), _("ISA"), _("USB"),
+				_("FireWire"), _("Parallel"), _("PCI-E"), _("PCMCIA"))
+	interfaces_post = ("not-specified", "PCI", "ISA", "USB", "Firewire",
+					"Parallel", "PCI-E", "PCMCIA")
 	how_it_works_post_name = "sound_card_works"
 	classes = (0x0403,)
 	type_name = "soundcard"
@@ -139,8 +153,10 @@ class Printer(DeviceType):
 
 	"""Printer."""
 
-	interfaces = ("not-specified", "USB", "Serial", "Parallel", "Firewire",
-				"SCSI", "Ethernet")
+	interfaces = (_("not specified"), _("USB"), _("Serial"), _("Parallel"),
+				_("FireWire"), _("SCSI"), _("Ethernet"))
+	interfaces_post = ("not-specified", "USB", "Serial", "Parallel", "Firewire",
+					"SCSI", "Ethernet")
 	how_it_works = ("A-Full", "B-Partial", "C-None")
 	how_it_works_post_name = "compatibility"
 	default_how_it_works = 2
@@ -164,8 +180,10 @@ class Scanner(DeviceType):
 
 	"""Scanner."""
 
-	interfaces = ("not-specified", "USB", "Serial", "Parallel", "Firewire",
-				"SCSI", "Ethernet")
+	interfaces = (_("not specified"), _("USB"), _("Serial"), _("Parallel"),
+				_("FireWire"), _("SCSI"), _("Ethernet"))
+	interfaces_post = ("not-specified", "USB", "Serial", "Parallel", "Firewire",
+					"SCSI", "Ethernet")
 	how_it_works = ("A-Full", "B-Partial", "C-None")
 	how_it_works_post_name = "compatibility"
 	default_how_it_works = 2
@@ -180,6 +198,7 @@ class ThreeGCard(DeviceType):
 	"""3G Card."""
 
 	interfaces = DEFAULT_INTERFACES
+	interfaces_post = DEFAULT_INTERFACES_POST
 	how_it_works_post_name = "wifi_works"
 	classes = (0x020205,)
 	type_name = "3G-card"
@@ -191,8 +210,10 @@ class Webcam(DeviceType):
 
 	"""Web cam."""
 
-	interfaces = ("not-specified", "USB", "Firewire", "Parallel", "Wifi",
-				"Serial")
+	interfaces = (_("not specified"), _("USB"), _("FireWire"), _("Parallel"),
+				_("Wifi"), _("Serial"))
+	interfaces_post = ("not-specified", "USB", "Firewire", "Parallel", "Wifi",
+					"Serial")
 	how_it_works_post_name = "webcam_works"
 	classes = (0x0e0100, 0xff0100)
 	type_name = "webcam"
@@ -205,6 +226,7 @@ class Bluetooth(DeviceType):
 	"""Bluetooth."""
 
 	interfaces = DEFAULT_INTERFACES
+	interfaces_post = DEFAULT_INTERFACES_POST
 	how_it_works_post_name = "bluetooth_works"
 	classes = (0xe00101,)
 	type_name = "bluetooth"
@@ -217,6 +239,7 @@ class AcquisitionCard(DeviceType):
 	"""Acquisition card."""
 
 	interfaces = MOST_INTERFACES
+	interfaces_post = MOST_INTERFACES_POST
 	how_it_works_post_name = "compatibility"
 	classes = (0x0400, 0x0401, 0x0480)
 	type_name = "acquisition-card"
@@ -229,6 +252,7 @@ class FingerprintReader(DeviceType):
 	"""Fingerprint reader."""
 
 	interfaces = MOST_INTERFACES
+	interfaces_post = MOST_INTERFACES_POST
 	how_it_works_post_name = "fingerprint_works"
 	classes = (0x0d0000,)
 	type_name = "fingerprint-reader"
@@ -241,6 +265,7 @@ class EthernetCard(DeviceType):
 	"""Ethernet card."""
 
 	interfaces = MOST_INTERFACES
+	interfaces_post = MOST_INTERFACES_POST
 	how_it_works_post_name = "ethernet_card_works"
 	classes = (0x0200,)
 	type_name = "ethernet-card"
@@ -253,6 +278,7 @@ class SDCardReader(DeviceType):
 	"""SD card reader."""
 
 	interfaces = MOST_INTERFACES
+	interfaces_post = MOST_INTERFACES_POST
 	how_it_works_post_name = "sd_card_works"
 	classes = (0x0805,)
 	type_name = "sd-card-reader"
@@ -262,7 +288,8 @@ class SDCardReader(DeviceType):
 
 class Unknown(DeviceType):
 
-	interfaces = ("not-specified", "USB")
+	interfaces = (_("not specified"), _("USB"))
+	interfaces_post = ("not-specified", "USB")
 	classes = (0xffffff),
 	type_name = "unknown"
 	controller = "unknown"

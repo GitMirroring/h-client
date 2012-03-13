@@ -78,7 +78,7 @@ class hclient:
 		except ValueError:
 			self.currentDevice.setYear(None)
 
-		self.currentDevice.setInterface(self.getActive(self.interfaceCombo))
+		self.currentDevice.interface = self.interfaceCombo.get_active()
 
 		self.currentDevice.setDistributions([])
 		self.currentDevice.addDistributions(self.distributionEntry.get_text())
@@ -270,13 +270,7 @@ class hclient:
 		device_type = self.currentDevice.type
 		for interface in device_type.interfaces:
 			self.interfaceCombo.append_text(interface)
-
-		if self.currentDevice.getInterface() in device_type.interfaces:
-			index = device_type.interfaces.index(self.currentDevice.getInterface())
-		else:
-			index = 0
-
-		self.interfaceCombo.set_active(index)
+		self.interfaceCombo.set_active(self.currentDevice.interface)
 
 	def setDistributionEntry(self):
 		"""Set the distribution entry."""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2012-03-12 22:57+0100\n"
+"POT-Creation-Date: 2012-03-13 11:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,24 +17,114 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: hclient/devicetypes.py:42
+#: hclient/devicetypes.py:30 hclient/devicetypes.py:35
+#: hclient/devicetypes.py:95 hclient/devicetypes.py:134
+#: hclient/devicetypes.py:156 hclient/devicetypes.py:183
+#: hclient/devicetypes.py:213 hclient/devicetypes.py:291
+#: hclient/gtkclient.py:253
+msgid "not specified"
+msgstr ""
+
+#: hclient/devicetypes.py:30 hclient/devicetypes.py:35
+#: hclient/devicetypes.py:134 hclient/devicetypes.py:156
+#: hclient/devicetypes.py:183 hclient/devicetypes.py:213
+#: hclient/devicetypes.py:291
+msgid "USB"
+msgstr ""
+
+#: hclient/devicetypes.py:30 hclient/devicetypes.py:35
+#: hclient/devicetypes.py:95 hclient/devicetypes.py:134
+msgid "PCI"
+msgstr ""
+
+#: hclient/devicetypes.py:30 hclient/devicetypes.py:35
+#: hclient/devicetypes.py:95 hclient/devicetypes.py:135
+msgid "PCI-E"
+msgstr ""
+
+#: hclient/devicetypes.py:31 hclient/devicetypes.py:36
+msgid "mini-PCI"
+msgstr ""
+
+#: hclient/devicetypes.py:31 hclient/devicetypes.py:36
+msgid "mini-PCI-E"
+msgstr ""
+
+#: hclient/devicetypes.py:31 hclient/devicetypes.py:36
+msgid "ExpressCard"
+msgstr ""
+
+#: hclient/devicetypes.py:32 hclient/devicetypes.py:36
+msgid "PC-Card"
+msgstr ""
+
+#: hclient/devicetypes.py:37 hclient/devicetypes.py:135
+#: hclient/devicetypes.py:157 hclient/devicetypes.py:184
+#: hclient/devicetypes.py:213
+msgid "FireWire"
+msgstr ""
+
+#: hclient/devicetypes.py:37 hclient/devicetypes.py:135
+#: hclient/devicetypes.py:156 hclient/devicetypes.py:183
+#: hclient/devicetypes.py:213
+msgid "Parallel"
+msgstr ""
+
+#: hclient/devicetypes.py:37 hclient/devicetypes.py:156
+#: hclient/devicetypes.py:183 hclient/devicetypes.py:214
+msgid "Serial"
+msgstr ""
+
+#: hclient/devicetypes.py:48
 msgid "yes"
 msgstr ""
 
-#: hclient/devicetypes.py:42
+#: hclient/devicetypes.py:48
 msgid "no"
 msgstr ""
 
-#: hclient/devicetypes.py:88
+#: hclient/devicetypes.py:95
+msgid "AGP"
+msgstr ""
+
+#: hclient/devicetypes.py:95 hclient/devicetypes.py:134
+msgid "ISA"
+msgstr ""
+
+#: hclient/devicetypes.py:96
+msgid "MCA"
+msgstr ""
+
+#: hclient/devicetypes.py:96
+msgid "VLB"
+msgstr ""
+
+#: hclient/devicetypes.py:99
 msgid "works with 3D"
 msgstr ""
 
-#: hclient/devicetypes.py:88
+#: hclient/devicetypes.py:99
 msgid "works without 3D"
 msgstr ""
 
-#: hclient/devicetypes.py:89
+#: hclient/devicetypes.py:100
 msgid "does not work"
+msgstr ""
+
+#: hclient/devicetypes.py:135
+msgid "PCMCIA"
+msgstr ""
+
+#: hclient/devicetypes.py:157 hclient/devicetypes.py:184
+msgid "SCSI"
+msgstr ""
+
+#: hclient/devicetypes.py:157 hclient/devicetypes.py:184
+msgid "Ethernet"
+msgstr ""
+
+#: hclient/devicetypes.py:214
+msgid "Wifi"
 msgstr ""
 
 #: hclient/gtkclient.py:150
@@ -47,10 +137,6 @@ msgstr ""
 msgid ""
 "this device is already present in the server database,\n"
 " would you like to <b>update</b> it?"
-msgstr ""
-
-#: hclient/gtkclient.py:253
-msgid "not specified"
 msgstr ""
 
 #: hclient/gtkclient.py:383
