@@ -70,7 +70,7 @@ class hclient:
 
 		self.currentDevice.subtype = self.subtypeCombo.get_active()
 
-		self.currentDevice.setItTracksUsers(self.getActive(self.itTracksUsersCombo))
+		self.currentDevice.tracks_users = self.itTracksUsersCombo.get_active()
 
 		year = self.getActive(self.commYearCombo)
 		try:
@@ -228,13 +228,7 @@ class hclient:
 		device_type = self.currentDevice.type
 		for option in device_type.tracks_users:
 			self.itTracksUsersCombo.append_text(option)
-
-		if self.currentDevice.getItTracksUsers() in device_type.tracks_users:
-			index = device_type.tracks_users.index(self.currentDevice.getItTracksUsers())
-		else:
-			index = 0
-
-		self.itTracksUsersCombo.set_active(index)
+		self.itTracksUsersCombo.set_active(self.currentDevice.tracks_users)
 
 	def setCommYearEntry(self):
 		"""Set the year of commercialization."""
