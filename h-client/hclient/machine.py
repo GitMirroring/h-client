@@ -41,6 +41,7 @@ DISTRO_CODENAMES = {
 	"slaine": "trisquel_4_5",
 	"spartakus": "blag_140000",
 	"dagda": "trisquel_5_0",
+	"brigantia": "trisquel_5_5",
 	}
 
 
