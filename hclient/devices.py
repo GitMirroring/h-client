@@ -139,6 +139,8 @@ class Device(object):
 	@subtype.setter
 	def subtype(self, index):
 		"""Set the subtype."""
+		if not self.type.subtypes_post:
+			return  # ignore setting it if there are no options
 		if not (0 <= index < len(self.type.subtypes_post)):
 			raise ValueError("subtype must be in type's range")
 		self._subtype = index
@@ -151,6 +153,8 @@ class Device(object):
 	@tracks_users.setter
 	def tracks_users(self, index):
 		"""Set tracks users."""
+		if not self.type.tracks_users_post:
+			return  # ignore setting it if there are no options
 		if not (0 <= index < len(self.type.tracks_users_post)):
 			raise ValueError("tracks users must be in type's range")
 		self._it_tracks_users = index
