@@ -144,7 +144,7 @@ class Client:
 		default is `HTTPClient`.
 		"""
 
-		self.request = request_class(url)
+		self._request = request_class(url)
 
 		#: An `OrderedDict` of distros which the server allows to be
 		#: listed as tested with the device.
@@ -186,17 +186,17 @@ class Client:
 	@property
 	def node(self):
 		"""Domain of the h-source server used, followed by a slash."""
-		return self.request.domain
+		return self._request.domain
 
 	@node.setter
 	def node(self, domain):
 		"""Change server."""
-		self.request.domain = domain
+		self._request.domain = domain
 
 	def login(self, username, password):
 		"""Log in."""
 		post = {'username': username, 'password': password}
-		result, content = self.request.perform('users/login/en', post)
+		result, content = self._request.perform('users/login/en', post)
 		if result:
 			if self.isLogged():
 				return True
@@ -209,7 +209,7 @@ class Client:
 
 	def logout(self):
 		"""Log out."""
-		result, content = self.request.perform('users/logout/en')
+		result, content = self._request.perform('users/logout/en')
 
 		if result:
 			return True
@@ -219,7 +219,7 @@ class Client:
 
 	def getUserInfo(self):
 		"""Return info about the user logged."""
-		result, content = self.request.perform('client/userinfo/en')
+		result, content = self._request.perform('client/userinfo/en')
 
 		if result:
 			try:
@@ -255,7 +255,7 @@ class Client:
 
 	def getLicenseNotice(self):
 		"""Return the license info."""
-		result, content = self.request.perform("client/licenseinfo/en");
+		result, content = self._request.perform("client/licenseinfo/en");
 		if result:
 			try:
 				xmldoc = minidom.parseString(content)
@@ -286,7 +286,7 @@ class Client:
 
 	def sync(self):
 		"""Synchronize with the XML database."""
-		result, content = self.request.perform('download/all/en')
+		result, content = self._request.perform('download/all/en')
 		if not result:
 			self.errors.append("unable to connect to server")
 			return False
@@ -389,7 +389,7 @@ class Client:
 					post['insertAction'] = 'insert'
 					url = controller + '/insert/en/' + token
 
-				result, content = self.request.perform(url.encode('utf-8'), post)
+				result, content = self._request.perform(url.encode('utf-8'), post)
 
 				try:
 					#parse the response
