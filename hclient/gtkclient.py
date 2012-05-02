@@ -34,7 +34,7 @@ def get_img_path(name):
 	return pkg_resources.resource_filename("hclient.img", name)
 
 
-class hclient:
+class hclient(object):
 
 	#: The device shown in the right window.
 	currentDevice = None

@@ -132,7 +132,7 @@ def get_devices_from_xml(content):
 	return xml_devices
 
 
-class Client:
+class Client(object):
 
 	_status = True
 	errors = []
