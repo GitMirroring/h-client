@@ -1045,7 +1045,7 @@ class hclient(object):
 		self.typeCombo.connect("changed", self.changeType)
 
 		##create the help icon widget
-		self.rightTable.attach(self.getHelpButton(_("Choose the type of the device if it is wrong. You can change the type only if the device has not been inserted in the detabase yet.")), 2, 3, 0, 1)
+		self.rightTable.attach(self.getHelpButton(_("Choose the type of the device if it is wrong. You can change the type only if the device has not been inserted in the database yet.")), 2, 3, 0, 1)
 		
 		### model
 		#model name label
