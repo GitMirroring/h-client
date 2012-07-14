@@ -3,4 +3,6 @@ Antonio Gallo
 
 Michał Masłowski:
 	source code contributor
-	
+
+DNS:
+	German translator
