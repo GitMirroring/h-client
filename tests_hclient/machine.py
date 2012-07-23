@@ -37,6 +37,26 @@ class KernelVersionTestCase(unittest.TestCase):
 						or KERNEL_VERSION.startswith("3."))
 
 
+#: ``/etc/os-release`` from Parabola.
+_PARABOLA_OS_RELEASE ="""NAME="Parabola"
+ID=parabola
+ID_LIKE=arch
+PRETTY_NAME="Parabola GNU/Linux-libre"
+ANSI_COLOR="1;35"
+HOME_URL="https://parabolagnulinux.org/"
+BUG_REPORT_URL="https://labs.parabola.nu/"
+
+"""
+#: The same parsed into a dictionary.
+_PARABOLA_DATA = {'ANSI_COLOR': '1;35',
+				  'BUG_REPORT_URL': 'https://labs.parabola.nu/',
+				  'HOME_URL': 'https://parabolagnulinux.org/',
+				  'ID': 'parabola',
+				  'ID_LIKE': 'arch',
+				  'NAME': 'Parabola',
+				  'PRETTY_NAME': 'Parabola GNU/Linux-libre'}
+
+
 class DistroNameTestCase(unittest.TestCase):
 
 	"""Tests for obtaining distro name."""
@@ -45,6 +65,24 @@ class DistroNameTestCase(unittest.TestCase):
 		"""Check that distro name is nonempty"""
 		from hclient.machine import userDistribution
 		self.assertTrue(userDistribution())
+
+	def test_parse_os_release(self):
+		"""Check that Parabola /etc/os-release is correctly parsed."""
+		from hclient.machine import parse_os_release
+		from StringIO import StringIO
+		self.assertEquals(_PARABOLA_DATA,
+						  parse_os_release(StringIO(_PARABOLA_OS_RELEASE)))
+
+	def test_distro_from_os_release(self):
+		"""Check that Parabola is detected using /etc/os-release."""
+		from hclient.machine import distro_from_os_release
+		self.assertEquals("parabola", distro_from_os_release(_PARABOLA_DATA))
+
+
+class OsReleaseTestCase(unittest.TestCase):
+
+	"""Tests for /etc/os-release parsing."""
+
 
 
 #: Output of ``lspci -vmmnnk`` for testing.

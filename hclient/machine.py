@@ -45,9 +45,31 @@ DISTRO_CODENAMES = {
 	}
 
 
-#: Distro release files which don't contain the ``CODENAME`` keyword.
-_NONCODENAME_RELEASE = frozenset(("/etc/parabola-release",
-								  "/etc/system-release"))
+def parse_os_release(file_object):
+	"""Parse /etc/os-release into a dictionary."""
+	data = {}
+	# See os-release(5) for specification of the format parsed.
+	for line in file_object:
+		if line[0] == "#" or not line.strip():
+			continue
+		name, value = line.split("=", 1)
+		value = value.rstrip("\n")
+		if value[0] in ('"', "'"):
+			value = value[1:-1]
+		data[name] = value
+	return data
+
+
+def distro_from_os_release(data):
+	"""Return distro code as string for the specified dictionary of
+	os-release data."""
+	# TODO detect other distros if they have /etc/os-release.  The
+	# reason for not using the data directly is different distro
+	# naming in h-source.
+	if data.get("ID", "") == "parabola":
+		return "parabola"
+	# Most other distros would also use VERSION_ID.
+	return ""
 
 
 def getDistroCode(codenameString):
@@ -61,23 +83,24 @@ def getDistroCode(codenameString):
 
 def userDistribution():
 	"""Return h-source distro code of the user distro."""
+	try:
+		with open("/etc/os-release") as os_release:
+			release = distro_from_os_release(parse_os_release(os_release))
+	except IOError:
+		pass  # missing file, try other release files
+	else:
+		if release:
+			return release
 	for release in glob.glob("/etc/*-release"):
+		if release == "/etc/os-release":
+			continue
 		with open(release) as release_file:
 			for line in release_file:
 				if line.find("CODENAME") != -1 \
-						or release in _NONCODENAME_RELEASE:
+						or release == "/etc/system-release":
 					code = getDistroCode(line.rstrip("\n").lower())
 					if code:
 						return code
-	# Parabola GNU/Linux by default doesn't have useful
-	# /etc/*-release, so check if the system uses its package manager
-	# with a mirror with its name in URL.
-	try:
-		with open("/etc/pacman.d/mirrorlist") as mirrors:
-			if mirrors.read().find("parabola") != -1:
-				return "parabola"
-	except IOError:
-		pass
 	return ""
 
 
