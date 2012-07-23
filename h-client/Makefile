@@ -104,12 +104,12 @@ ifdef COVERAGE
 check: $(SRCS) $(TESTS) Makefile
 	PYTHONPATH=.:$$PYTHONPATH \
 		$(COVERAGE) run --source=hclient --branch \
-			tests_hclient/__init__.py
+			-m tests_hclient.__init__
 	$(COVERAGE) html --omit='*hclient/odict.py,*hclient/test.py,*hclient/*__init__*'
 else
 check: $(SRCS) $(TESTS) Makefile
 	PYTHONPATH=.:$$PYTHONPATH \
-		$(PYTHON) tests_hclient/__init__.py
+		$(PYTHON) -m tests_hclient.__init__
 endif
 
 pyflakes: $(SRCS) Makefile
