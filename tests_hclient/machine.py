@@ -79,12 +79,6 @@ class DistroNameTestCase(unittest.TestCase):
 		self.assertEquals("parabola", distro_from_os_release(_PARABOLA_DATA))
 
 
-class OsReleaseTestCase(unittest.TestCase):
-
-	"""Tests for /etc/os-release parsing."""
-
-
-
 #: Output of ``lspci -vmmnnk`` for testing.
 _LSPCI_OUTPUT = """Slot:	00:00.0
 Class:	RAM memory [0500]
