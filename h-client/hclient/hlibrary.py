@@ -91,6 +91,7 @@ class HTTPClient(object):
 		if post is not None:
 			curl.setopt(curl.POSTFIELDS, urllib.urlencode(post))
 		curl.setopt(curl.WRITEFUNCTION, self._body_callback)
+		curl.setopt(curl.FOLLOWLOCATION, 1)
 
 		try:
 			curl.perform()
