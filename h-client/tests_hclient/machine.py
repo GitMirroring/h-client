@@ -57,14 +57,124 @@ _PARABOLA_DATA = {'ANSI_COLOR': '1;35',
 				  'PRETTY_NAME': 'Parabola GNU/Linux-libre'}
 
 
+class _ParabolaOpener(object):
+
+	"""Get Parabola identification files."""
+
+	@staticmethod
+	def open(file_name):
+		"""Open a file."""
+		from cStringIO import StringIO
+		from contextlib import closing
+		if file_name == "/etc/arch-release":
+			string = StringIO("\n")
+		elif file_name == "/etc/lsb-release":
+			string = StringIO("""DISTRIB_ID=parabola
+DISTRIB_RELEASE=rolling
+DISTRIB_DESCRIPTION="Parabola GNU/Linux-libre"
+""")
+		elif file_name == "/etc/os-release":
+			string = StringIO(_PARABOLA_OS_RELEASE)
+		elif file_name == "/etc/parabola-release":
+			string = StringIO("Parabola GNU/Linux-libre release\n")
+		else:
+			raise IOError()
+		return closing(string)
+
+	@staticmethod
+	def glob(pattern):
+		"""List files."""
+		if pattern != "/etc/*-release":
+			raise NotImplemented("Unknown pattern %r" % pattern)
+		return ["/etc/arch-release", "/etc/lsb-release",
+				"/etc/os-release", "/etc/parabola-release"]
+
+
+class _TaranisOpener(object):
+
+	"""Get Trisquel Taranis identification files."""
+
+	@staticmethod
+	def open(file_name):
+		"""Open a file."""
+		from cStringIO import StringIO
+		from contextlib import closing
+		if file_name == "/etc/lsb-release":
+			string = StringIO("""DISTRIB_ID=Trisquel
+DISTRIB_RELEASE=4.1
+DISTRIB_CODENAME=taranis
+DISTRIB_DESCRIPTION="Trisquel 4.1 LTS"
+""")
+		else:
+			raise IOError()
+		return closing(string)
+
+	@staticmethod
+	def glob(pattern):
+		"""List files."""
+		if pattern != "/etc/*-release":
+			raise NotImplemented("Unknown pattern %r" % pattern)
+		return ["/etc/lsb-release"]
+
+
+class _QuantalOpener(object):
+
+	"""Get Ubuntu Quantal identification files."""
+
+	@staticmethod
+	def open(file_name):
+		"""Open a file."""
+		from cStringIO import StringIO
+		from contextlib import closing
+		if file_name == "/etc/os-release":
+			string = StringIO("""NAME="Ubuntu"
+VERSION="12.10, Quantal Quetzal"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Ubuntu quantal (12.10)"
+VERSION_ID="12.10"
+""")
+		elif file_name == "/etc/lsb-release":
+			string = StringIO("""DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=12.10
+DISTRIB_CODENAME=quantal
+DISTRIB_DESCRIPTION="Ubuntu 12.10"
+""")
+		else:
+			raise IOError()
+		return closing(string)
+
+	@staticmethod
+	def glob(pattern):
+		"""List files."""
+		if pattern != "/etc/*-release":
+			raise NotImplemented("Unknown pattern %r" % pattern)
+		return ["/etc/os-release", "/etc/lsb-release"]
+
+
+class _EmptyOpener(object):
+
+	"""Get no identification files."""
+
+	@staticmethod
+	def open(file_name):
+		"""Open a file."""
+		raise IOError()
+
+	@staticmethod
+	def glob(pattern):
+		"""List files."""
+		return []
+
+
 class DistroNameTestCase(unittest.TestCase):
 
 	"""Tests for obtaining distro name."""
 
 	def test_nonempty(self):
 		"""Check that distro name is nonempty"""
-		from hclient.machine import userDistribution
-		self.assertTrue(userDistribution())
+		from hclient.machine import user_distribution
+		self.assertTrue(user_distribution())
 
 	def test_parse_os_release(self):
 		"""Check that Parabola /etc/os-release is correctly parsed."""
@@ -78,6 +188,25 @@ class DistroNameTestCase(unittest.TestCase):
 		from hclient.machine import distro_from_os_release
 		self.assertEquals("parabola", distro_from_os_release(_PARABOLA_DATA))
 
+	def test_user_distribution_parabola(self):
+		"""Check that Parabola is detected."""
+		from hclient.machine import user_distribution
+		self.assertEquals("parabola", user_distribution(_ParabolaOpener))
+
+	def test_user_distribution_taranis(self):
+		"""Check that Trisquel Taranis is detected."""
+		from hclient.machine import user_distribution
+		self.assertEquals("trisquel_4_0", user_distribution(_TaranisOpener))
+
+	def test_user_distribution_quantal(self):
+		"""Check that Ubuntu Quantal is not detected."""
+		from hclient.machine import user_distribution
+		self.assertEquals("", user_distribution(_QuantalOpener))
+
+	def test_user_distribution_unknown(self):
+		"""Check that unknown distro is not detected."""
+		from hclient.machine import user_distribution
+		self.assertEquals("", user_distribution(_EmptyOpener))
 
 #: Output of ``lspci -vmmnnk`` for testing.
 _LSPCI_OUTPUT = """Slot:	00:00.0
