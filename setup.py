@@ -39,7 +39,7 @@ setup(
 		"": ["*.png", "*.mo"],
 		},
 	description="A client for an h-source server " \
-		"(such as http://www.h-node.org/)",
+		"(such as http://h-node.org/)",
 #	long_description=open("README.txt").read(),
 	license="GNU General Public License v3 or later",
 	# TODO more classifiers
