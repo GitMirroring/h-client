@@ -45,6 +45,31 @@ DISTRO_CODENAMES = {
 	}
 
 
+class FileOpener(object):
+
+	"""
+	Open and list files.  Different implementations of this class
+	would be used to test the distro detection code.
+	"""
+
+	@staticmethod
+	def open(file_name):
+		"""Open a named text file for reading.
+
+		Raises `IOError` if the file is missing or cannot be read.
+		"""
+		return open(file_name)
+
+	@staticmethod
+	def glob(pattern):
+		"""List names of files matching the *pattern*.
+
+		Like `glob.glob`.  Only a small number of fixed patterns will
+		be used as arguments.
+		"""
+		return glob.glob(pattern)
+
+
 def parse_os_release(file_object):
 	"""Parse /etc/os-release into a dictionary."""
 	data = {}
@@ -72,33 +97,45 @@ def distro_from_os_release(data):
 	return ""
 
 
-def getDistroCode(codenameString):
-	"""Return the h-source distro code from the codename."""
+def codename_to_distrocode(codename_string):
+	"""Return the h-source distro code from the codename.
+
+	If the codename does not match any distro code, an empty string is
+	returned.
+	"""
 	codenames = DISTRO_CODENAMES.keys()
 	for codename in codenames:
-		if codenameString.find(codename) != -1:
+		if codename_string.find(codename) != -1:
 			return DISTRO_CODENAMES[codename]
 	return ""
 
 
-def userDistribution():
-	"""Return h-source distro code of the user distro."""
+def user_distribution(opener=FileOpener):
+	"""
+	Return the h-source distro code of the user distro.
+
+	The optional argument specifies an object having ``open`` and
+	``glob`` attributes used to find files containing the distro
+	versions.
+
+	An empty string is returned if the distro is not known.
+	"""
 	try:
-		with open("/etc/os-release") as os_release:
+		with opener.open("/etc/os-release") as os_release:
 			release = distro_from_os_release(parse_os_release(os_release))
 	except IOError:
 		pass  # missing file, try other release files
 	else:
 		if release:
 			return release
-	for release in glob.glob("/etc/*-release"):
+	for release in opener.glob("/etc/*-release"):
 		if release == "/etc/os-release":
 			continue
-		with open(release) as release_file:
+		with opener.open(release) as release_file:
 			for line in release_file:
 				if line.find("CODENAME") != -1 \
 						or release == "/etc/system-release":
-					code = getDistroCode(line.rstrip("\n").lower())
+					code = codename_to_distrocode(line.rstrip("\n").lower())
 					if code:
 						return code
 	return ""

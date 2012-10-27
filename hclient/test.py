@@ -39,7 +39,7 @@ print client.sync()
 	##dev[0].addDistribution('gingo')
 	##dev[0].addDistribution('taranis')
 	#print dev[0].getDistributions()
-	##print dev[0].userDistribution()
+	##print dev[0].user_distribution()
 
 #client.changeType('u_0846:4260','wifi')
 
@@ -70,7 +70,7 @@ for key,dev in client.devices.iteritems():
 	#dev[0].addDistribution('gingo')
 	#dev[0].addDistribution('taranis')
 	print dev[0].getDistributions()
-	#print dev[0].userDistribution()
+	#print dev[0].user_distribution()
 #client.login('','')
 ##print client.isLogged()
 #client.submit()

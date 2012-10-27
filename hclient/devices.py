@@ -25,7 +25,7 @@ Classes representing devices for h-client.
 from __future__ import absolute_import
 
 from hclient.devicetypes import DeviceType, Unknown
-from hclient.machine import userDistribution
+from hclient.machine import user_distribution
 
 
 class Device(object):
@@ -40,7 +40,7 @@ class Device(object):
 		self._model = ''
 		self._otherNames = []
 		self._kernel = ''
-		self._distributions = [userDistribution()]
+		self._distributions = [user_distribution()]
 		self._interface = 0
 		self._year = None
 		self._vendorId = ''
