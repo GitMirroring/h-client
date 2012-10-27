@@ -1,7 +1,7 @@
 
 == Introduction ==
 
-h-client, a client for an h-source server (such as http://www.h-node.com)
+h-client, a client for an h-source server (such as http://h-node.org)
 
 
 == Requirements ==
