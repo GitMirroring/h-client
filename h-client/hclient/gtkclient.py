@@ -26,7 +26,7 @@ import pkg_resources
 
 from hclient.hlibrary import Client
 from hclient.l10n import _
-from hclient import devices, devicetypes
+from hclient import devices, devicetypes, machine
 
 
 def get_img_path(name):
