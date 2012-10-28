@@ -1335,6 +1335,25 @@ class hclient(object):
 
 		#self.logoutButton.hide()
 
+		# Tell the user if the distro is not supported.
+		user_distribution = machine.user_distribution()
+		if not user_distribution:
+			dialog = gtk.MessageDialog(parent=self.window,
+									   flags=gtk.DIALOG_MODAL,
+									   type=gtk.MESSAGE_WARNING,
+									   buttons=gtk.BUTTONS_OK,
+									   message_format=_("The distribution that you are using could not be detected.  You should manually add it to the list of tested distributions when adding devices.  If this distribution is accepted by the server you use, please report this at https://savannah.nongnu.org/bugs/?group=h-client."))
+			dialog.run()
+			dialog.destroy()
+		elif not self.client.distroIsAllowed(user_distribution):
+			dialog = gtk.MessageDialog(parent=self.window,
+									   flags=gtk.DIALOG_MODAL,
+									   type=gtk.MESSAGE_WARNING,
+									   buttons=gtk.BUTTONS_OK,
+									   message_format=_("The distribution that you are using, %s, is not accepted by the server.  If this is incorrect, please report this at https://savannah.nongnu.org/bugs/?group=h-client.") % user_distribution)
+			dialog.run()
+			dialog.destroy()
+
 
 def main():
 	Client = hclient()
