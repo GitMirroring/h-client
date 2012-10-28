@@ -405,6 +405,15 @@ class hclient(object):
 		self.vboxCh.set_border_width(10)
 		self.distroHelperWindow.add(self.vboxCh)
 
+		# The list is too big to fit on 1024x600 screens.
+		scrolledwindow = gtk.ScrolledWindow()
+		scrolledwindow.set_size_request(-1, 300)
+		scrolledwindow.set_policy(gtk.POLICY_NEVER, gtk.POLICY_AUTOMATIC)
+		inner_vbox = gtk.VBox(False, 0)
+
+		scrolledwindow.add_with_viewport(inner_vbox)
+		self.vboxCh.add(scrolledwindow)
+
 		#fill the self._tempDistributions list with the distros already contained inside the distribution entry
 		checkedDistros = self.distributionEntry.get_text().split(',')
 		
@@ -419,7 +428,7 @@ class hclient(object):
 			if distroCode in self._tempDistributions:
 				chbutton.set_active(True)
 			chbutton.connect("clicked", self.addTempDistribution,distroCode)
-			self.vboxCh.pack_start(chbutton, True, True, 2)
+			inner_vbox.pack_start(chbutton, True, True, 2)
 
 		hbox = gtk.HBox(False, 0)
 		hbox.set_border_width(10)
