@@ -371,7 +371,7 @@ class Client(object):
 				post = dev[0].data
 
 				#get the node controller
-				controller = dev[0].controller
+				controller = dev[0].type.controller
 
 				#get the user info
 				info = self.getUserInfo()
