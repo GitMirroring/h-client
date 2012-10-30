@@ -42,6 +42,7 @@ DISTRO_CODENAMES = {
 	"spartakus": "blag_140000",
 	"dagda": "trisquel_5_0",
 	"brigantia": "trisquel_5_5",
+	"toutatis": "trisquel_6_0",
 	}
 
 
