@@ -28,7 +28,7 @@ SRCS := $(shell find hclient -name '*.py' -not -name __init__.py \
 TESTS := $(shell find tests_hclient -name '*.py')
 
 # Language codes of all translations.
-L10N := de_DE pl_PL
+L10N := de_DE it_IT pl_PL
 
 POS := $(patsubst %,po/%.po,$(L10N))
 MOS := $(patsubst %,hclient/mo/%/LC_MESSAGES/hclient.mo,$(L10N))

@@ -1,0 +1,546 @@
+# Italian translations for PACKAGE package
+# Traduzioni italiane per il pacchetto PACKAGE..
+# Copyright (C) 2012 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Matsetes <matsetes@member.fsf.org>, 2012.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2013-02-03 19:18+0100\n"
+"PO-Revision-Date: 2013-01-19 11:56+0100\n"
+"Last-Translator: Matsetes <matsetes@member.fsf.org>\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: hclient/gtkclient.py:150
+msgid ""
+"this device is not present in the server database,\n"
+" would you like to <b>insert</b> it?"
+msgstr ""
+"questa periferica non è presente nel database del server, \n"
+" vuoi <b>inserirla</b>?"
+
+#: hclient/gtkclient.py:152
+msgid ""
+"this device is already present in the server database,\n"
+" would you like to <b>update</b> it?"
+msgstr ""
+"questa periferica è già presente nel database del server, \n"
+" vuoi <b>aggiornarla</b>?"
+
+#: hclient/gtkclient.py:241 hclient/devicetypes.py:30
+#: hclient/devicetypes.py:35 hclient/devicetypes.py:105
+#: hclient/devicetypes.py:137 hclient/devicetypes.py:152
+#: hclient/devicetypes.py:160 hclient/devicetypes.py:162
+#: hclient/devicetypes.py:174 hclient/devicetypes.py:205
+#: hclient/devicetypes.py:283
+msgid "not specified"
+msgstr "non specificato"
+
+#: hclient/gtkclient.py:365
+msgid "simple client for h-node.org, licensed under the GPLv3"
+msgstr "client semplice per h-node.org, rilasciato sotto la GPLv3"
+
+#: hclient/gtkclient.py:397
+msgid "choose the distribution"
+msgstr "scegli la distribuzione"
+
+#: hclient/gtkclient.py:448
+msgid "help window"
+msgstr "finestra di aiuto"
+
+#: hclient/gtkclient.py:489
+msgid "license notice"
+msgstr "avviso di licenza"
+
+#: hclient/gtkclient.py:540
+msgid "login"
+msgstr "login"
+
+#: hclient/gtkclient.py:562
+msgid "<b>Login to the server</b>"
+msgstr "<b>Loggati al server</b>"
+
+#: hclient/gtkclient.py:575
+msgid "username:"
+msgstr "nome utente:"
+
+#: hclient/gtkclient.py:585
+msgid "password:"
+msgstr "password:"
+
+#: hclient/gtkclient.py:597
+#, python-format
+msgid "<a href='http://%susers/add/en'>Create new account</a>"
+msgstr "<a href='http://%susers/add/en'>Crea nuovo account</a>"
+
+#: hclient/gtkclient.py:604
+#, python-format
+msgid "<a href='http://%susers/forgot/en'>Request new password</a>"
+msgstr "<a href='http://%susers/forgot/en'>Richiedi una nuova password</a>"
+
+#: hclient/gtkclient.py:621
+msgid "<b>Anonymous submission</b>"
+msgstr "<b>Domanda anonima</b>"
+
+#: hclient/gtkclient.py:640
+msgid ""
+"If you do not have an account and you don't want to register you can submit "
+"your device information anyway (anonymous submission) but your contribution "
+"won't be published until an administrator approves it."
+msgstr ""
+"Se non hai un account e non vuoi registrarti puoi inviare comunque le "
+"informazioni sulla tua periferica (domanda anonima) ma il tuo contributo non "
+"sarà pubblicato fino a che un amministratore non l'avrà approvata."
+
+#: hclient/gtkclient.py:650
+msgid "Submit anonymously"
+msgstr "Invia anonimamente"
+
+#: hclient/gtkclient.py:672
+msgid "preferences"
+msgstr "preferenze"
+
+#: hclient/gtkclient.py:689
+msgid "Server URL:"
+msgstr "URL del server:"
+
+#: hclient/gtkclient.py:762
+#, python-format
+msgid "<i>hello</i> <b>%s</b>, <i>you are logged in</i>"
+msgstr "<i>ciao</i> <b>%s</b>, <i>ora sei loggato</i>"
+
+#: hclient/gtkclient.py:770
+msgid "<i>you are not logged in</i>"
+msgstr "<i>non sei loggato</i>"
+
+#: hclient/gtkclient.py:788
+msgid "Your PCI Devices"
+msgstr "Le tue periferiche PCI"
+
+#: hclient/gtkclient.py:789
+msgid "Your USB Devices"
+msgstr "Le tue periferiche USB"
+
+#: hclient/gtkclient.py:819 hclient/gtkclient.py:879
+#, python-format
+msgid "You are connected to the server %s"
+msgstr "Sei connesso al server %s"
+
+#: hclient/gtkclient.py:830
+msgid "More info"
+msgstr "Ulteriori informazioni"
+
+#: hclient/gtkclient.py:885
+msgid "You are not connected to the server"
+msgstr "Non sei connesso al server"
+
+#: hclient/gtkclient.py:904
+msgid "Preferences"
+msgstr "Preferenze"
+
+#: hclient/gtkclient.py:907
+msgid ""
+"Synchronize with the server: this will override the entries of your devices"
+msgstr ""
+"Sincronizzati con il server: verranno sostituiti i dati inseriti relativi "
+"alle tue periferiche"
+
+#: hclient/gtkclient.py:910
+msgid "Information"
+msgstr "Informazioni"
+
+#: hclient/gtkclient.py:920
+msgid "Scan computer and list hardware"
+msgstr "Analizza il computer ed elenca l'hardware"
+
+#: hclient/gtkclient.py:927
+msgid "File"
+msgstr "File"
+
+#: hclient/gtkclient.py:957
+msgid "Your PCI and USB devices"
+msgstr "Le tue periferiche PCI e USB"
+
+#: hclient/gtkclient.py:994
+msgid "Login"
+msgstr "Login"
+
+#: hclient/gtkclient.py:1000
+msgid "Logout"
+msgstr "Logout"
+
+#: hclient/gtkclient.py:1025
+msgid "Base"
+msgstr "Base"
+
+#: hclient/gtkclient.py:1026
+msgid "Advanced"
+msgstr "Avanzato"
+
+#: hclient/gtkclient.py:1042
+msgid "Select the device category (if not correct):"
+msgstr "Seleziona la categoria della periferica (se non è corretta):"
+
+#: hclient/gtkclient.py:1057
+msgid ""
+"Choose the type of the device if it is wrong. You can change the type only "
+"if the device has not been inserted in the database yet."
+msgstr ""
+"Scegli il tipo di periferica se questo è sbagliato. Puoi cambiare il tipo "
+"solo se la periferica non è ancora stata inserita nel database."
+
+#: hclient/gtkclient.py:1061
+msgid "Model name:"
+msgstr "Nome del modello:"
+
+#: hclient/gtkclient.py:1072
+msgid ""
+"This is the model name obtained by the lspci command (for PCI devices) or "
+"lsusb command (for USB devices)"
+msgstr ""
+"Questo è il nome del modello ottenuto tramite il comando lspci (per le "
+"periferiche PCI) o il comando lsusb (per le periferiche USB)"
+
+#: hclient/gtkclient.py:1076
+msgid ""
+"Possible other names of the device:\n"
+"(<i>write one name per row</i>)"
+msgstr ""
+"Altri nomi possibili per la periferica:\n"
+"(<i>scrivi un nome per ogni riga</i>)"
+
+#: hclient/gtkclient.py:1100
+msgid ""
+"This is the subsystem name. It is automatically retrieved by means of the "
+"lspci command."
+msgstr ""
+"Questo è il nome del sottosistema. Viene automaticamente recuperato "
+"attraverso il comando lspci."
+
+#: hclient/gtkclient.py:1104
+msgid "VendorID:productID code:"
+msgstr "codice VendorID:productID:"
+
+#: hclient/gtkclient.py:1118
+msgid ""
+"the vendorid:productid code is used to identify the chipset of your device"
+msgstr ""
+"il codice vendorid:productid è usato per identificare il chipset della tua "
+"periferica"
+
+#: hclient/gtkclient.py:1122
+msgid "Subtype:"
+msgstr "Sottotipo:"
+
+#: hclient/gtkclient.py:1133
+msgid "the type of printing process"
+msgstr "il tipo di processo di stampa"
+
+#: hclient/gtkclient.py:1137
+msgid "Year of commercialization:"
+msgstr "Anno di commercializzazione:"
+
+#: hclient/gtkclient.py:1148
+msgid "choose the year of commercialization of your device"
+msgstr "scegli l'anno di commercializzazione della tua periferica"
+
+#: hclient/gtkclient.py:1152
+msgid "Interface:"
+msgstr "Interfaccia:"
+
+#: hclient/gtkclient.py:1167
+msgid "choose the interface used by your device"
+msgstr "scegli l'interfaccia usata dalla tua periferica"
+
+#: hclient/gtkclient.py:1171
+msgid "Distribution used: "
+msgstr "Distribuzione utilizzata: "
+
+#: hclient/gtkclient.py:1185
+msgid ""
+"Choose the GNU/Linux distribution used for the test. Only distributions that "
+"are considered fully free can be used to test the hardware that will be "
+"submitted to h-node."
+msgstr ""
+"Scegli la distribuzione GNU/Linux usata per il test. Solo le distribuzioni "
+"che sono considerate totalmente libere possono essere utilizzate per testare "
+"l'hardware le cui caratteristiche saranno inviate a h-node."
+
+#: hclient/gtkclient.py:1189
+msgid "Kernel libre version:"
+msgstr "Versione del kernel libre:"
+
+#: hclient/gtkclient.py:1200
+msgid "the kernel libre used for the test"
+msgstr "kernel libre utilizzato per il test"
+
+#: hclient/gtkclient.py:1204
+msgid "Does it work?"
+msgstr "Funziona?"
+
+#: hclient/gtkclient.py:1217
+msgid ""
+"How does it work with free software? You can also specify if the 3D "
+"acceleration works or not with the free driver."
+msgstr ""
+"Come funziona con il software libero? Puoi anche specificare se "
+"l'accelerazione 3D funziona o meno con i driver liberi."
+
+#: hclient/gtkclient.py:1219
+msgid ""
+"Choose the compatibility level with free software.\n"
+"\n"
+" There are three levels:\n"
+" - Class A (Full): all device functions and features are supported\n"
+" - Class B (Partial): printing supported but possibly at limited speed or "
+"print quality; scanning and/or faxing on some multifunction devices may not "
+"be supported\n"
+" - Class C (None): the printer does not work with free software"
+msgstr ""
+"Scegli il livello di compatibilità con il software libero.\n"
+"\n"
+"Ci sono tre livelli:\n"
+"- Classe A (Totale): tutte le periferiche con tutte le funzioni sono "
+"supportate\n"
+"- Classe B (Parziale): è supportata la stampa ma è possibile solo a velocità "
+"o con qualità di stampa limitate; la scansione e/o l'invio di fax in alcune "
+"periferiche multifunzione potrebbero non essere supportate\n"
+"- Classe C (Nessuna): la stampante non funziona con il software libero"
+
+#: hclient/gtkclient.py:1221
+msgid ""
+"Choose the compatibility level with free software.\n"
+"\n"
+" There are three levels:\n"
+" - Class A (Full): all device functions and features are supported\n"
+" - Class B (Partial): scanning supported but possibly at limited speed or "
+"quality; some other features may not be supported\n"
+" - Class C (None): the scanner does not work with free software"
+msgstr ""
+"Scegli il livello di compatibilità con il software libero. \n"
+"\n"
+"Ci sono tre livelli:\n"
+"- Classe A (Totale): tutte le periferiche sono supportate con tutte le "
+"funzioni\n"
+"- Classe B (Parziale): è supportata la scansione, ma è possibile solo con "
+"velocità o qualità limitate; alcune altre funzioni possono non essere "
+"supportate\n"
+"- Classe C (Nulla): lo scanner non funziona con il software libero"
+
+#: hclient/gtkclient.py:1223
+msgid "Does it work with free software?"
+msgstr "Funziona con il software libero?"
+
+#: hclient/gtkclient.py:1227
+msgid "Does it adopt any technique to track users?"
+msgstr "Adotta qualche tecnica per tracciare gli utenti?"
+
+#: hclient/gtkclient.py:1238
+msgid ""
+"Some color laser printer models print yellow tracking dots on their output.\n"
+"\n"
+"This is a list in progress (maintained by EFF - https://www.eff.org/) of "
+"printer models that do or do not print yellow tracking dots on their "
+"output:\n"
+"https://www.eff.org/pages/list-printers-which-do-or-do-not-display-tracking-"
+"dots\n"
+"\n"
+"In most cases, we are confident that the arrangement of dots is intentional "
+"and is intended to track users.\n"
+"\n"
+"Please choose not-specified if your printer is not in the list or if you "
+"have verified that your printer does not print yellow dots"
+msgstr ""
+"Alcune stampanti laser a colori stampano delle tracce di puntini gialli nel "
+"loro output.\n"
+"\n"
+"Questa è una lista in aggiornamento (mantenuta da EFF - https://www.eff."
+"org/) dei modelli di stampanti che stampano o meno queste tracce di puntini "
+"gialli nel loro output:\n"
+"https://www.eff.org/pages/list-printers-which-do-or-do-not-display-tracking-"
+"dots\n"
+"\n"
+"Nella maggior parte dei casi, crediamo che questo espediente dei puntini è "
+"intenzionale e serve a tracciare gli utenti.\n"
+"\n"
+"Per favore scegli non specificato se la tua stampante non è nella lista o se "
+"hai verificato che la tua stampante non stampa puntini gialli"
+
+#: hclient/gtkclient.py:1242
+msgid "Free driver used:"
+msgstr "Driver libero utilizzato:"
+
+#: hclient/gtkclient.py:1253
+msgid "the free driver used"
+msgstr "il driver libero utilizzato"
+
+#: hclient/gtkclient.py:1257
+msgid "Description:"
+msgstr "Descrizione:"
+
+#: hclient/gtkclient.py:1285
+msgid "apply your local modifications: no change will be applied to the server"
+msgstr ""
+"conferma le tue modifiche in locale: nessun cambiamento verrà effettuato sul "
+"server"
+
+#: hclient/gtkclient.py:1290
+msgid "restore the entries"
+msgstr "ripristina le voci inserite"
+
+#: hclient/gtkclient.py:1292
+msgid "Submit"
+msgstr "Invia"
+
+#: hclient/gtkclient.py:1295
+msgid "submit your modifications to the server"
+msgstr "invia le tue modifiche al server"
+
+#: hclient/gtkclient.py:1354
+msgid ""
+"The distribution that you are using could not be detected.  You should "
+"manually add it to the list of tested distributions when adding devices.  If "
+"this distribution is accepted by the server you use, please report this at "
+"https://savannah.nongnu.org/bugs/?group=h-client."
+msgstr ""
+
+#: hclient/gtkclient.py:1362
+#, python-format
+msgid ""
+"The distribution that you are using, %s, is not accepted by the server.  If "
+"this is incorrect, please report this at https://savannah.nongnu.org/bugs/?"
+"group=h-client."
+msgstr ""
+
+#: hclient/devicetypes.py:30 hclient/devicetypes.py:35
+#: hclient/devicetypes.py:137 hclient/devicetypes.py:152
+#: hclient/devicetypes.py:174 hclient/devicetypes.py:205
+#: hclient/devicetypes.py:283
+msgid "USB"
+msgstr "USB"
+
+#: hclient/devicetypes.py:30 hclient/devicetypes.py:35
+#: hclient/devicetypes.py:105 hclient/devicetypes.py:137
+msgid "PCI"
+msgstr "PCI"
+
+#: hclient/devicetypes.py:30 hclient/devicetypes.py:35
+#: hclient/devicetypes.py:105 hclient/devicetypes.py:138
+msgid "PCI-E"
+msgstr "PCI-E"
+
+#: hclient/devicetypes.py:31 hclient/devicetypes.py:36
+msgid "mini-PCI"
+msgstr "mini-PCI"
+
+#: hclient/devicetypes.py:31 hclient/devicetypes.py:36
+msgid "mini-PCI-E"
+msgstr "mini-PCI-E"
+
+#: hclient/devicetypes.py:31 hclient/devicetypes.py:36
+msgid "ExpressCard"
+msgstr "ExpressCard"
+
+#: hclient/devicetypes.py:32 hclient/devicetypes.py:36
+msgid "PC-Card"
+msgstr "PC-Card"
+
+#: hclient/devicetypes.py:37 hclient/devicetypes.py:138
+#: hclient/devicetypes.py:153 hclient/devicetypes.py:175
+#: hclient/devicetypes.py:205
+msgid "FireWire"
+msgstr "FireWire"
+
+#: hclient/devicetypes.py:37 hclient/devicetypes.py:138
+#: hclient/devicetypes.py:152 hclient/devicetypes.py:174
+#: hclient/devicetypes.py:205
+msgid "Parallel"
+msgstr "Parallela"
+
+#: hclient/devicetypes.py:37 hclient/devicetypes.py:152
+#: hclient/devicetypes.py:174 hclient/devicetypes.py:206
+msgid "Serial"
+msgstr "Seriale"
+
+#: hclient/devicetypes.py:48 hclient/devicetypes.py:162
+msgid "yes"
+msgstr "sì"
+
+#: hclient/devicetypes.py:48 hclient/devicetypes.py:162
+msgid "no"
+msgstr "no"
+
+#: hclient/devicetypes.py:105
+msgid "AGP"
+msgstr "AGP"
+
+#: hclient/devicetypes.py:105 hclient/devicetypes.py:137
+msgid "ISA"
+msgstr "ISA"
+
+#: hclient/devicetypes.py:106
+msgid "MCA"
+msgstr "MCA"
+
+#: hclient/devicetypes.py:106
+msgid "VLB"
+msgstr "VLB"
+
+#: hclient/devicetypes.py:109
+msgid "works with 3D"
+msgstr "supporta il 3D"
+
+#: hclient/devicetypes.py:109
+msgid "works without 3D"
+msgstr "funziona senza 3D"
+
+#: hclient/devicetypes.py:110
+msgid "does not work"
+msgstr "non funziona"
+
+#: hclient/devicetypes.py:138
+msgid "PCMCIA"
+msgstr "PCMCIA"
+
+#: hclient/devicetypes.py:153 hclient/devicetypes.py:175
+msgid "SCSI"
+msgstr "SCSI"
+
+#: hclient/devicetypes.py:153 hclient/devicetypes.py:175
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: hclient/devicetypes.py:156 hclient/devicetypes.py:178
+msgid "A-Full"
+msgstr "A-Totale"
+
+#: hclient/devicetypes.py:156 hclient/devicetypes.py:178
+msgid "B-Partial"
+msgstr "B-Parziale"
+
+#: hclient/devicetypes.py:156 hclient/devicetypes.py:178
+msgid "C-None"
+msgstr "C-Nessuna"
+
+#: hclient/devicetypes.py:160
+msgid "laser"
+msgstr "laser"
+
+#: hclient/devicetypes.py:160
+msgid "inkjet"
+msgstr "a getto d'inchiostro"
+
+#: hclient/devicetypes.py:160
+msgid "other"
+msgstr "altro"
+
+#: hclient/devicetypes.py:206
+msgid "Wifi"
+msgstr "Wifi"
