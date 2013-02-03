@@ -6,3 +6,6 @@ Michał Masłowski:
 
 DNS:
 	German translator
+
+Alessandro Matsetes Mazza:
+	Italian translator
