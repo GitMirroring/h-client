@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2012-07-14 20:39+0200\n"
+"POT-Creation-Date: 2013-02-03 19:18+0100\n"
 "PO-Revision-Date: 2012-04-23 15:15+0000\n"
 "Last-Translator: DNS <dns@rbose.org>\n"
 "Language-Team: German\n"
@@ -15,14 +15,405 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: hclient/devicetypes.py:30 hclient/devicetypes.py:35
-#: hclient/devicetypes.py:105 hclient/devicetypes.py:137
-#: hclient/devicetypes.py:152 hclient/devicetypes.py:160
-#: hclient/devicetypes.py:162 hclient/devicetypes.py:174
-#: hclient/devicetypes.py:205 hclient/devicetypes.py:283
-#: hclient/gtkclient.py:241
+#: hclient/gtkclient.py:150
+msgid ""
+"this device is not present in the server database,\n"
+" would you like to <b>insert</b> it?"
+msgstr ""
+"Dieses Gerät ist noch nicht in der Server-Datenbank.\n"
+" Möchtest du es <b>hinzufügen</b>?"
+
+#: hclient/gtkclient.py:152
+msgid ""
+"this device is already present in the server database,\n"
+" would you like to <b>update</b> it?"
+msgstr ""
+"Dieses Gerät ist schon in der Server-Datenbank.\n"
+" Möchtest du es <b>updaten</b>?"
+
+#: hclient/gtkclient.py:241 hclient/devicetypes.py:30
+#: hclient/devicetypes.py:35 hclient/devicetypes.py:105
+#: hclient/devicetypes.py:137 hclient/devicetypes.py:152
+#: hclient/devicetypes.py:160 hclient/devicetypes.py:162
+#: hclient/devicetypes.py:174 hclient/devicetypes.py:205
+#: hclient/devicetypes.py:283
 msgid "not specified"
 msgstr "Nicht spezifiziert"
+
+#: hclient/gtkclient.py:365
+msgid "simple client for h-node.org, licensed under the GPLv3"
+msgstr "Einfacher Klient für h-node.org, lizensiert unter der GPLv3."
+
+#: hclient/gtkclient.py:397
+msgid "choose the distribution"
+msgstr "Wähle deine Distribution"
+
+#: hclient/gtkclient.py:448
+msgid "help window"
+msgstr "Hilfe Fenster"
+
+#: hclient/gtkclient.py:489
+msgid "license notice"
+msgstr "Lizens Notiz"
+
+#: hclient/gtkclient.py:540
+msgid "login"
+msgstr "Anmelden"
+
+#: hclient/gtkclient.py:562
+msgid "<b>Login to the server</b>"
+msgstr "<b>Anmelden beim Server</b>"
+
+#: hclient/gtkclient.py:575
+msgid "username:"
+msgstr "Benutzername:"
+
+#: hclient/gtkclient.py:585
+msgid "password:"
+msgstr "Passwort:"
+
+#: hclient/gtkclient.py:597
+#, python-format
+msgid "<a href='http://%susers/add/en'>Create new account</a>"
+msgstr "<a href='http://%susers/add/de'>Erstelle einen neuen Account</a>"
+
+#: hclient/gtkclient.py:604
+#, python-format
+msgid "<a href='http://%susers/forgot/en'>Request new password</a>"
+msgstr "<a href='http://%susers/forgot/de'>Fordere ein neues Passwort</a>"
+
+#: hclient/gtkclient.py:621
+msgid "<b>Anonymous submission</b>"
+msgstr "<b>Anonyme Einreichung</b>"
+
+#: hclient/gtkclient.py:640
+msgid ""
+"If you do not have an account and you don't want to register you can submit "
+"your device information anyway (anonymous submission) but your contribution "
+"won't be published until an administrator approves it."
+msgstr ""
+"Falls du keinen Account hast, und du dich nicht registrieren möchtest, dann "
+"hast du die Möglichkeit deine Geräte Informationen anonym mitzuteilen; aber "
+"dein Beitrag wird erst veröffentlicht, wenn ein Admin diesen akzeptiert."
+
+#: hclient/gtkclient.py:650
+msgid "Submit anonymously"
+msgstr "Anonym senden"
+
+#: hclient/gtkclient.py:672
+msgid "preferences"
+msgstr "Einstellungen"
+
+#: hclient/gtkclient.py:689
+msgid "Server URL:"
+msgstr ""
+
+#: hclient/gtkclient.py:762
+#, python-format
+msgid "<i>hello</i> <b>%s</b>, <i>you are logged in</i>"
+msgstr "<i>Hallo</i> <b>%s</b>, <i>du bist eingeloggt</i>"
+
+#: hclient/gtkclient.py:770
+msgid "<i>you are not logged in</i>"
+msgstr "<i>Du bist nicht eingeloggt</i>"
+
+#: hclient/gtkclient.py:788
+msgid "Your PCI Devices"
+msgstr "Deine PCI Geräte"
+
+#: hclient/gtkclient.py:789
+msgid "Your USB Devices"
+msgstr "Deine USB Geräte"
+
+#: hclient/gtkclient.py:819 hclient/gtkclient.py:879
+#, python-format
+msgid "You are connected to the server %s"
+msgstr "Du bist mit dem Server verbunden %s"
+
+#: hclient/gtkclient.py:830
+msgid "More info"
+msgstr "Mehr Info"
+
+#: hclient/gtkclient.py:885
+msgid "You are not connected to the server"
+msgstr "Du bist nicht mit dem Server verbunden"
+
+#: hclient/gtkclient.py:904
+msgid "Preferences"
+msgstr "Einstellungen"
+
+#: hclient/gtkclient.py:907
+msgid ""
+"Synchronize with the server: this will override the entries of your devices"
+msgstr ""
+"Synchronisiere mit dem Server: Das wird die Geräte Einträge überschreiben"
+
+#: hclient/gtkclient.py:910
+msgid "Information"
+msgstr ""
+
+#: hclient/gtkclient.py:920
+msgid "Scan computer and list hardware"
+msgstr "Computer scannen und Hardware auflisten"
+
+#: hclient/gtkclient.py:927
+msgid "File"
+msgstr "Datei"
+
+#: hclient/gtkclient.py:957
+msgid "Your PCI and USB devices"
+msgstr "Deine PCI und USB Geräte"
+
+#: hclient/gtkclient.py:994
+msgid "Login"
+msgstr "Anmelden"
+
+#: hclient/gtkclient.py:1000
+msgid "Logout"
+msgstr "Abmelden"
+
+#: hclient/gtkclient.py:1025
+msgid "Base"
+msgstr "Basis"
+
+#: hclient/gtkclient.py:1026
+msgid "Advanced"
+msgstr "Erweitert"
+
+#: hclient/gtkclient.py:1042
+msgid "Select the device category (if not correct):"
+msgstr "Wähle die Geräte Kategorie (falls nicht korrekt):"
+
+#: hclient/gtkclient.py:1057
+msgid ""
+"Choose the type of the device if it is wrong. You can change the type only "
+"if the device has not been inserted in the database yet."
+msgstr ""
+"Wähle den Gerätetyp, wenn dieser nicht korrekt ist. Du kannst den Typ nur "
+"ändern, wenn das Gerät noch nicht in der Datenbank\n"
+"eingefügt wurde."
+
+#: hclient/gtkclient.py:1061
+msgid "Model name:"
+msgstr "Modell Name:"
+
+#: hclient/gtkclient.py:1072
+msgid ""
+"This is the model name obtained by the lspci command (for PCI devices) or "
+"lsusb command (for USB devices)"
+msgstr ""
+"Das ist der Modellname, der vom lspci Befehl (für PCI Geräte) oder vom lsusb "
+"Befehl (für USB Geräte) bezogen wurde."
+
+#: hclient/gtkclient.py:1076
+msgid ""
+"Possible other names of the device:\n"
+"(<i>write one name per row</i>)"
+msgstr ""
+"Andere mögliche Namen für das Gerät:\n"
+"(<i>Schreibe nur einen Namen pro Reihe</i>)"
+
+#: hclient/gtkclient.py:1100
+msgid ""
+"This is the subsystem name. It is automatically retrieved by means of the "
+"lspci command."
+msgstr ""
+"Das ist der Subsystem Name. Er wurde automatisch vom lspci Befehl bezogen."
+
+#: hclient/gtkclient.py:1104
+msgid "VendorID:productID code:"
+msgstr ""
+
+#: hclient/gtkclient.py:1118
+msgid ""
+"the vendorid:productid code is used to identify the chipset of your device"
+msgstr ""
+"Der VendorID:productID Code wird genutzt um den Chipsatz deines Gerätes\n"
+"zu identifizieren."
+
+#: hclient/gtkclient.py:1122
+msgid "Subtype:"
+msgstr "Subtyp:"
+
+#: hclient/gtkclient.py:1133
+msgid "the type of printing process"
+msgstr "Die Art des Druckprozesses"
+
+#: hclient/gtkclient.py:1137
+msgid "Year of commercialization:"
+msgstr "Jahr der Kommerzialisierung:"
+
+#: hclient/gtkclient.py:1148
+msgid "choose the year of commercialization of your device"
+msgstr "Wähle das Jahr der Kommerzialisierung für dein Gerät."
+
+#: hclient/gtkclient.py:1152
+msgid "Interface:"
+msgstr ""
+
+#: hclient/gtkclient.py:1167
+msgid "choose the interface used by your device"
+msgstr "Wähle das Interface das dein Gerät nutzt."
+
+#: hclient/gtkclient.py:1171
+msgid "Distribution used: "
+msgstr "Genutzte Distribution: "
+
+#: hclient/gtkclient.py:1185
+msgid ""
+"Choose the GNU/Linux distribution used for the test. Only distributions that "
+"are considered fully free can be used to test the hardware that will be "
+"submitted to h-node."
+msgstr ""
+"Wähle die GNU/Linux Distribution, die für diesen Test genutzt wird. Für den "
+"Hardware Test, der zu h-node übermittelt wird, können nur völlig freie "
+"Distributionen (nach FSF Richtlinien) verwendet werden."
+
+#: hclient/gtkclient.py:1189
+msgid "Kernel libre version:"
+msgstr "Libre Kernel Version:"
+
+#: hclient/gtkclient.py:1200
+msgid "the kernel libre used for the test"
+msgstr "Der Libre Kernel, der für diesen Test genutzt wird."
+
+#: hclient/gtkclient.py:1204
+msgid "Does it work?"
+msgstr "Funktioniert es?"
+
+#: hclient/gtkclient.py:1217
+msgid ""
+"How does it work with free software? You can also specify if the 3D "
+"acceleration works or not with the free driver."
+msgstr ""
+"Wie funktioniert das Gerät mit freier Software? Du kannst ausserdem "
+"mitteilen ob das Gerät mit 3D Hardware Beschleunigung funktioniert oder "
+"nicht."
+
+#: hclient/gtkclient.py:1219
+msgid ""
+"Choose the compatibility level with free software.\n"
+"\n"
+" There are three levels:\n"
+" - Class A (Full): all device functions and features are supported\n"
+" - Class B (Partial): printing supported but possibly at limited speed or "
+"print quality; scanning and/or faxing on some multifunction devices may not "
+"be supported\n"
+" - Class C (None): the printer does not work with free software"
+msgstr ""
+"Wähle die Kompatibilitäts-Klasse mit freier Software.\n"
+"\n"
+" Es gibt drei Klassen:\n"
+" - Klasse A (Komplett): Alle Gerätefunktionen und -features werden "
+"unterstützt.\n"
+" - Klasse B (Teilweise): Drucken wird unterstützt, aber möglicherweise bei "
+"limitierter Geschwindigkeit oder Druckqualität; Scannen und/oder Faxen wird "
+"evtl. von einigen Mutlifunktionsgeräten nicht unterstützt.\n"
+" - Klasse C (Keine): Der Drucker funktioniert nicht mit freier Software."
+
+#: hclient/gtkclient.py:1221
+msgid ""
+"Choose the compatibility level with free software.\n"
+"\n"
+" There are three levels:\n"
+" - Class A (Full): all device functions and features are supported\n"
+" - Class B (Partial): scanning supported but possibly at limited speed or "
+"quality; some other features may not be supported\n"
+" - Class C (None): the scanner does not work with free software"
+msgstr ""
+"Wähle die Kompatibilitäts-Klasse mit freier Software.\n"
+"\n"
+" Es gibt drei Klassen:\n"
+" - Klasse A (Komplett): Alle Gerätefunktionen und -features werden "
+"unterstützt.\n"
+" - Klasse B (Teilweise): Scannen wird unterstützt, aber möglicherweise bei "
+"limitierter Geschwindigkeit oder Qualität; Manche anderen Features werden "
+"evtl. nicht unterstützt.\n"
+" - Klasse C (Keine): Der Scanner funktioniert nicht mit freier Software."
+
+#: hclient/gtkclient.py:1223
+msgid "Does it work with free software?"
+msgstr "Funktioniert das Gerät mit freier Software?"
+
+#: hclient/gtkclient.py:1227
+msgid "Does it adopt any technique to track users?"
+msgstr "Nutzt das Gerät eine Technik um Nutzer zu verfolgen?"
+
+#: hclient/gtkclient.py:1238
+msgid ""
+"Some color laser printer models print yellow tracking dots on their output.\n"
+"\n"
+"This is a list in progress (maintained by EFF - https://www.eff.org/) of "
+"printer models that do or do not print yellow tracking dots on their "
+"output:\n"
+"https://www.eff.org/pages/list-printers-which-do-or-do-not-display-tracking-"
+"dots\n"
+"\n"
+"In most cases, we are confident that the arrangement of dots is intentional "
+"and is intended to track users.\n"
+"\n"
+"Please choose not-specified if your printer is not in the list or if you "
+"have verified that your printer does not print yellow dots"
+msgstr ""
+"Manche Modelle von Farb-Laser-Druckern drucken gelbe Punkte beim "
+"Druckvorgang.\n"
+"\n"
+"Hier ist eine Liste in Arbeit (betreut von EFF - https://www.eff.org/) von "
+"Drucker Modellen, die gelbe Verfolgungspunkte ausdrucken oder nicht:\n"
+"https://www.eff.org/pages/list-printers-which-do-or-do-not-display-tracking-"
+"dots\n"
+"\n"
+"In den meisten Fällen sind wir überzeugt, dass das Arrangement der Punkte "
+"beabsichtigt ist und genutzt wird um Nutzer zu verfolgen.\n"
+"\n"
+"Bitte wähle 'Nicht spezifiziert' wenn dein Drucker nicht in der Liste ist, "
+"oder wenn du bestätigen kannst, dass dein Drucker keine gelben Punkte druckt."
+
+#: hclient/gtkclient.py:1242
+msgid "Free driver used:"
+msgstr "Genutzter freier Treiber:"
+
+#: hclient/gtkclient.py:1253
+msgid "the free driver used"
+msgstr "Die genutzten freien Treiber"
+
+#: hclient/gtkclient.py:1257
+msgid "Description:"
+msgstr "Beschreibung:"
+
+#: hclient/gtkclient.py:1285
+msgid "apply your local modifications: no change will be applied to the server"
+msgstr ""
+"Bestätige deine lokalen Modifikationen: Keine Veränderung wird dem Server "
+"mitgeteilt."
+
+#: hclient/gtkclient.py:1290
+msgid "restore the entries"
+msgstr "Stelle die Einträge wieder her"
+
+#: hclient/gtkclient.py:1292
+msgid "Submit"
+msgstr "Senden"
+
+#: hclient/gtkclient.py:1295
+msgid "submit your modifications to the server"
+msgstr "Sende deine Modifikationen zum Server."
+
+#: hclient/gtkclient.py:1354
+msgid ""
+"The distribution that you are using could not be detected.  You should "
+"manually add it to the list of tested distributions when adding devices.  If "
+"this distribution is accepted by the server you use, please report this at "
+"https://savannah.nongnu.org/bugs/?group=h-client."
+msgstr ""
+
+#: hclient/gtkclient.py:1362
+#, python-format
+msgid ""
+"The distribution that you are using, %s, is not accepted by the server.  If "
+"this is incorrect, please report this at https://savannah.nongnu.org/bugs/?"
+"group=h-client."
+msgstr ""
 
 #: hclient/devicetypes.py:30 hclient/devicetypes.py:35
 #: hclient/devicetypes.py:137 hclient/devicetypes.py:152
@@ -149,378 +540,3 @@ msgstr "Andere"
 #: hclient/devicetypes.py:206
 msgid "Wifi"
 msgstr ""
-
-#: hclient/gtkclient.py:150
-msgid ""
-"this device is not present in the server database,\n"
-" would you like to <b>insert</b> it?"
-msgstr ""
-"Dieses Gerät ist noch nicht in der Server-Datenbank.\n"
-" Möchtest du es <b>hinzufügen</b>?"
-
-#: hclient/gtkclient.py:152
-msgid ""
-"this device is already present in the server database,\n"
-" would you like to <b>update</b> it?"
-msgstr ""
-"Dieses Gerät ist schon in der Server-Datenbank.\n"
-" Möchtest du es <b>updaten</b>?"
-
-#: hclient/gtkclient.py:365
-msgid "simple client for h-node.org, licensed under the GPLv3"
-msgstr "Einfacher Klient für h-node.org, lizensiert unter der GPLv3."
-
-#: hclient/gtkclient.py:397
-msgid "choose the distribution"
-msgstr "Wähle deine Distribution"
-
-#: hclient/gtkclient.py:439
-msgid "help window"
-msgstr "Hilfe Fenster"
-
-#: hclient/gtkclient.py:480
-msgid "license notice"
-msgstr "Lizens Notiz"
-
-#: hclient/gtkclient.py:531
-msgid "login"
-msgstr "Anmelden"
-
-#: hclient/gtkclient.py:553
-msgid "<b>Login to the server</b>"
-msgstr "<b>Anmelden beim Server</b>"
-
-#: hclient/gtkclient.py:566
-msgid "username:"
-msgstr "Benutzername:"
-
-#: hclient/gtkclient.py:576
-msgid "password:"
-msgstr "Passwort:"
-
-#: hclient/gtkclient.py:588
-#, python-format
-msgid "<a href='http://%susers/add/en'>Create new account</a>"
-msgstr "<a href='http://%susers/add/de'>Erstelle einen neuen Account</a>"
-
-#: hclient/gtkclient.py:595
-#, python-format
-msgid "<a href='http://%susers/forgot/en'>Request new password</a>"
-msgstr "<a href='http://%susers/forgot/de'>Fordere ein neues Passwort</a>"
-
-#: hclient/gtkclient.py:612
-msgid "<b>Anonymous submission</b>"
-msgstr "<b>Anonyme Einreichung</b>"
-
-#: hclient/gtkclient.py:631
-msgid ""
-"If you do not have an account and you don't want to register you can submit "
-"your device information anyway (anonymous submission) but your contribution "
-"won't be published until an administrator approves it."
-msgstr ""
-"Falls du keinen Account hast, und du dich nicht registrieren möchtest, dann "
-"hast du die Möglichkeit deine Geräte Informationen anonym mitzuteilen; aber "
-"dein Beitrag wird erst veröffentlicht, wenn ein Admin diesen akzeptiert."
-
-#: hclient/gtkclient.py:641
-msgid "Submit anonymously"
-msgstr "Anonym senden"
-
-#: hclient/gtkclient.py:663
-msgid "preferences"
-msgstr "Einstellungen"
-
-#: hclient/gtkclient.py:680
-msgid "Server URL:"
-msgstr ""
-
-#: hclient/gtkclient.py:753
-#, python-format
-msgid "<i>hello</i> <b>%s</b>, <i>you are logged in</i>"
-msgstr "<i>Hallo</i> <b>%s</b>, <i>du bist eingeloggt</i>"
-
-#: hclient/gtkclient.py:761
-msgid "<i>you are not logged in</i>"
-msgstr "<i>Du bist nicht eingeloggt</i>"
-
-#: hclient/gtkclient.py:779
-msgid "Your PCI Devices"
-msgstr "Deine PCI Geräte"
-
-#: hclient/gtkclient.py:780
-msgid "Your USB Devices"
-msgstr "Deine USB Geräte"
-
-#: hclient/gtkclient.py:810 hclient/gtkclient.py:870
-#, python-format
-msgid "You are connected to the server %s"
-msgstr "Du bist mit dem Server verbunden %s"
-
-#: hclient/gtkclient.py:821
-msgid "More info"
-msgstr "Mehr Info"
-
-#: hclient/gtkclient.py:876
-msgid "You are not connected to the server"
-msgstr "Du bist nicht mit dem Server verbunden"
-
-#: hclient/gtkclient.py:895
-msgid "Preferences"
-msgstr "Einstellungen"
-
-#: hclient/gtkclient.py:898
-msgid ""
-"Synchronize with the server: this will override the entries of your devices"
-msgstr ""
-"Synchronisiere mit dem Server: Das wird die Geräte Einträge überschreiben"
-
-#: hclient/gtkclient.py:901
-msgid "Information"
-msgstr ""
-
-#: hclient/gtkclient.py:911
-msgid "Scan computer and list hardware"
-msgstr "Computer scannen und Hardware auflisten"
-
-#: hclient/gtkclient.py:918
-msgid "File"
-msgstr "Datei"
-
-#: hclient/gtkclient.py:948
-msgid "Your PCI and USB devices"
-msgstr "Deine PCI und USB Geräte"
-
-#: hclient/gtkclient.py:985
-msgid "Login"
-msgstr "Anmelden"
-
-#: hclient/gtkclient.py:991
-msgid "Logout"
-msgstr "Abmelden"
-
-#: hclient/gtkclient.py:1016
-msgid "Base"
-msgstr "Basis"
-
-#: hclient/gtkclient.py:1017
-msgid "Advanced"
-msgstr "Erweitert"
-
-#: hclient/gtkclient.py:1033
-msgid "Select the device category (if not correct):"
-msgstr "Wähle die Geräte Kategorie (falls nicht korrekt):"
-
-#: hclient/gtkclient.py:1048
-msgid ""
-"Choose the type of the device if it is wrong. You can change the type only "
-"if the device has not been inserted in the database yet."
-msgstr ""
-"Wähle den Gerätetyp, wenn dieser nicht korrekt ist. Du kannst den Typ nur "
-"ändern, wenn das Gerät noch nicht in der Datenbank\n"
-"eingefügt wurde."
-
-#: hclient/gtkclient.py:1052
-msgid "Model name:"
-msgstr "Modell Name:"
-
-#: hclient/gtkclient.py:1063
-msgid ""
-"This is the model name obtained by the lspci command (for PCI devices) or "
-"lsusb command (for USB devices)"
-msgstr ""
-"Das ist der Modellname, der vom lspci Befehl (für PCI Geräte) oder vom lsusb "
-"Befehl (für USB Geräte) bezogen wurde."
-
-#: hclient/gtkclient.py:1067
-msgid ""
-"Possible other names of the device:\n"
-"(<i>write one name per row</i>)"
-msgstr ""
-"Andere mögliche Namen für das Gerät:\n"
-"(<i>Schreibe nur einen Namen pro Reihe</i>)"
-
-#: hclient/gtkclient.py:1091
-msgid ""
-"This is the subsystem name. It is automatically retrieved by means of the "
-"lspci command."
-msgstr ""
-"Das ist der Subsystem Name. Er wurde automatisch vom lspci Befehl bezogen."
-
-#: hclient/gtkclient.py:1095
-msgid "VendorID:productID code:"
-msgstr ""
-
-#: hclient/gtkclient.py:1109
-msgid ""
-"the vendorid:productid code is used to identify the chipset of your device"
-msgstr ""
-"Der VendorID:productID Code wird genutzt um den Chipsatz deines Gerätes\n"
-"zu identifizieren."
-
-#: hclient/gtkclient.py:1113
-msgid "Subtype:"
-msgstr "Subtyp:"
-
-#: hclient/gtkclient.py:1124
-msgid "the type of printing process"
-msgstr "Die Art des Druckprozesses"
-
-#: hclient/gtkclient.py:1128
-msgid "Year of commercialization:"
-msgstr "Jahr der Kommerzialisierung:"
-
-#: hclient/gtkclient.py:1139
-msgid "choose the year of commercialization of your device"
-msgstr "Wähle das Jahr der Kommerzialisierung für dein Gerät."
-
-#: hclient/gtkclient.py:1143
-msgid "Interface:"
-msgstr ""
-
-#: hclient/gtkclient.py:1158
-msgid "choose the interface used by your device"
-msgstr "Wähle das Interface das dein Gerät nutzt."
-
-#: hclient/gtkclient.py:1162
-msgid "Distribution used: "
-msgstr "Genutzte Distribution: "
-
-#: hclient/gtkclient.py:1176
-msgid ""
-"Choose the GNU/Linux distribution used for the test. Only distributions that "
-"are considered fully free can be used to test the hardware that will be "
-"submitted to h-node."
-msgstr ""
-"Wähle die GNU/Linux Distribution, die für diesen Test genutzt wird. Für den "
-"Hardware Test, der zu h-node übermittelt wird, können nur völlig freie "
-"Distributionen (nach FSF Richtlinien) verwendet werden."
-
-#: hclient/gtkclient.py:1180
-msgid "Kernel libre version:"
-msgstr "Libre Kernel Version:"
-
-#: hclient/gtkclient.py:1191
-msgid "the kernel libre used for the test"
-msgstr "Der Libre Kernel, der für diesen Test genutzt wird."
-
-#: hclient/gtkclient.py:1195
-msgid "Does it work?"
-msgstr "Funktioniert es?"
-
-#: hclient/gtkclient.py:1208
-msgid ""
-"How does it work with free software? You can also specify if the 3D "
-"acceleration works or not with the free driver."
-msgstr ""
-"Wie funktioniert das Gerät mit freier Software? Du kannst ausserdem "
-"mitteilen ob das Gerät mit 3D Hardware Beschleunigung funktioniert oder "
-"nicht."
-
-#: hclient/gtkclient.py:1210
-msgid ""
-"Choose the compatibility level with free software.\n"
-"\n"
-" There are three levels:\n"
-" - Class A (Full): all device functions and features are supported\n"
-" - Class B (Partial): printing supported but possibly at limited speed or "
-"print quality; scanning and/or faxing on some multifunction devices may not "
-"be supported\n"
-" - Class C (None): the printer does not work with free software"
-msgstr ""
-"Wähle die Kompatibilitäts-Klasse mit freier Software.\n"
-"\n"
-" Es gibt drei Klassen:\n"
-" - Klasse A (Komplett): Alle Gerätefunktionen und -features werden "
-"unterstützt.\n"
-" - Klasse B (Teilweise): Drucken wird unterstützt, aber möglicherweise bei "
-"limitierter Geschwindigkeit oder Druckqualität; Scannen und/oder Faxen wird "
-"evtl. von einigen Mutlifunktionsgeräten nicht unterstützt.\n"
-" - Klasse C (Keine): Der Drucker funktioniert nicht mit freier Software."
-
-#: hclient/gtkclient.py:1212
-msgid ""
-"Choose the compatibility level with free software.\n"
-"\n"
-" There are three levels:\n"
-" - Class A (Full): all device functions and features are supported\n"
-" - Class B (Partial): scanning supported but possibly at limited speed or "
-"quality; some other features may not be supported\n"
-" - Class C (None): the scanner does not work with free software"
-msgstr ""
-"Wähle die Kompatibilitäts-Klasse mit freier Software.\n"
-"\n"
-" Es gibt drei Klassen:\n"
-" - Klasse A (Komplett): Alle Gerätefunktionen und -features werden "
-"unterstützt.\n"
-" - Klasse B (Teilweise): Scannen wird unterstützt, aber möglicherweise bei "
-"limitierter Geschwindigkeit oder Qualität; Manche anderen Features werden "
-"evtl. nicht unterstützt.\n"
-" - Klasse C (Keine): Der Scanner funktioniert nicht mit freier Software."
-
-#: hclient/gtkclient.py:1214
-msgid "Does it work with free software?"
-msgstr "Funktioniert das Gerät mit freier Software?"
-
-#: hclient/gtkclient.py:1218
-msgid "Does it adopt any technique to track users?"
-msgstr "Nutzt das Gerät eine Technik um Nutzer zu verfolgen?"
-
-#: hclient/gtkclient.py:1229
-msgid ""
-"Some color laser printer models print yellow tracking dots on their output.\n"
-"\n"
-"This is a list in progress (maintained by EFF - https://www.eff.org/) of "
-"printer models that do or do not print yellow tracking dots on their "
-"output:\n"
-"https://www.eff.org/pages/list-printers-which-do-or-do-not-display-tracking-"
-"dots\n"
-"\n"
-"In most cases, we are confident that the arrangement of dots is intentional "
-"and is intended to track users.\n"
-"\n"
-"Please choose not-specified if your printer is not in the list or if you "
-"have verified that your printer does not print yellow dots"
-msgstr ""
-"Manche Modelle von Farb-Laser-Druckern drucken gelbe Punkte beim "
-"Druckvorgang.\n"
-"\n"
-"Hier ist eine Liste in Arbeit (betreut von EFF - https://www.eff.org/) von "
-"Drucker Modellen, die gelbe Verfolgungspunkte ausdrucken oder nicht:\n"
-"https://www.eff.org/pages/list-printers-which-do-or-do-not-display-tracking-"
-"dots\n"
-"\n"
-"In den meisten Fällen sind wir überzeugt, dass das Arrangement der Punkte "
-"beabsichtigt ist und genutzt wird um Nutzer zu verfolgen.\n"
-"\n"
-"Bitte wähle 'Nicht spezifiziert' wenn dein Drucker nicht in der Liste ist, "
-"oder wenn du bestätigen kannst, dass dein Drucker keine gelben Punkte druckt."
-
-#: hclient/gtkclient.py:1233
-msgid "Free driver used:"
-msgstr "Genutzter freier Treiber:"
-
-#: hclient/gtkclient.py:1244
-msgid "the free driver used"
-msgstr "Die genutzten freien Treiber"
-
-#: hclient/gtkclient.py:1248
-msgid "Description:"
-msgstr "Beschreibung:"
-
-#: hclient/gtkclient.py:1276
-msgid "apply your local modifications: no change will be applied to the server"
-msgstr ""
-"Bestätige deine lokalen Modifikationen: Keine Veränderung wird dem Server "
-"mitgeteilt."
-
-#: hclient/gtkclient.py:1281
-msgid "restore the entries"
-msgstr "Stelle die Einträge wieder her"
-
-#: hclient/gtkclient.py:1283
-msgid "Submit"
-msgstr "Senden"
-
-#: hclient/gtkclient.py:1286
-msgid "submit your modifications to the server"
-msgstr "Sende deine Modifikationen zum Server."
