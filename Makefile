@@ -68,9 +68,10 @@ all: $(MOS)
 # Might be useful in packaging scripts calling setup.py with other
 # arguments than in the above rule.
 install-data:
-	mkdir -p ${DESTDIR}$(datarootdir)/icons/hicolor/scalable/apps
-	mkdir -p ${DESTDIR}$(datarootdir)/icons/hicolor/96x96/apps
-	mkdir -p ${DESTDIR}$(datarootdir)/applications
+	mkdir -p $(DESTDIR)$(datarootdir)/icons/hicolor/scalable/apps
+	mkdir -p $(DESTDIR)$(datarootdir)/icons/hicolor/48x48/apps
+	mkdir -p $(DESTDIR)$(datarootdir)/icons/hicolor/96x96/apps
+	mkdir -p $(DESTDIR)$(datarootdir)/applications
 	$(INSTALL_DATA) media/h-client.svg \
 		$(DESTDIR)$(datarootdir)/icons/hicolor/scalable/apps/h-client.svg
 	for size in 48 96; do \
