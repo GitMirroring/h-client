@@ -9,3 +9,6 @@ DNS:
 
 Alessandro Matsetes Mazza:
 	Italian translator
+
+Luis A. Guzmán García:
+	Spanish translator
