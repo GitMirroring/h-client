@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# h-client, a client for an h-source server (such as http://www.h-node.org/)
+# h-client, a client for an h-source server (such as https://www.h-node.org/)
 # Copyright (C) 2011  Antonio Gallo
 #
 #
@@ -363,7 +363,7 @@ class hclient(object):
 		about.set_version(pkg_resources.get_distribution("hclient").version)
 		about.set_copyright("(c) Antonio Gallo")
 		about.set_comments(_("simple client for h-node.org, licensed under the GPLv3"))
-		about.set_website("http://h-node.org/")
+		about.set_website("https://h-node.org/")
 		#about.set_logo(gtk.gdk.pixbuf_new_from_file("battery.png"))
 		about.run()
 		about.destroy()
@@ -841,7 +841,7 @@ class hclient(object):
 		self._submitFlag = False
 
 		#start the client object
-		self.client = Client('h-node.org')
+		self.client = Client('https://h-node.org')
 		self.client.createDevices()
 		
 		# Create the main window
