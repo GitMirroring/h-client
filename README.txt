@@ -1,7 +1,7 @@
 
 == Introduction ==
 
-h-client, a client for an h-source server (such as http://h-node.org)
+h-client, a client for an h-source server (such as https://h-node.org)
 
 
 == Requirements ==
@@ -55,6 +55,12 @@ Type the following command:
 or add the directory to PATH (e.g. by adding "export
 PATH=~/.local/bin:$PATH" to ~/.bashrc) and type "h-client".
 
+You may need to do the following if you receive a "KeyError: 'hclient/mo/.'" error
+
+cd ~/.local/lib/python2.7/site-packages
+
+then unpack content of file hclient-....egg into directory with the same name as file.
+
 == Unit tests ==
 
 To run the unit tests of h-client, type the following command:
@@ -74,7 +80,7 @@ to use the translation for running the program or to update it with
 texts changed in the program.
 
 
-h-client, a client for an h-source server (such as http://www.h-node.com)
+h-client, a client for an h-source server (such as https://h-node.com)
 Copyright (C) 2011  Antonio Gallo
 
 
