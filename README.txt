@@ -14,8 +14,6 @@ h-client, a client for an h-source server (such as https://h-node.org)
 * pciutils (for lspci)
 * usbutils (for lsusb)
 
-If PycURL is not found, setup.py will install it.
-
 For development these tools are used by included Makefile:
 
 * pyflakes
@@ -54,12 +52,6 @@ Type the following command:
 
 or add the directory to PATH (e.g. by adding "export
 PATH=~/.local/bin:$PATH" to ~/.bashrc) and type "h-client".
-
-You may need to do the following if you receive a "KeyError: 'hclient/mo/.'" error
-
-cd ~/.local/lib/python2.7/site-packages
-
-then unpack content of file hclient-....egg into directory with the same name as file.
 
 == Unit tests ==
 
