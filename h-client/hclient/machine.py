@@ -92,10 +92,19 @@ def distro_from_os_release(data):
 	# TODO detect other distros if they have /etc/os-release.  The
 	# reason for not using the data directly is different distro
 	# naming in h-source.
-	if data.get("ID", "") == "parabola":
-		return "parabola"
+	data_id = data.get('ID', '')
+	if data_id == 'parabola':
+		return 'parabola'
+	elif data.get('ID', '') == 'debian':
+		version_id = data.get('VERSION_ID')
+		if version_id:
+			# E.g. 'debian_8'.
+			return 'debian_' + version_id
+		else:
+			# Testing or Sid.
+			return 'debian'
 	# Most other distros would also use VERSION_ID.
-	return ""
+	return ''
 
 
 def codename_to_distrocode(codename_string):
