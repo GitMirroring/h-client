@@ -18,6 +18,7 @@
 """Tests for `hclient.machine`."""
 
 
+import re
 import unittest
 
 
@@ -33,8 +34,7 @@ class KernelVersionTestCase(unittest.TestCase):
 	def test_major_version(self):
 		"""Check that obtained kernel version looks like Linux version"""
 		from hclient.machine import KERNEL_VERSION
-		self.assertTrue(KERNEL_VERSION.startswith("2.6.")
-						or KERNEL_VERSION.startswith("3."))
+		self.assertTrue(re.match('^\d+\.\d+.*', KERNEL_VERSION))
 
 
 #: ``/etc/os-release`` from Parabola.
