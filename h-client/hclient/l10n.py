@@ -24,7 +24,7 @@ import pkg_resources
 
 
 translation = gettext.translation("hclient", pkg_resources.\
-								resource_filename("hclient.mo", "."),
+								resource_filename('hclient', 'mo'),
 								fallback=True)
 
 
