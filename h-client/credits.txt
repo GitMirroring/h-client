@@ -9,6 +9,8 @@ img/devices/small/printer.png
 img/devices/small/scanner.png
 img/devices/small/webcam.png
 img/devices/small/bluetooth.png
+img/devices/small/ethernet-card.png
+img/devices/small/sd-card-reader.png
 
 img/devices/big/unknown.png
 img/devices/big/soundcard.png
@@ -17,8 +19,12 @@ img/devices/big/printer.png
 img/devices/big/scanner.png
 img/devices/big/webcam.png
 img/devices/big/bluetooth.png
+img/devices/big/ethernet-card.png
+img/devices/big/sd-card-reader.png
 
 icons taken from the Crystal Projects icons (http://www.everaldo.com/crystal/?action=downloads), licensed under the LGPL license
+
+img/help.png
 
 img/devices/small/videocard.png
 img/devices/small/3G-card.png
@@ -36,6 +42,12 @@ The fingerprint icons (listed below) are a derived work from a wikipedia fingerp
 img/devices/small/fingerprint-reader.png
 img/devices/big/fingerprint-reader.png
 
+The h icon is based on h-node logo made by Antonio Gallo and licensed
+under the GNU GPL version 3:
+
+media/h-client.svg
+media/h-client-96.png
+media/h-client-48.png
 
 
 Libraries:

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=h-client
+GenericName=h-client
+Comment[de]=Ein Client für h-node.org
+Comment[en]=A client for h-node.org
+Comment[pl]=Klient h-node.org
+Icon=h-client
+Exec=h-client
+Categories=System;

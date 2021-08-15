@@ -18,12 +18,12 @@
 
 from hlibrary import *
 
-client = Client()
-client.setNode('http://h-source/')
+client = Client('www.h-node.org')
+#client.node = 'http://www.h-node.org'
 client.createDevices()
 #client.request.perform('download/all/it')
 #print client.request.url
-#client.sync()
+print client.sync()
 
 #for key,dev in client.devices.iteritems():
 	#print key
@@ -39,27 +39,38 @@ client.createDevices()
 	##dev[0].addDistribution('gingo')
 	##dev[0].addDistribution('taranis')
 	#print dev[0].getDistributions()
-	##print dev[0].userDistribution()
+	##print dev[0].user_distribution()
 
-client.changeType('u_0846:4260','wifi')
+#client.changeType('u_0846:4260','wifi')
 
 
 for key,dev in client.devices.iteritems():
+	print "\n\n"
 	print key
 	print dev[0].getModel()
-	print dev[0].getType()
+	print dev[0].getOtherNames()
+	print dev[0].type.type_name
+	print dev[0].type.how_it_works[dev[0].how_it_works]
+	print dev[0].kernel
+	print dev[0].interface
 	print dev[0].getDistributions()
 	print dev[0].getYear()
-	print dev[3]
-	print dev[0].getHowItWorks()
+	print dev[0].getDriver()
+	print dev[0].getSubsystemVendor()
+	print dev[0].getSubsystemName()
+	print dev[0].getSubVendorId()
+	print dev[0].getSubProductId()
+	
+	print dev[2]
+	#print dev[0].getHowItWorks()
 	print dev[0].getDescription()
-	print dev[0].getIcon()
+	#print dev[0].getIcon()
 	#dev[0].addDistribution('taranis')
 	#dev[0].addDistribution('metad')
 	#dev[0].addDistribution('gingo')
 	#dev[0].addDistribution('taranis')
 	print dev[0].getDistributions()
-	#print dev[0].userDistribution()
+	#print dev[0].user_distribution()
 #client.login('','')
 ##print client.isLogged()
 #client.submit()
@@ -67,3 +78,10 @@ for key,dev in client.devices.iteritems():
 
 #client.devices['p_14e4:4311'][0].setPost()
 #print client.devices['p_14e4:4311'][0].getPost()
+
+# Local Variables:
+# indent-tabs-mode: t
+# python-guess-indent: nil
+# python-indent: 4
+# tab-width: 4
+# End:
