@@ -164,20 +164,20 @@ class DataTestCase(unittest.TestCase):
 	def test_wifi_serialization(self):
 		"""Test serialization of a wifi card"""
 		device, data = self.prepare_device()
-		self.assertEqual(device.data, data)
+		self.assertEqual(set(device.data), set(data))
 
 	def test_no_year(self):
 		"""Test serialization of a device without a commercialization year"""
 		device, data = self.prepare_device()
 		device.setYear(None)
 		data["comm_year"] = "not-specified"
-		self.assertEqual(device.data, data)
+		self.assertEqual(set(device.data), set(data))
 
 	def test_no_empty_othernames(self):
 		"""Test that empty other names are ignored"""
 		device, data = self.prepare_device()
 		device.addOtherName(" \t\f")
-		self.assertEqual(device.data, data)
+		self.assertEqual(set(device.data), set(data))
 
 	def test_distro(self):
 		"""Test creative lists of distros"""
