@@ -17,9 +17,7 @@
 # You should have received a copy of the GNU General Public License
 # along with h-client.  If not, see <http://www.gnu.org/licenses/>.
 
-
-
-
+import io
 import html.entities
 import urllib.request, urllib.parse, urllib.error
 from xml.dom import minidom
@@ -51,7 +49,7 @@ class HTTPClient(object):
 
 	def __init__(self, domain):
 		"""Initialize for specific *domain*."""
-		self._contents = ""
+		self._contents = io.BytesIO()
 		self._cookiejar = tempfile.NamedTemporaryFile()
 		self._domain = ""
 		self.domain = domain
@@ -69,10 +67,6 @@ class HTTPClient(object):
 		if domain and domain[-1] != '/':
 			self._domain += '/'
 
-	def _body_callback(self, buf):
-		"""Process data fetched."""
-		self._contents = self._contents + buf
-
 	def perform(self, request_path, post=None):
 		"""Fetch the document from ``http://`` + `domain` + *request_path*.
 
@@ -83,14 +77,14 @@ class HTTPClient(object):
 		`True` on success) and document content (a string).
 		"""
 		url = self.domain + request_path
-		self._contents = ""
+		self._contents = io.BytesIO()
 		curl = pycurl.Curl()
 		curl.setopt(curl.URL, url)
 		curl.setopt(pycurl.COOKIEFILE, self._cookiejar.name)
 		curl.setopt(pycurl.COOKIEJAR, self._cookiejar.name)
 		if post is not None:
 			curl.setopt(curl.POSTFIELDS, urllib.parse.urlencode(post))
-		curl.setopt(curl.WRITEFUNCTION, self._body_callback)
+		curl.setopt(curl.WRITEDATA, self._contents)
 		curl.setopt(curl.FOLLOWLOCATION, 1)
 
 		try:
@@ -100,8 +94,8 @@ class HTTPClient(object):
 			result = False
 
 		curl.close()
-		contents = self._contents
-		self._contents = ""
+		contents = self._contents.getvalue().decode('utf-8')
+		self._contents = io.BytesIO()
 		return (result, contents)
 
 
