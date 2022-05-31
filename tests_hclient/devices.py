@@ -33,7 +33,7 @@ class FindSubclassesTestCase(unittest.TestCase):
 	def test_class_known(self):
 		"""Test getting device objects for an known USB device class"""
 		from hclient import devices, devicetypes
-		self.assertEquals(devices.get_device_type_for_class(0xffffff),
+		self.assertEqual(devices.get_device_type_for_class(0xffffff),
 						  devicetypes.Unknown)
 
 	def test_type_none(self):
@@ -44,25 +44,25 @@ class FindSubclassesTestCase(unittest.TestCase):
 	def test_type_known(self):
 		"""Test getting device objects for an known device type"""
 		from hclient import devices, devicetypes
-		self.assertEquals(devices.get_device_type_for_type("soundcard"),
+		self.assertEqual(devices.get_device_type_for_type("soundcard"),
 						  devicetypes.SoundCard)
 
 	def test_types(self):
 		"""Test that all type names are listed"""
 		from hclient import devices
-		self.assertEquals(frozenset(('acquisition-card', 'soundcard', 'bluetooth', 'sd-card-reader', 'printer', 'wifi', 'fingerprint-reader', '3G-card', 'ethernet-card', 'scanner', 'webcam', 'unknown', 'videocard')),
+		self.assertEqual(frozenset(('acquisition-card', 'soundcard', 'bluetooth', 'sd-card-reader', 'printer', 'wifi', 'fingerprint-reader', '3G-card', 'ethernet-card', 'scanner', 'webcam', 'unknown', 'videocard')),
 						  frozenset(devices.get_types()))
 
 	def test_types_unique(self):
 		"""Test that no type name is listed twice"""
 		from hclient import devices
 		type_list = devices.get_types()
-		self.assertEquals(len(frozenset(type_list)), len(type_list))
+		self.assertEqual(len(frozenset(type_list)), len(type_list))
 
 	def test_get_type_for_class_known(self):
 		"""Test getting type name for a known PCI class"""
 		from hclient import devices
-		self.assertEquals("printer", devices.get_type_for_class(0x070103))
+		self.assertEqual("printer", devices.get_type_for_class(0x070103))
 
 	def test_get_type_for_class_unknown(self):
 		"""Test getting type name for an unknown PCI class"""
@@ -72,7 +72,7 @@ class FindSubclassesTestCase(unittest.TestCase):
 	def test_get_class_for_type_known(self):
 		"""Test getting PCI class for a known type"""
 		from hclient import devices
-		self.assertEquals(0x0400,
+		self.assertEqual(0x0400,
 						  devices.get_class_for_type("acquisition-card"))
 
 	def test_get_class_for_type_unknown(self):
@@ -96,13 +96,13 @@ class DevicesTestCase(unittest.TestCase):
 	def test_othernames_has(self):
 		"""Test that other names can be made"""
 		device = _make_devices()["p_10de:054c"][0]
-		self.assertEquals("1043:82b3	ASUSTeK Computer Inc.	Device",
+		self.assertEqual("1043:82b3	ASUSTeK Computer Inc.	Device",
 						  device.createOtherNamesEntry())
 
 	def test_othernames_hasnt(self):
 		"""Tests that other names are not made if empty"""
 		device = _make_devices()["p_10de:01df"][0]
-		self.assertEquals("",
+		self.assertEqual("",
 						  device.createOtherNamesEntry())
 
 
@@ -164,27 +164,27 @@ class DataTestCase(unittest.TestCase):
 	def test_wifi_serialization(self):
 		"""Test serialization of a wifi card"""
 		device, data = self.prepare_device()
-		self.assertEquals(device.data, data)
+		self.assertEqual(device.data, data)
 
 	def test_no_year(self):
 		"""Test serialization of a device without a commercialization year"""
 		device, data = self.prepare_device()
 		device.setYear(None)
 		data["comm_year"] = "not-specified"
-		self.assertEquals(device.data, data)
+		self.assertEqual(device.data, data)
 
 	def test_no_empty_othernames(self):
 		"""Test that empty other names are ignored"""
 		device, data = self.prepare_device()
 		device.addOtherName(" \t\f")
-		self.assertEquals(device.data, data)
+		self.assertEqual(device.data, data)
 
 	def test_distro(self):
 		"""Test creative lists of distros"""
 		device, data = self.prepare_device()
 		device.setDistributions(("", "trisquel_4_0", "gnewsense_2_3",
 								 "parabola", "trisquel_4_0"))
-		self.assertEquals(device.data["distribution"],
+		self.assertEqual(device.data["distribution"],
 						  "gnewsense_2_3 , parabola , trisquel_4_0")
 
 	def test_unknown_device(self):
@@ -192,7 +192,7 @@ class DataTestCase(unittest.TestCase):
 		from hclient.devices import Device
 		from hclient.devicetypes import Unknown
 		device = Device(Unknown)
-		self.assertEquals(set(device.data.keys()),
+		self.assertEqual(set(device.data.keys()),
 						  set(('kernel', 'comm_year','driver', 'other_names',
 							   'pci_id', 'interface', 'model', 'distribution',
 							   'description')))
@@ -205,9 +205,9 @@ class DataTestCase(unittest.TestCase):
 		device.tracks_users = device.type.tracks_users_post.index("yes")
 		device.how_it_works = device.type.how_it_works_post.index("C-None")
 		device.subtype = device.type.subtypes_post.index("other")
-		self.assertEquals(device.data["it_tracks_users"], "yes")
-		self.assertEquals(device.data["compatibility"], "C-None")
-		self.assertEquals(device.data["subtype"], "other")
+		self.assertEqual(device.data["it_tracks_users"], "yes")
+		self.assertEqual(device.data["compatibility"], "C-None")
+		self.assertEqual(device.data["subtype"], "other")
 
 # Local Variables:
 # indent-tabs-mode: t

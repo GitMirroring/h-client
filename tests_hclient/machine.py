@@ -64,7 +64,7 @@ class _ParabolaOpener(object):
 	@staticmethod
 	def open(file_name):
 		"""Open a file."""
-		from cStringIO import StringIO
+		from io import StringIO
 		from contextlib import closing
 		if file_name == "/etc/arch-release":
 			string = StringIO("\n")
@@ -97,7 +97,7 @@ class _TaranisOpener(object):
 	@staticmethod
 	def open(file_name):
 		"""Open a file."""
-		from cStringIO import StringIO
+		from io import StringIO
 		from contextlib import closing
 		if file_name == "/etc/lsb-release":
 			string = StringIO("""DISTRIB_ID=Trisquel
@@ -124,7 +124,7 @@ class _QuantalOpener(object):
 	@staticmethod
 	def open(file_name):
 		"""Open a file."""
-		from cStringIO import StringIO
+		from io import StringIO
 		from contextlib import closing
 		if file_name == "/etc/os-release":
 			string = StringIO("""NAME="Ubuntu"
@@ -179,34 +179,34 @@ class DistroNameTestCase(unittest.TestCase):
 	def test_parse_os_release(self):
 		"""Check that Parabola /etc/os-release is correctly parsed."""
 		from hclient.machine import parse_os_release
-		from StringIO import StringIO
-		self.assertEquals(_PARABOLA_DATA,
+		from io import StringIO
+		self.assertEqual(_PARABOLA_DATA,
 						  parse_os_release(StringIO(_PARABOLA_OS_RELEASE)))
 
 	def test_distro_from_os_release(self):
 		"""Check that Parabola is detected using /etc/os-release."""
 		from hclient.machine import distro_from_os_release
-		self.assertEquals("parabola", distro_from_os_release(_PARABOLA_DATA))
+		self.assertEqual("parabola", distro_from_os_release(_PARABOLA_DATA))
 
 	def test_user_distribution_parabola(self):
 		"""Check that Parabola is detected."""
 		from hclient.machine import user_distribution
-		self.assertEquals("parabola", user_distribution(_ParabolaOpener))
+		self.assertEqual("parabola", user_distribution(_ParabolaOpener))
 
 	def test_user_distribution_taranis(self):
 		"""Check that Trisquel Taranis is detected."""
 		from hclient.machine import user_distribution
-		self.assertEquals("trisquel_4_0", user_distribution(_TaranisOpener))
+		self.assertEqual("trisquel_4_0", user_distribution(_TaranisOpener))
 
 	def test_user_distribution_quantal(self):
 		"""Check that Ubuntu Quantal is not detected."""
 		from hclient.machine import user_distribution
-		self.assertEquals("", user_distribution(_QuantalOpener))
+		self.assertEqual("", user_distribution(_QuantalOpener))
 
 	def test_user_distribution_unknown(self):
 		"""Check that unknown distro is not detected."""
 		from hclient.machine import user_distribution
-		self.assertEquals("", user_distribution(_EmptyOpener))
+		self.assertEqual("", user_distribution(_EmptyOpener))
 
 #: Output of ``lspci -vmmnnk`` for testing.
 _LSPCI_OUTPUT = """Slot:	00:00.0
@@ -1250,20 +1250,20 @@ class CreatingDevicesTestCase(unittest.TestCase):
 		usb_devices = machine.parse_lsusb(_USB_DEVICE_DATA)
 		devices = machine.createDevices(pci_devices=(),
 										usb_devices=usb_devices)
-		self.assertEquals(len(devices), 1)
+		self.assertEqual(len(devices), 1)
 
 	def test_no_usb_devices(self):
 		"""Test that non-reportable USB devices are not listed"""
 		from hclient.machine import createDevices
 		devices = createDevices(pci_devices=(),
 								usb_devices=_PARSED_LSUSB_OUTPUT)
-		self.assertEquals(devices, {})
+		self.assertEqual(devices, {})
 
 	def test_singledigit_subclass(self):
 		"""Test that single digit unnamed subclass numbers are accepted"""
 		from hclient import machine
 		usb_devices = machine.parse_lsusb(_LSUSB_OUTPUT_SINGLEDIGIT_SUBCLASS)
-		self.assertEquals(tuple(usb_devices), _DEVICES_SINGLEDIGIT_SUBCLASS)
+		self.assertEqual(tuple(usb_devices), _DEVICES_SINGLEDIGIT_SUBCLASS)
 
 # Local Variables:
 # indent-tabs-mode: t

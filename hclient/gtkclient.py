@@ -16,12 +16,11 @@
 # You should have received a copy of the GNU General Public License
 # along with h-client.  If not, see <http://www.gnu.org/licenses/>.
 
-
-from __future__ import absolute_import
-
-import pygtk
-pygtk.require('2.0')
-import gtk
+import gi
+gi.require_version('GdkPixbuf', '2.0')
+gi.require_version('Gtk', '3.0')
+from gi.repository import GdkPixbuf
+from gi.repository import Gtk
 import pkg_resources
 
 from hclient.hlibrary import Client
@@ -206,7 +205,7 @@ class hclient(object):
 
 	def setOtherNamesEntry(self):
 		"""Set the other names entry."""
-		textbuffer = gtk.TextBuffer(table=None)
+		textbuffer = Gtk.TextBuffer(table=None)
 		textbuffer.set_text(self.currentDevice.createOtherNamesEntry())
 		self.otherNamesText.set_buffer(textbuffer)
 
@@ -281,7 +280,7 @@ class hclient(object):
 
 	def setDescriptionEntry(self):
 		"""Set the description entry."""
-		textbuffer = gtk.TextBuffer(table=None)
+		textbuffer = Gtk.TextBuffer(table=None)
 		textbuffer.set_text(self.currentDevice.getDescription())
 		self.descriptionText.set_buffer(textbuffer)
 
@@ -358,13 +357,13 @@ class hclient(object):
 
 	def openInfoWindow(self,widget):
 		"""Open the dialog with the software info."""
-		about = gtk.AboutDialog()
+		about = Gtk.AboutDialog()
 		about.set_program_name("h-node client")
 		about.set_version(pkg_resources.get_distribution("hclient").version)
 		about.set_copyright("(c) Antonio Gallo")
 		about.set_comments(_("simple client for h-node.org, licensed under the GPLv3"))
 		about.set_website("https://h-node.org/")
-		#about.set_logo(gtk.gdk.pixbuf_new_from_file("battery.png"))
+		#about.set_logo(GdkPixbuf.Pixbuf.new_from_file("battery.png"))
 		about.run()
 		about.destroy()
 
@@ -393,23 +392,23 @@ class hclient(object):
 		#used to temporarily save the list of distributions from the distribution entry or from the distribution checkButtons
 		self._tempDistributions = []
 		
-		self.distroHelperWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
+		self.distroHelperWindow = Gtk.Window(Gtk.WindowType.TOPLEVEL)
 		self.distroHelperWindow.set_title(_("choose the distribution"))
-		self.distroHelperWindow.set_position(gtk.WIN_POS_CENTER)
+		self.distroHelperWindow.set_position(Gtk.WindowPosition.CENTER)
 		self.distroHelperWindow.set_icon_from_file(get_img_path("icon.png"))
 		self.distroHelperWindow.set_size_request(300, -1)
 		self.distroHelperWindow.set_transient_for(self.window)
 		self.distroHelperWindow.set_modal(True)
 
-		self.vboxCh = gtk.VBox(False, 0)
+		self.vboxCh = Gtk.VBox(False, 0)
 		self.vboxCh.set_border_width(10)
 		self.distroHelperWindow.add(self.vboxCh)
 
 		# The list is too big to fit on 1024x600 screens.
-		scrolledwindow = gtk.ScrolledWindow()
+		scrolledwindow = Gtk.ScrolledWindow()
 		scrolledwindow.set_size_request(-1, 300)
-		scrolledwindow.set_policy(gtk.POLICY_NEVER, gtk.POLICY_AUTOMATIC)
-		inner_vbox = gtk.VBox(False, 0)
+		scrolledwindow.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+		inner_vbox = Gtk.VBox(False, 0)
 
 		scrolledwindow.add_with_viewport(inner_vbox)
 		self.vboxCh.add(scrolledwindow)
@@ -423,17 +422,17 @@ class hclient(object):
 				self._tempDistributions.append(distro)
 
 		#create and pack the checkButtons
-		for distroCode,distroLabel in self.client.allowedDistros.iteritems():
-			chbutton = gtk.CheckButton(distroLabel)
+		for distroCode,distroLabel in self.client.allowedDistros.items():
+			chbutton = Gtk.CheckButton(distroLabel)
 			if distroCode in self._tempDistributions:
 				chbutton.set_active(True)
 			chbutton.connect("clicked", self.addTempDistribution,distroCode)
 			inner_vbox.pack_start(chbutton, True, True, 2)
 
-		hbox = gtk.HBox(False, 0)
+		hbox = Gtk.HBox(False, 0)
 		hbox.set_border_width(10)
-		applyButton = gtk.Button(stock=gtk.STOCK_APPLY)
-		closeButton = gtk.Button(stock=gtk.STOCK_CANCEL)
+		applyButton = Gtk.Button(stock=Gtk.STOCK_APPLY)
+		closeButton = Gtk.Button(stock=Gtk.STOCK_CANCEL)
 		applyButton.connect("clicked", self.setDistributions)
 		closeButton.connect("clicked", self.closeDistroHelperWindow)
 		hbox.pack_end(applyButton, False, True, 0)
@@ -444,29 +443,29 @@ class hclient(object):
 
 	def openHelpWindow(self, widget, data):
 		"""Open the window with the entry help."""
-		self.helpWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
+		self.helpWindow = Gtk.Window(Gtk.WindowType.TOPLEVEL)
 		self.helpWindow.set_title(_("help window"))
-		self.helpWindow.set_position(gtk.WIN_POS_CENTER)
+		self.helpWindow.set_position(Gtk.WindowPosition.CENTER)
 		self.helpWindow.set_icon_from_file(get_img_path("icon.png"))
 		self.helpWindow.set_size_request(300, -1)
 		self.helpWindow.set_transient_for(self.window)
 		self.helpWindow.set_modal(True)
 
-		vbox = gtk.VBox(False, 0)
+		vbox = Gtk.VBox(False, 0)
 		vbox.set_border_width(10)
 		self.helpWindow.add(vbox)
 
-		sw = gtk.ScrolledWindow()
-		sw.set_policy(gtk.POLICY_NEVER, gtk.POLICY_NEVER)
+		sw = Gtk.ScrolledWindow()
+		sw.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.NEVER)
 
-		noticeText = gtk.TextView()
+		noticeText = Gtk.TextView()
 		noticeText.set_editable(False)
-		noticeText.modify_base(gtk.STATE_NORMAL, self.helpWindow.get_style().bg[gtk.STATE_NORMAL] )
+		noticeText.modify_base(Gtk.StateType.NORMAL, self.helpWindow.get_style().bg[Gtk.StateType.NORMAL] )
 
-		noticeText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
+		noticeText.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 
-		textbuffer = gtk.TextBuffer(table=None)
-		if isinstance(data, basestring):
+		textbuffer = Gtk.TextBuffer(table=None)
+		if isinstance(data, str):
 			helpText = data
 		elif self.currentDevice is not None:
 			helpText = data(self.currentDevice.type)
@@ -485,31 +484,31 @@ class hclient(object):
 		result = self.client.getLicenseNotice();
 
 		if result:
-			self.licenseNoticeWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
+			self.licenseNoticeWindow = Gtk.Window(Gtk.WindowType.TOPLEVEL)
 			self.licenseNoticeWindow.set_title(_("license notice"))
-			self.licenseNoticeWindow.set_position(gtk.WIN_POS_CENTER)
+			self.licenseNoticeWindow.set_position(Gtk.WindowPosition.CENTER)
 			self.licenseNoticeWindow.set_icon_from_file(get_img_path("icon.png"))
 			self.licenseNoticeWindow.set_size_request(300, -1)
 			self.licenseNoticeWindow.set_transient_for(self.window)
 			self.licenseNoticeWindow.set_modal(True)
 
-			vbox = gtk.VBox(False, 0)
+			vbox = Gtk.VBox(False, 0)
 			vbox.set_border_width(10)
 			self.licenseNoticeWindow.add(vbox)
 
 			#description input
-			sw = gtk.ScrolledWindow()
-			#sw.set_shadow_type(gtk.SHADOW_ETCHED_IN)
-			sw.set_policy(gtk.POLICY_NEVER, gtk.POLICY_NEVER)
+			sw = Gtk.ScrolledWindow()
+			#sw.set_shadow_type(Gtk.ShadowType.ETCHED_IN)
+			sw.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.NEVER)
 
-			noticeText = gtk.TextView()
+			noticeText = Gtk.TextView()
 			#noticeText.set_decorated(False)
 			noticeText.set_editable(False)
-			noticeText.modify_base(gtk.STATE_NORMAL, self.licenseNoticeWindow.get_style().bg[gtk.STATE_NORMAL] )
+			noticeText.modify_base(Gtk.StateType.NORMAL, self.licenseNoticeWindow.get_style().bg[Gtk.StateType.NORMAL] )
 
-			noticeText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
+			noticeText.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 
-			textbuffer = gtk.TextBuffer(table=None)
+			textbuffer = Gtk.TextBuffer(table=None)
 			textbuffer.set_text(result)
 			noticeText.set_buffer(textbuffer)
 
@@ -519,10 +518,10 @@ class hclient(object):
 
 			vbox.pack_start(sw, False, True, 5)
 
-			hbox = gtk.HBox(False, 0)
+			hbox = Gtk.HBox(False, 0)
 			hbox.set_border_width(10)
-			applyButton = gtk.Button(stock=gtk.STOCK_APPLY)
-			closeButton = gtk.Button(stock=gtk.STOCK_CANCEL)
+			applyButton = Gtk.Button(stock=Gtk.STOCK_APPLY)
+			closeButton = Gtk.Button(stock=Gtk.STOCK_CANCEL)
 			applyButton.connect("clicked", self.submit)
 			closeButton.connect("clicked", self.closeLicenseNoticeWindow)
 			hbox.pack_end(applyButton, False, True, 0)
@@ -536,9 +535,9 @@ class hclient(object):
 	def openLoginWindow(self,widget):
 		"""Open the login window."""
 		#window for preferences
-		self.loginWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
+		self.loginWindow = Gtk.Window(Gtk.WindowType.TOPLEVEL)
 		self.loginWindow.set_title(_("login"))
-		self.loginWindow.set_position(gtk.WIN_POS_CENTER)
+		self.loginWindow.set_position(Gtk.WindowPosition.CENTER)
 		self.loginWindow.set_icon_from_file(get_img_path("icon.png"))
 		self.loginWindow.set_size_request(300, -1)
 		self.loginWindow.set_transient_for(self.window)
@@ -548,22 +547,22 @@ class hclient(object):
 		
 		#self.prefWindow.set_size_request(300, -1)
 
-		vbox = gtk.VBox(False, 0)
+		vbox = Gtk.VBox(False, 0)
 
 		self.loginWindow.add(vbox)
 
-		ext_hbox = gtk.HBox(True, 0)
+		ext_hbox = Gtk.HBox(True, 0)
 
 		vbox.pack_start(ext_hbox, False, True, 0)
 
-		table = gtk.Table(4, 2, True)
+		table = Gtk.Table(4, 2, True)
 		table.set_border_width(10)
 
-		label = gtk.Label(_("<b>Login to the server</b>"))
+		label = Gtk.Label(label=_("<b>Login to the server</b>"))
 		label.set_use_markup(True)
 
-		vbox_inner = gtk.VBox(False, 0)
-		vbox_inner_right = gtk.VBox(False, 0)
+		vbox_inner = Gtk.VBox(False, 0)
+		vbox_inner_right = Gtk.VBox(False, 0)
 		
 		ext_hbox.pack_start(vbox_inner, False, True, 0)
 
@@ -572,45 +571,45 @@ class hclient(object):
 		vbox_inner.pack_start(table, False, True, 0)
 		
 		### username
-		usernameLabel = gtk.Label(_("username:"))
+		usernameLabel = Gtk.Label(label=_("username:"))
 		usernameLabel.set_alignment(0.95,0.5)
 		#add the label
 		table.attach(usernameLabel, 0, 1, 0, 1)
 
-		self.usernameEntry = gtk.Entry()
+		self.usernameEntry = Gtk.Entry()
 		#add the input to the table
 		table.attach(self.usernameEntry, 1, 2, 0, 1)
 
 		### password
-		passwordLabel = gtk.Label(_("password:"))
+		passwordLabel = Gtk.Label(label=_("password:"))
 		passwordLabel.set_alignment(0.95,0.5)
 		#add the label
 		table.attach(passwordLabel, 0, 1, 1, 2)
 
-		self.passwordEntry = gtk.Entry()
+		self.passwordEntry = Gtk.Entry()
 		self.passwordEntry.set_visibility(False)
 
 		#add the input to the table
 		table.attach(self.passwordEntry, 1, 2, 1, 2)
 
 		### create new account
-		label = gtk.Label(_("<a href='http://%susers/add/en'>Create new account</a>") % self.client.node)
+		label = Gtk.Label(label=_("<a href='http://%susers/add/en'>Create new account</a>") % self.client.node)
 		label.set_use_markup(True)
 		label.set_alignment(0.98,0.5)
 		#add the label
 		table.attach(label, 0, 2, 2, 3)
 
 		### request new password
-		label = gtk.Label(_("<a href='http://%susers/forgot/en'>Request new password</a>") % self.client.node)
+		label = Gtk.Label(label=_("<a href='http://%susers/forgot/en'>Request new password</a>") % self.client.node)
 		label.set_use_markup(True)
 		label.set_alignment(0.98,0.5)
 		#add the label
 		table.attach(label, 0, 2, 3, 4)
 
-		hbox = gtk.HBox(False, 0)
+		hbox = Gtk.HBox(False, 0)
 		hbox.set_border_width(10)
-		applyButton = gtk.Button(stock=gtk.STOCK_APPLY)
-		closeButton = gtk.Button(stock=gtk.STOCK_CANCEL)
+		applyButton = Gtk.Button(stock=Gtk.STOCK_APPLY)
+		closeButton = Gtk.Button(stock=Gtk.STOCK_CANCEL)
 		applyButton.connect("clicked", self.login)
 		closeButton.connect("clicked", self.closeLoginWindow)
 		hbox.pack_end(applyButton, False, True, 0)
@@ -618,25 +617,25 @@ class hclient(object):
 		vbox_inner.pack_start(hbox, False, True, 0)
 
 		#right box - anonymous submission
-		label = gtk.Label(_("<b>Anonymous submission</b>"))
+		label = Gtk.Label(label=_("<b>Anonymous submission</b>"))
 		label.set_use_markup(True)
 
 		vbox_inner_right.pack_start(label, False, True, 0)
 
 		#description input
-		sw = gtk.ScrolledWindow()
-		#sw.set_shadow_type(gtk.SHADOW_ETCHED_IN)
-		sw.set_policy(gtk.POLICY_NEVER, gtk.POLICY_NEVER)
+		sw = Gtk.ScrolledWindow()
+		#sw.set_shadow_type(Gtk.ShadowType.ETCHED_IN)
+		sw.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.NEVER)
 
-		noticeText = gtk.TextView()
+		noticeText = Gtk.TextView()
 		#noticeText.set_decorated(False)
 		noticeText.set_editable(False)
-		#noticeText.modify_base(gtk.STATE_NORMAL, gtk.gdk.Color(50,100,150) )
-		noticeText.modify_base(gtk.STATE_NORMAL, self.loginWindow.get_style().bg[gtk.STATE_NORMAL] )
+		#noticeText.modify_base(Gtk.StateType.NORMAL, Gdk.Color(50,100,150) )
+		noticeText.modify_base(Gtk.StateType.NORMAL, self.loginWindow.get_style().bg[Gtk.StateType.NORMAL] )
 
-		noticeText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
+		noticeText.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 
-		textbuffer = gtk.TextBuffer(table=None)
+		textbuffer = Gtk.TextBuffer(table=None)
 		textbuffer.set_text(_("If you do not have an account and you don't want to register you can submit your device information anyway (anonymous submission) but your contribution won't be published until an administrator approves it."))
 		noticeText.set_buffer(textbuffer)
 
@@ -646,8 +645,8 @@ class hclient(object):
 
 		vbox_inner_right.pack_start(sw, False, True, 10)
 
-		hbox = gtk.HBox(False, 0)
-		anonymousButton = gtk.Button(_("Submit anonymously"))
+		hbox = Gtk.HBox(False, 0)
+		anonymousButton = Gtk.Button(_("Submit anonymously"))
 		anonymousButton.set_size_request(-1,33)
 		anonymousButton.connect("clicked", self.submitAnonymously)
 		hbox.pack_end(anonymousButton, False, True, 0)
@@ -668,37 +667,37 @@ class hclient(object):
 	def openPrefWindow(self,widget):
 		"""Open the preferences window."""
 		#window for preferences
-		self.prefWindow = gtk.Window(gtk.WINDOW_TOPLEVEL)
+		self.prefWindow = Gtk.Window(Gtk.WindowType.TOPLEVEL)
 		self.prefWindow.set_title(_("preferences"))
-		self.prefWindow.set_position(gtk.WIN_POS_CENTER)
+		self.prefWindow.set_position(Gtk.WindowPosition.CENTER)
 		self.prefWindow.set_icon_from_file(get_img_path("icon.png"))
 		self.prefWindow.set_size_request(300, -1)
 		self.prefWindow.set_transient_for(self.window)
 		self.prefWindow.set_modal(True)
 
-		vbox = gtk.VBox(False, 0)
+		vbox = Gtk.VBox(False, 0)
 
 		self.prefWindow.add(vbox)
 		
-		table = gtk.Table(1, 2, True)
+		table = Gtk.Table(1, 2, True)
 		table.set_border_width(10)
 		
 		vbox.pack_start(table, False, True, 0)
 		
 		### server
-		serverLabel = gtk.Label(_("Server URL:"))
+		serverLabel = Gtk.Label(label=_("Server URL:"))
 		#add the label
 		table.attach(serverLabel, 0, 1, 0, 1)
 
-		self.serverEntry = gtk.Entry()
+		self.serverEntry = Gtk.Entry()
 		self.serverEntry.set_text(self.client.node)
 		#add the input to the table
 		table.attach(self.serverEntry, 1, 2, 0, 1)
 
-		hbox = gtk.HBox(False, 0)
+		hbox = Gtk.HBox(False, 0)
 		hbox.set_border_width(10)
-		applyButton = gtk.Button(stock=gtk.STOCK_APPLY)
-		closeButton = gtk.Button(stock=gtk.STOCK_CLOSE)
+		applyButton = Gtk.Button(stock=Gtk.STOCK_APPLY)
+		closeButton = Gtk.Button(stock=Gtk.STOCK_CLOSE)
 		applyButton.connect("clicked", self.setNode)
 		closeButton.connect("clicked", self.closePref)
 		hbox.pack_end(applyButton, False, True, 0)
@@ -732,21 +731,21 @@ class hclient(object):
 			self.errorBarHBox.destroy()
 			#drop the border
 			errorBarViewPort = self.errorBar.get_child()
-			errorBarViewPort.set_shadow_type(gtk.SHADOW_NONE)
+			errorBarViewPort.set_shadow_type(Gtk.ShadowType.NONE)
 
 		if len(self.client.errors) > 0:
 			self.client.errors = list(set(self.client.errors))
-			#self.errorBar.set_shadow_type(gtk.SHADOW_ETCHED_IN)
+			#self.errorBar.set_shadow_type(Gtk.ShadowType.ETCHED_IN)
 			
-			self.errorBarHBox = gtk.HBox(False, 0)
+			self.errorBarHBox = Gtk.HBox(False, 0)
 			for error in self.client.errors:
-				label = gtk.Label(error)
+				label = Gtk.Label(label=error)
 				self.errorBarHBox.pack_start(label, False, True, 10)
 				
 			self.errorBar.add_with_viewport(self.errorBarHBox)
 			#add the border
 			errorBarViewPort = self.errorBar.get_child()
-			errorBarViewPort.set_shadow_type(gtk.SHADOW_IN)
+			errorBarViewPort.set_shadow_type(Gtk.ShadowType.IN)
 			
 			self.errorBar.show_all()
 			
@@ -783,17 +782,17 @@ class hclient(object):
 		if itera:
 			path = ts.get_path(itera)
 			
-		self.treestore = gtk.TreeStore(str,str,int,gtk.gdk.Pixbuf,int)
+		self.treestore = Gtk.TreeStore(str,str,int,GdkPixbuf.Pixbuf,int)
 
-		pci = self.treestore.append(None, [_("Your PCI Devices"),"",800,gtk.gdk.pixbuf_new_from_file(get_img_path('title_png.png')),4])
-		usb = self.treestore.append(None, [_("Your USB Devices"),"",800,gtk.gdk.pixbuf_new_from_file(get_img_path('title_png.png')),4])
-		for key,dev in self.client.devices.iteritems():
+		pci = self.treestore.append(None, [_("Your PCI Devices"),"",800,GdkPixbuf.Pixbuf.new_from_file(get_img_path('title_png.png')),4])
+		usb = self.treestore.append(None, [_("Your USB Devices"),"",800,GdkPixbuf.Pixbuf.new_from_file(get_img_path('title_png.png')),4])
+		for key,dev in self.client.devices.items():
 
 			if key[0] == 'p':
-				self.treestore.append(pci, [dev[0].type.type_name,key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].type.icon)),4])
+				self.treestore.append(pci, [dev[0].type.type_name,key,400,GdkPixbuf.Pixbuf.new_from_file(get_img_path('devices/small/'+dev[0].type.icon)),4])
 
 			if key[0] == 'u':
-				self.treestore.append(usb, [dev[0].type.type_name,key,400,gtk.gdk.pixbuf_new_from_file(get_img_path('devices/small/'+dev[0].type.icon)),4])
+				self.treestore.append(usb, [dev[0].type.type_name,key,400,GdkPixbuf.Pixbuf.new_from_file(get_img_path('devices/small/'+dev[0].type.icon)),4])
 
 		self.tree.set_model(self.treestore)
 
@@ -820,17 +819,17 @@ class hclient(object):
 
 	def delete_event(self, widget, event, data=None):
 		self.client.logout()
-		gtk.main_quit()
+		Gtk.main_quit()
 		return False
 
 	def getHelpButton(self, data):
 		"""Return an entry help button."""
-		img = gtk.Image()
-		img.set_from_stock(gtk.STOCK_DIALOG_QUESTION,gtk.ICON_SIZE_SMALL_TOOLBAR)
+		img = Gtk.Image()
+		img.set_from_stock(Gtk.STOCK_DIALOG_QUESTION,Gtk.IconSize.SMALL_TOOLBAR)
 		img.set_tooltip_text(_('More info'))
-		helpButton = gtk.Button()
+		helpButton = Gtk.Button()
 		helpButton.set_image(img)
-		helpButton.props.relief = gtk.RELIEF_NONE
+		helpButton.props.relief = Gtk.ReliefStyle.NONE
 		helpButton.set_size_request(1, -1)
 		helpButton.connect("clicked", self.openHelpWindow, data)
 		return helpButton
@@ -845,49 +844,49 @@ class hclient(object):
 		self.client.createDevices()
 		
 		# Create the main window
-		self.window = gtk.Window(gtk.WINDOW_TOPLEVEL)
+		self.window = Gtk.Window(Gtk.WindowType.TOPLEVEL)
 
 		self.window.set_title("h-client")
 
 		self.window.set_icon_from_file(get_img_path("icon.png"))
 		self.window.set_size_request(700, -1)
-		self.window.set_position(gtk.WIN_POS_CENTER)
+		self.window.set_position(Gtk.WindowPosition.CENTER)
 		
 		self.window.connect("delete_event", self.delete_event)
 
 		#self.window.set_border_width(0)
 
-		vbox = gtk.VBox(False, 0)
+		vbox = Gtk.VBox(False, 0)
 
 		#add the bottom box
 		self.window.add(vbox)
 		
-		self.centerWindow = gtk.HBox(False, 0)
-		self.bottomWindow = gtk.HBox(False, 0)
+		self.centerWindow = Gtk.HBox(False, 0)
+		self.bottomWindow = Gtk.HBox(False, 0)
 
-		self.infoConnection = gtk.HBox(False, 0) #info about the connection to the server (if it is connected and the name of the server)
+		self.infoConnection = Gtk.HBox(False, 0) #info about the connection to the server (if it is connected and the name of the server)
 		#self.infoConnection.set_size_request(-1,50)
 
-		self.isConnectedBox = gtk.VBox(False, 0)
-		self.isNotConnectedBox = gtk.VBox(False, 0)
+		self.isConnectedBox = Gtk.VBox(False, 0)
+		self.isNotConnectedBox = Gtk.VBox(False, 0)
 
 		self.infoConnection.pack_start(self.isConnectedBox, True, True, 0)
 		self.infoConnection.pack_start(self.isNotConnectedBox, True, True, 0)
 
 		#connected icon
-		self.imageConnect = gtk.Image()
+		self.imageConnect = Gtk.Image()
 		self.imageConnect.set_tooltip_text(_('You are connected to the server %s') % self.client.node[:-1])
-		self.imageConnect.set_from_stock(gtk.STOCK_CONNECT,gtk.ICON_SIZE_LARGE_TOOLBAR)
+		self.imageConnect.set_from_stock(Gtk.STOCK_CONNECT,Gtk.IconSize.LARGE_TOOLBAR)
 		self.isConnectedBox.pack_start(self.imageConnect, True, True, 0)
 
 		#not connected icon
-		imageDisconnect = gtk.Image()
+		imageDisconnect = Gtk.Image()
 		imageDisconnect.set_tooltip_text(_('You are not connected to the server'))
-		imageDisconnect.set_from_stock(gtk.STOCK_DISCONNECT,gtk.ICON_SIZE_LARGE_TOOLBAR)
+		imageDisconnect.set_from_stock(Gtk.STOCK_DISCONNECT,Gtk.IconSize.LARGE_TOOLBAR)
 		self.isNotConnectedBox.pack_start(imageDisconnect, True, True, 0)
 		
-		self.errorBar = gtk.ScrolledWindow()
-		self.errorBar.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_NEVER)
+		self.errorBar = Gtk.ScrolledWindow()
+		self.errorBar.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER)
 		#self.errorBar.set_border_width(5)
 		self.errorBar.set_size_request(630,40)
 		self.bottomWindow.pack_start(self.infoConnection, True, True, 0)
@@ -896,17 +895,15 @@ class hclient(object):
 		self.errorBar.show_all()
 		
 		## build the toolbar ##
-		toolbar = gtk.Toolbar()
-		toolbar.set_tooltips(True)
-		#toolbar.set_style(gtk.TOOLBAR_BOTH)
+		toolbar = Gtk.Toolbar()
 
-		pref = gtk.ToolButton(gtk.STOCK_PREFERENCES)
+		pref = Gtk.ToolButton(Gtk.STOCK_PREFERENCES)
 		pref.set_tooltip_text(_('Preferences'))
 		pref.connect("clicked", self.openPrefWindow)
-		sync = gtk.ToolButton(gtk.STOCK_REFRESH)
+		sync = Gtk.ToolButton(Gtk.STOCK_REFRESH)
 		sync.set_tooltip_text(_('Synchronize with the server: this will override the entries of your devices'))
 		sync.connect("clicked", self.synchronize)
-		info = gtk.ToolButton(gtk.STOCK_INFO)
+		info = Gtk.ToolButton(Gtk.STOCK_INFO)
 		info.set_tooltip_text(_('Information'))
 		info.connect("clicked",self.openInfoWindow);
 
@@ -916,15 +913,15 @@ class hclient(object):
 		toolbar.show_all()
 
 		#create the menu
-		file_menu = gtk.Menu()
-		list_hardware = gtk.MenuItem(_("Scan computer and list hardware"))
+		file_menu = Gtk.Menu()
+		list_hardware = Gtk.MenuItem(_("Scan computer and list hardware"))
 		list_hardware.connect("activate", self.listHardware)
 
 		file_menu.append(list_hardware)
 
-		menu_bar = gtk.MenuBar()
+		menu_bar = Gtk.MenuBar()
 
-		file_item = gtk.MenuItem(_("File"))
+		file_item = Gtk.MenuItem(_("File"))
 		file_item.set_submenu(file_menu)
 		menu_bar.append(file_item)
 		menu_bar.show_all()
@@ -941,7 +938,7 @@ class hclient(object):
 		## build the left window ##
 		
 		#start the left vertical box
-		self.leftWindow = gtk.VBox(False, 0)
+		self.leftWindow = Gtk.VBox(False, 0)
 		#self.leftWindow.set_border_width(5)
 
 		self.centerWindow.pack_start(self.leftWindow, True, True, 0)
@@ -949,20 +946,20 @@ class hclient(object):
 		#treeFrame.add(self.leftWindow)
 		#self.centerWindow.pack_start(self.rframe, True, True, 5)
 
-		#self.leftWindow.pack_start(gtk.Label("Your hardware:"), False, True, 5)
+		#self.leftWindow.pack_start(Gtk.Label("Your hardware:", True, True, 0), False, True, 5)
 
-		self.tree = gtk.TreeView()
+		self.tree = Gtk.TreeView()
 		self.tree.set_headers_visible(False)
 
-		self.devices = gtk.TreeViewColumn(_("Your PCI and USB devices"))
+		self.devices = Gtk.TreeViewColumn(_("Your PCI and USB devices"))
 
-		device_icon = gtk.CellRendererPixbuf()
+		device_icon = Gtk.CellRendererPixbuf()
 		self.devices.pack_start(device_icon, True)
 		self.devices.add_attribute(device_icon, 'pixbuf', 3)
 		#self.devices.set_cell_data_func(device_icon, self.setTreeViewCell)
 
 
-		device_name = gtk.CellRendererText()
+		device_name = Gtk.CellRendererText()
 		self.devices.pack_start(device_name, True)
 		self.devices.add_attribute(device_name, "text", 0)
 		self.devices.add_attribute(device_name, "xpad", 4)
@@ -972,10 +969,10 @@ class hclient(object):
 		self.tree.append_column(self.devices)
 		
 
-		treesw = gtk.ScrolledWindow()
+		treesw = Gtk.ScrolledWindow()
 		treesw.set_size_request(110,401)
-		treesw.set_shadow_type(gtk.SHADOW_ETCHED_IN)
-		treesw.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_AUTOMATIC)
+		treesw.set_shadow_type(Gtk.ShadowType.ETCHED_IN)
+		treesw.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
 		treesw.add(self.tree)
 
 		self.leftWindow.set_border_width(5)
@@ -988,45 +985,45 @@ class hclient(object):
 		## build the right window ##
 
 		#right top
-		rthbox = gtk.HBox(False, 0)
+		rthbox = Gtk.HBox(False, 0)
 		rthbox.set_border_width(5)
 		#login button
-		self.loginButton = gtk.Button(_("Login"))
+		self.loginButton = Gtk.Button(_("Login"))
 		self.loginButton.set_sensitive(True)
 		self.loginButton.connect("clicked", self.openLoginWindow)
 		rthbox.pack_start(self.loginButton, False, True, 0)
 
 		#login button
-		self.logoutButton = gtk.Button(_("Logout"))
+		self.logoutButton = Gtk.Button(_("Logout"))
 		self.logoutButton.set_sensitive(True)
 		self.logoutButton.connect("clicked", self.logout)
 		rthbox.pack_start(self.logoutButton, False, True, 0)
 
 		#status label
-		self.statusLabel = gtk.Label("")
+		self.statusLabel = Gtk.Label(label="")
 		self.statusLabel.set_use_markup(True)
 		rthbox.pack_end(self.statusLabel, False, True, 0)
 
 		#top image
-		self.tihbox = gtk.HBox(False, 0)
-		self.bigIcon = gtk.Image()
+		self.tihbox = Gtk.HBox(False, 0)
+		self.bigIcon = Gtk.Image()
 		self.bigIcon.set_from_file(get_img_path("devices/big/unknown.png"))
 		self.tihbox.pack_end(self.bigIcon, False, True, 0)
 		
-		self.deviceInfoLabel = gtk.Label("")
+		self.deviceInfoLabel = Gtk.Label(label="")
 		self.deviceInfoLabel.set_use_markup(True)
 		self.tihbox.pack_start(self.deviceInfoLabel, False, True, 3)
 
 		#create the entries
 
-		notebook = gtk.Notebook()
-		notebook.set_tab_pos(gtk.POS_TOP)
+		notebook = Gtk.Notebook()
+		notebook.set_tab_pos(Gtk.PositionType.TOP)
 		notebook.show()
-		label_base = gtk.Label(_("Base"))
-		label_adv = gtk.Label(_("Advanced"))
+		label_base = Gtk.Label(label=_("Base"))
+		label_adv = Gtk.Label(label=_("Advanced"))
 
-		self.rightTable = gtk.Table(6, 3, False)
-		self.rightTableAdvances = gtk.Table(6, 3, False)
+		self.rightTable = Gtk.Table(6, 3, False)
+		self.rightTableAdvances = Gtk.Table(6, 3, False)
 
 		self.rightTable.set_border_width(5)
 		self.rightTableAdvances.set_border_width(5)
@@ -1039,12 +1036,12 @@ class hclient(object):
 
 		###type entry
 		#year of commercialization label
-		self.typeLabel = gtk.Label(_("Select the device category (if not correct):"))
+		self.typeLabel = Gtk.Label(label=_("Select the device category (if not correct):"))
 		self.typeLabel.set_alignment(0.75,0.5)
 		#add the label
 		self.rightTable.attach(self.typeLabel, 0, 1, 0, 1)
 
-		self.typeCombo = gtk.combo_box_new_text()
+		self.typeCombo = Gtk.ComboBoxText()
 
 		for dtype in devices.get_types():
 			self.typeCombo.append_text(dtype)
@@ -1058,13 +1055,13 @@ class hclient(object):
 		
 		### model
 		#model name label
-		self.modelNameLabel = gtk.Label(_("Model name:"))
+		self.modelNameLabel = Gtk.Label(label=_("Model name:"))
 		self.modelNameLabel.set_alignment(0.94,0.5)
 		#add the label
 		self.rightTable.attach(self.modelNameLabel, 0, 1, 1, 2)
 
 		#model name input
-		self.modelNameEntry = gtk.Entry()
+		self.modelNameEntry = Gtk.Entry()
 		#add the input to the table
 		self.rightTable.attach(self.modelNameEntry, 1, 2, 1, 2)
 
@@ -1073,21 +1070,21 @@ class hclient(object):
 
 		### other names
 		#other names label
-		self.otherNamesLabel = gtk.Label(_("Possible other names of the device:\n(<i>write one name per row</i>)"))
+		self.otherNamesLabel = Gtk.Label(label=_("Possible other names of the device:\n(<i>write one name per row</i>)"))
 		self.otherNamesLabel.set_use_markup(True)
 		self.otherNamesLabel.set_alignment(0.83,0.5)
-		self.otherNamesLabel.set_justify(gtk.JUSTIFY_RIGHT)
+		self.otherNamesLabel.set_justify(Gtk.Justification.RIGHT)
 		self.rightTable.attach(self.otherNamesLabel, 0, 1, 2, 3)
 
 		#other names text area
-		s = gtk.ScrolledWindow()
-		s.set_shadow_type(gtk.SHADOW_ETCHED_IN)
+		s = Gtk.ScrolledWindow()
+		s.set_shadow_type(Gtk.ShadowType.ETCHED_IN)
 		s.set_size_request(-1,50)
-		s.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_AUTOMATIC)
+		s.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
 
-		self.otherNamesText = gtk.TextView()
+		self.otherNamesText = Gtk.TextView()
 		#self.otherNamesText.set_size_request(-1,60)
-		self.otherNamesText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
+		self.otherNamesText.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 		self.otherNamesText.set_left_margin(5)
 		self.otherNamesText.set_right_margin(5)
 
@@ -1101,14 +1098,14 @@ class hclient(object):
 		
 		### vendorid:productid
 		#vendorid:productid label
-		self.vendorIdProductIdLabel = gtk.Label(_("VendorID:productID code:"))
+		self.vendorIdProductIdLabel = Gtk.Label(label=_("VendorID:productID code:"))
 		self.vendorIdProductIdLabel.set_size_request(230, -1)
 		self.vendorIdProductIdLabel.set_alignment(0.88,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.vendorIdProductIdLabel, 0, 1, 0, 1)
 
 		#vendorid:productid input
-		self.vendorIdProductIdEntry = gtk.Entry()
+		self.vendorIdProductIdEntry = Gtk.Entry()
 		#set as not editable
 		self.vendorIdProductIdEntry.set_editable(False)
 		#add the input to the table
@@ -1119,13 +1116,13 @@ class hclient(object):
 		
 		###subtype
 		#subtype label
-		self.subtypeLabel = gtk.Label(_("Subtype:"))
+		self.subtypeLabel = Gtk.Label(label=_("Subtype:"))
 		self.subtypeLabel.set_alignment(0.94,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.subtypeLabel, 0, 1, 1, 2)
 
 		#subtype input
-		self.subtypeCombo = gtk.combo_box_new_text()
+		self.subtypeCombo = Gtk.ComboBoxText()
 		#add the input to the table
 		self.rightTableAdvances.attach(self.subtypeCombo, 1, 2, 1, 2)
 
@@ -1134,12 +1131,12 @@ class hclient(object):
 		
 		###year of commercialization
 		#year of commercialization label
-		self.commYearLabel = gtk.Label(_("Year of commercialization:"))
+		self.commYearLabel = Gtk.Label(label=_("Year of commercialization:"))
 		self.commYearLabel.set_alignment(0.87,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.commYearLabel, 0, 1, 2, 3)
 
-		self.commYearCombo = gtk.combo_box_new_text()
+		self.commYearCombo = Gtk.ComboBoxText()
 
 		#add the combo to the table
 		self.rightTableAdvances.attach(self.commYearCombo, 1, 2, 2, 3)
@@ -1149,12 +1146,12 @@ class hclient(object):
 		
 		###interface
 		#interface label
-		self.interfaceLabel = gtk.Label(_("Interface:"))
+		self.interfaceLabel = Gtk.Label(label=_("Interface:"))
 		self.interfaceLabel.set_alignment(0.94,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.interfaceLabel, 0, 1, 3, 4)
 
-		self.interfaceCombo = gtk.combo_box_new_text()
+		self.interfaceCombo = Gtk.ComboBoxText()
 
 		self.interfaceCombo.append_text('not-specified')
 
@@ -1168,13 +1165,13 @@ class hclient(object):
 		
 		### distribution
 		#distribution label
-		self.distributionLabel = gtk.Label(_("Distribution used: "))
+		self.distributionLabel = Gtk.Label(label=_("Distribution used: "))
 		self.distributionLabel.set_alignment(0.95,0.5)
 		#add the label
 		self.rightTable.attach(self.distributionLabel, 0, 1, 3, 4)
 
 		#distribution input
-		self.distributionEntry = gtk.Entry()
+		self.distributionEntry = Gtk.Entry()
 		self.distributionEntry.connect("button-press-event", self.openDistroHelperWindow)
 		
 		
@@ -1186,13 +1183,13 @@ class hclient(object):
 
 		### kernel
 		#kernel label
-		self.kernelLabel = gtk.Label(_("Kernel libre version:"))
+		self.kernelLabel = Gtk.Label(label=_("Kernel libre version:"))
 		self.kernelLabel.set_alignment(0.92,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.kernelLabel, 0, 1, 4, 5)
 
 		#kernel input
-		self.kernelEntry = gtk.Entry()
+		self.kernelEntry = Gtk.Entry()
 		#add the input
 		self.rightTableAdvances.attach(self.kernelEntry, 1, 2, 4, 5)
 
@@ -1201,12 +1198,12 @@ class hclient(object):
 		
 		###how it works
 		#how it works label
-		self.howItWorksLabel = gtk.Label(_("Does it work?"))
+		self.howItWorksLabel = Gtk.Label(label=_("Does it work?"))
 		self.howItWorksLabel.set_alignment(0.95,0.5)
 		#add the label
 		self.rightTable.attach(self.howItWorksLabel, 0, 1, 4, 5)
 
-		self.howItWorksCombo = gtk.combo_box_new_text()
+		self.howItWorksCombo = Gtk.ComboBoxText()
 
 		#add the combo to the table
 		self.rightTable.attach(self.howItWorksCombo, 1, 2, 4, 5)
@@ -1224,12 +1221,12 @@ class hclient(object):
 		self.rightTable.attach(self.getHelpButton(does_it_work_help), 2, 3, 4, 5)
 		###it tracks users
 		#how it works label
-		self.howItTracksUsersLabel = gtk.Label(_("Does it adopt any technique to track users?"))
+		self.howItTracksUsersLabel = Gtk.Label(label=_("Does it adopt any technique to track users?"))
 		self.howItTracksUsersLabel.set_alignment(0.70,0.5)
 		#add the label
 		self.rightTable.attach(self.howItTracksUsersLabel, 0, 1, 5, 6)
 
-		self.itTracksUsersCombo = gtk.combo_box_new_text()
+		self.itTracksUsersCombo = Gtk.ComboBoxText()
 
 		#add the combo to the table
 		self.rightTable.attach(self.itTracksUsersCombo, 1, 2, 5, 6)
@@ -1239,13 +1236,13 @@ class hclient(object):
 		
 		### driver
 		#driver label
-		self.driverLabel = gtk.Label(_("Free driver used:"))
+		self.driverLabel = Gtk.Label(label=_("Free driver used:"))
 		self.driverLabel.set_alignment(0.94,0.5)
 		#add the label
 		self.rightTableAdvances.attach(self.driverLabel, 0, 1, 5, 6)
 
 		#driver input
-		self.driverEntry = gtk.Entry()
+		self.driverEntry = Gtk.Entry()
 		#add the input
 		self.rightTableAdvances.attach(self.driverEntry, 1, 2, 5, 6)
 
@@ -1254,16 +1251,16 @@ class hclient(object):
 		
 		### description
 		#description label
-		self.descriptionLabel = gtk.Label(_("Description:"))
+		self.descriptionLabel = Gtk.Label(label=_("Description:"))
 		self.descriptionLabel.set_alignment(0,0.5)
 
 		#description input
-		sw = gtk.ScrolledWindow()
-		sw.set_shadow_type(gtk.SHADOW_ETCHED_IN)
-		sw.set_policy(gtk.POLICY_AUTOMATIC, gtk.POLICY_AUTOMATIC)
+		sw = Gtk.ScrolledWindow()
+		sw.set_shadow_type(Gtk.ShadowType.ETCHED_IN)
+		sw.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
 		
-		self.descriptionText = gtk.TextView()
-		self.descriptionText.set_wrap_mode(gtk.WRAP_WORD_CHAR)
+		self.descriptionText = Gtk.TextView()
+		self.descriptionText.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 		self.descriptionText.set_left_margin(5)
 		self.descriptionText.set_right_margin(5)
 
@@ -1277,19 +1274,19 @@ class hclient(object):
 		self.rightTable.show_all()
 
 		#apply and submit buttons
-		hboxBelowEntries = gtk.HBox(False, 0)
+		hboxBelowEntries = Gtk.HBox(False, 0)
 		#apply button
-		self.applyButton = gtk.Button(stock=gtk.STOCK_APPLY)
+		self.applyButton = Gtk.Button(stock=Gtk.STOCK_APPLY)
 		self.applyButton.set_sensitive(False)
 		self.applyButton.connect("clicked", self.applyChanges)
 		self.applyButton.set_tooltip_text(_('apply your local modifications: no change will be applied to the server'))
 		#reset button
-		self.resetButton = gtk.Button(stock=gtk.STOCK_REVERT_TO_SAVED)
+		self.resetButton = Gtk.Button(stock=Gtk.STOCK_REVERT_TO_SAVED)
 		self.resetButton.set_sensitive(False)
 		self.resetButton.connect("clicked", self.resetChanges)
 		self.resetButton.set_tooltip_text(_('restore the entries'))
 		#submit button
-		self.submitButton = gtk.Button(_("Submit"))
+		self.submitButton = Gtk.Button(_("Submit"))
 		self.submitButton.set_sensitive(False)
 		self.submitButton.connect("clicked", self.openLicenseNoticeWindow)
 		self.submitButton.set_tooltip_text(_('submit your modifications to the server'))
@@ -1305,12 +1302,12 @@ class hclient(object):
 		hboxBelowEntries.pack_start(self.submitButton, False, True, 0)
 		hboxBelowEntries.show_all()
 
-		#lFrame = gtk.Frame()
+		#lFrame = Gtk.Frame()
 		#lFrame.add(rhbox)
 		#lFrame.set_border_width(5)
 		
 		#start the left vertical box
-		self.rightWindow = gtk.VBox(False, 0)
+		self.rightWindow = Gtk.VBox(False, 0)
 
 		self.rightWindow.pack_start(self.tihbox, True, True, 3)
 		self.rightWindow.pack_start(notebook, False, True, 3)
@@ -1319,11 +1316,11 @@ class hclient(object):
 		self.rightWindow.pack_start(hboxBelowEntries, False, True, 10)
 		#self.rightWindow.show_all()
 
-		rhbox = gtk.HBox(False, 0)
+		rhbox = Gtk.HBox(False, 0)
 		rhbox.pack_start(self.rightWindow, True, True, 5)
 
 
-		rvbox = gtk.VBox(False, 0)
+		rvbox = Gtk.VBox(False, 0)
 		
 		rvbox.pack_start(rthbox, True, True, 0)
 		rvbox.pack_start(rhbox, True, True, 0)
@@ -1347,18 +1344,18 @@ class hclient(object):
 		# Tell the user if the distro is not supported.
 		user_distribution = machine.user_distribution()
 		if not user_distribution:
-			dialog = gtk.MessageDialog(parent=self.window,
-									   flags=gtk.DIALOG_MODAL,
-									   type=gtk.MESSAGE_WARNING,
-									   buttons=gtk.BUTTONS_OK,
+			dialog = Gtk.MessageDialog(parent=self.window,
+									   flags=Gtk.DialogFlags.MODAL,
+									   type=Gtk.MessageType.WARNING,
+									   buttons=Gtk.ButtonsType.OK,
 									   message_format=_("The distribution that you are using could not be detected.  You should manually add it to the list of tested distributions when adding devices.  If this distribution is accepted by the server you use, please report this at https://savannah.nongnu.org/bugs/?group=h-client."))
 			dialog.run()
 			dialog.destroy()
 		elif not self.client.distroIsAllowed(user_distribution):
-			dialog = gtk.MessageDialog(parent=self.window,
-									   flags=gtk.DIALOG_MODAL,
-									   type=gtk.MESSAGE_WARNING,
-									   buttons=gtk.BUTTONS_OK,
+			dialog = Gtk.MessageDialog(parent=self.window,
+									   flags=Gtk.DialogFlags.MODAL,
+									   type=Gtk.MessageType.WARNING,
+									   buttons=Gtk.ButtonsType.OK,
 									   message_format=_("The distribution that you are using, %s, is not accepted by the server.  If this is incorrect, please report this at https://savannah.nongnu.org/bugs/?group=h-client.") % user_distribution)
 			dialog.run()
 			dialog.destroy()
@@ -1369,7 +1366,7 @@ def main():
 	# Avoid pyflakes unused variable warning, since hclient
 	# constructor has side effects.
 	assert Client is not None
-	gtk.main()
+	Gtk.main()
 
 
 if __name__ == "__main__":

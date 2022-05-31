@@ -18,10 +18,10 @@
 # along with h-client.  If not, see <http://www.gnu.org/licenses/>.
 
 
-from __future__ import absolute_import
 
-import htmlentitydefs
-import urllib
+
+import html.entities
+import urllib.request, urllib.parse, urllib.error
 from xml.dom import minidom
 import tempfile
 
@@ -39,8 +39,8 @@ from hclient import machine
 
 def htmlentitiesDecode(string):
 	"""Replace HTML entities with UTF-8 characters."""
-	for entity,code in htmlentitydefs.name2codepoint.iteritems():
-		string = string.replace("&"+entity+";",unichr(code))
+	for entity,code in html.entities.name2codepoint.items():
+		string = string.replace("&"+entity+";",chr(code))
 		string = string.replace("&#039;","'")
 	return string.encode('utf-8')
 
@@ -89,7 +89,7 @@ class HTTPClient(object):
 		curl.setopt(pycurl.COOKIEFILE, self._cookiejar.name)
 		curl.setopt(pycurl.COOKIEJAR, self._cookiejar.name)
 		if post is not None:
-			curl.setopt(curl.POSTFIELDS, urllib.urlencode(post))
+			curl.setopt(curl.POSTFIELDS, urllib.parse.urlencode(post))
 		curl.setopt(curl.WRITEFUNCTION, self._body_callback)
 		curl.setopt(curl.FOLLOWLOCATION, 1)
 
@@ -283,7 +283,7 @@ class Client(object):
 		# Get data of devices on the server into a dictionary.
 		xml_devices = get_devices_from_xml(content)
 		# Check local devices if they are on the server.
-		for key, dev in self.devices.iteritems():
+		for key, dev in self.devices.items():
 			# Reset the device parameters.
 			dev[2] = 'insert'
 			dev[3] = '0'
@@ -355,7 +355,7 @@ class Client(object):
 		return True
 
 	def submit(self,deviceCode = None):
-		for key,dev in self.devices.iteritems():
+		for key,dev in self.devices.items():
 			if key == deviceCode or deviceCode == None:
 				post = dev[0].data
 

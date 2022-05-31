@@ -62,7 +62,7 @@ class DeviceType(object):
 	#: Protocol names for "it tracks users".
 	tracks_users_post = ()
 	#: Tuple of years of commercialization.
-	years = tuple([None] + range(2012, 1991, -1))
+	years = tuple([None] + list(range(2012, 1991, -1)))
 	#: Tuple of interface types.
 	interfaces = ()
 	#: Tuple of protocol names for interface types.

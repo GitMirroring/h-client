@@ -342,7 +342,7 @@ def make_client(responses):
 			try:
 				return True, responses[self.domain, request_path, post]
 			except KeyError:
-				print repr((self.domain, request_path, post))
+				print(repr((self.domain, request_path, post)))
 				return False, ""
 
 	return FixedHTTPClient
@@ -366,11 +366,11 @@ class HSourceTestCase(unittest.TestCase):
 		# Check that a device included is considered tested on several distros.
 		# TODO just compare whole device dictionary after implementing
 		# needed methods in Device
-		self.assertEquals(["trisquel_4_0 ", " trisquel_4_5"],
+		self.assertEqual(["trisquel_4_0 ", " trisquel_4_5"],
 						  client.devices["p_168c:0029"][0].getDistributions())
 		# Check that the devices are updated.
-		for dev in client.devices.itervalues():
-			self.assertEquals("update", dev[2])
+		for dev in client.devices.values():
+			self.assertEqual("update", dev[2])
 
 	def test_unfound_device(self):
 		"""Test that having devices not known to server works"""
@@ -381,20 +381,20 @@ class HSourceTestCase(unittest.TestCase):
 		device = Device()
 		client.devices = {"p_10de:0547": [device, 0x0500, "insert", "0"]}
 		client.sync()
-		self.assertEquals(client.devices,
+		self.assertEqual(client.devices,
 						  {"p_10de:0547": [device, 0x0500, "insert", "0"]})
 
 	def test_ignore_notebooks(self):
 		"""Test that notebooks are ignored"""
 		from hclient.hlibrary import get_devices_from_xml
-		self.assertEquals(["u_16d8:6803"],
-						  get_devices_from_xml(_WITH_NOTEBOOK).keys())
+		self.assertEqual(["u_16d8:6803"],
+						  list(get_devices_from_xml(_WITH_NOTEBOOK).keys()))
 
 	def test_ignore_nokey(self):
 		"""Test that devices without vendorid:productid are ignored"""
 		from hclient.hlibrary import get_devices_from_xml
-		self.assertEquals(["u_16d8:6803"],
-						  get_devices_from_xml(_WITH_NOKEY).keys())
+		self.assertEqual(["u_16d8:6803"],
+						  list(get_devices_from_xml(_WITH_NOKEY).keys()))
 
 # Local Variables:
 # indent-tabs-mode: t

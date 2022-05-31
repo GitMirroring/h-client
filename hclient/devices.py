@@ -22,7 +22,7 @@ Classes representing devices for h-client.
 """
 
 
-from __future__ import absolute_import
+
 
 from hclient.devicetypes import DeviceType, Unknown
 from hclient.machine import user_distribution
@@ -324,7 +324,7 @@ def _get_device(func):
 	cache = {}
 
 	def inner(*args, **kwargs):
-		key = (tuple(args), tuple(sorted(kwargs.iteritems())))
+		key = (tuple(args), tuple(sorted(kwargs.items())))
 		try:
 			return cache[key]
 		except KeyError:

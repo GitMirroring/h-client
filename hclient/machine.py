@@ -23,7 +23,7 @@ Hardware and operating system detection for h-client.
 """
 
 
-from __future__ import absolute_import
+
 
 import os
 import re
@@ -113,7 +113,7 @@ def codename_to_distrocode(codename_string):
 	If the codename does not match any distro code, an empty string is
 	returned.
 	"""
-	codenames = DISTRO_CODENAMES.keys()
+	codenames = list(DISTRO_CODENAMES.keys())
 	for codename in codenames:
 		if codename_string.find(codename) != -1:
 			return DISTRO_CODENAMES[codename]
@@ -256,10 +256,10 @@ def createDevices(pci_devices=None, usb_devices=None):
 	devices = {}
 	if pci_devices is None:
 		lspci = subprocess.Popen(("lspci", "-vmmnnk"), stdout=subprocess.PIPE,
-								 stderr=subprocess.PIPE)
+								 stderr=subprocess.PIPE, text=True)
 	if usb_devices is None:
 		lsusb = subprocess.Popen(("lsusb", "-v"), stdout=subprocess.PIPE,
-								 stderr=subprocess.PIPE)
+								 stderr=subprocess.PIPE, text=True)
 	if pci_devices is None:
 		pci_devices = parse_lspci(lspci.communicate()[0])
 	for pci_device in pci_devices:
