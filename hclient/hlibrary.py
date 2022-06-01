@@ -40,7 +40,7 @@ def htmlentitiesDecode(string):
 	for entity,code in html.entities.name2codepoint.items():
 		string = string.replace("&"+entity+";",chr(code))
 		string = string.replace("&#039;","'")
-	return string.encode('utf-8')
+	return string
 
 
 class HTTPClient(object):
@@ -243,7 +243,7 @@ class Client(object):
 		if result:
 			try:
 				xmldoc = minidom.parseString(content)
-				notice = xmldoc.getElementsByTagName("license_info")[0].childNodes[0].data.encode('utf-8')
+				notice = xmldoc.getElementsByTagName("license_info")[0].childNodes[0].data
 				return notice
 			except:
 				self.errors.append("unable to connect to server")
@@ -373,14 +373,14 @@ class Client(object):
 					post['insertAction'] = 'insert'
 					url = controller + '/insert/en/' + token
 
-				result, content = self._request.perform(url.encode('utf-8'), post)
+				result, content = self._request.perform(url, post)
 
 				try:
 					#parse the response
 					xmldoc = minidom.parseString(content)
-					response = xmldoc.getElementsByTagName("status")[0].childNodes[0].data.encode('utf-8')
+					response = xmldoc.getElementsByTagName("status")[0].childNodes[0].data
 
-					notice = xmldoc.getElementsByTagName("notice")[0].childNodes[1].data.encode('utf-8')
+					notice = xmldoc.getElementsByTagName("notice")[0].childNodes[1].data
 					self.errors.append(notice.lstrip().rstrip())
 
 					if response == 'executed':
