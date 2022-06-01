@@ -17,7 +17,7 @@
 
 """Tests for `hclient.machine`."""
 
-
+import os
 import re
 import unittest
 
@@ -167,6 +167,8 @@ class _EmptyOpener(object):
 		return []
 
 
+@unittest.skipUnless(os.path.exists('/etc/os-release'),
+					 'no /etc/os-release file')
 class DistroNameTestCase(unittest.TestCase):
 
 	"""Tests for obtaining distro name."""
