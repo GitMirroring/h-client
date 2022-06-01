@@ -205,7 +205,7 @@ class hclient(object):
 
 	def setOtherNamesEntry(self):
 		"""Set the other names entry."""
-		textbuffer = Gtk.TextBuffer(table=None)
+		textbuffer = Gtk.TextBuffer.new(table=None)
 		textbuffer.set_text(self.currentDevice.createOtherNamesEntry())
 		self.otherNamesText.set_buffer(textbuffer)
 
@@ -280,7 +280,7 @@ class hclient(object):
 
 	def setDescriptionEntry(self):
 		"""Set the description entry."""
-		textbuffer = Gtk.TextBuffer(table=None)
+		textbuffer = Gtk.TextBuffer.new(table=None)
 		textbuffer.set_text(self.currentDevice.getDescription())
 		self.descriptionText.set_buffer(textbuffer)
 
@@ -464,7 +464,7 @@ class hclient(object):
 
 		noticeText.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 
-		textbuffer = Gtk.TextBuffer(table=None)
+		textbuffer = Gtk.TextBuffer.new(table=None)
 		if isinstance(data, str):
 			helpText = data
 		elif self.currentDevice is not None:
@@ -508,7 +508,7 @@ class hclient(object):
 
 			noticeText.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 
-			textbuffer = Gtk.TextBuffer(table=None)
+			textbuffer = Gtk.TextBuffer.new(table=None)
 			textbuffer.set_text(result)
 			noticeText.set_buffer(textbuffer)
 
@@ -635,7 +635,7 @@ class hclient(object):
 
 		noticeText.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 
-		textbuffer = Gtk.TextBuffer(table=None)
+		textbuffer = Gtk.TextBuffer.new(table=None)
 		textbuffer.set_text(_("If you do not have an account and you don't want to register you can submit your device information anyway (anonymous submission) but your contribution won't be published until an administrator approves it."))
 		noticeText.set_buffer(textbuffer)
 
