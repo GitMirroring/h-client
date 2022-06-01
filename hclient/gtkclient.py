@@ -460,7 +460,6 @@ class hclient(object):
 
 		noticeText = Gtk.TextView()
 		noticeText.set_editable(False)
-		noticeText.modify_base(Gtk.StateType.NORMAL, self.helpWindow.get_style().bg[Gtk.StateType.NORMAL] )
 
 		noticeText.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 
@@ -504,7 +503,6 @@ class hclient(object):
 			noticeText = Gtk.TextView()
 			#noticeText.set_decorated(False)
 			noticeText.set_editable(False)
-			noticeText.modify_base(Gtk.StateType.NORMAL, self.licenseNoticeWindow.get_style().bg[Gtk.StateType.NORMAL] )
 
 			noticeText.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 
@@ -631,7 +629,6 @@ class hclient(object):
 		#noticeText.set_decorated(False)
 		noticeText.set_editable(False)
 		#noticeText.modify_base(Gtk.StateType.NORMAL, Gdk.Color(50,100,150) )
-		noticeText.modify_base(Gtk.StateType.NORMAL, self.loginWindow.get_style().bg[Gtk.StateType.NORMAL] )
 
 		noticeText.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
 
