@@ -19,6 +19,7 @@
 
 import io
 import html.entities
+import os
 import urllib.request, urllib.parse, urllib.error
 from xml.dom import minidom
 import tempfile
@@ -79,6 +80,8 @@ class HTTPClient(object):
 		url = self.domain + request_path
 		self._contents = io.BytesIO()
 		curl = pycurl.Curl()
+		if os.getenv('H_CLIENT_VERBOSE'):
+			curl.setopt(curl.VERBOSE, True)
 		curl.setopt(curl.URL, url)
 		curl.setopt(pycurl.COOKIEFILE, self._cookiejar.name)
 		curl.setopt(pycurl.COOKIEJAR, self._cookiejar.name)
