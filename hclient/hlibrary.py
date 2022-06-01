@@ -19,6 +19,7 @@
 
 import io
 import html.entities
+import logging
 import os
 import urllib.request, urllib.parse, urllib.error
 from xml.dom import minidom
@@ -383,6 +384,11 @@ class Client(object):
 					xmldoc = minidom.parseString(content)
 					response = xmldoc.getElementsByTagName("status")[0].childNodes[0].data
 
+					if response == 'error':
+						self.errors.append('submit request got error reply')
+						logging.error(f'reply content was: {content}')
+						return False
+
 					notice = xmldoc.getElementsByTagName("notice")[0].childNodes[1].data
 					self.errors.append(notice.lstrip().rstrip())
 
@@ -390,9 +396,11 @@ class Client(object):
 						return True
 					else:
 						return False
-				except:
-					self.errors.append("wrong request")
+				except Exception:
+					logging.exception('unexpected submit request failure')
+					self.errors.append('unexpected submit request failure')
 					return False
+
 
 # Local Variables:
 # indent-tabs-mode: t
