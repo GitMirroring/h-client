@@ -65,7 +65,9 @@ class hclient(object):
 		otherNamesBuffer = self.otherNamesText.get_buffer()
 		startiter, enditer = otherNamesBuffer.get_bounds()
 		self.currentDevice.setOtherNames([])
-		self.currentDevice.addOtherNames(otherNamesBuffer.get_text(startiter, enditer))
+		self.currentDevice.addOtherNames(
+			otherNamesBuffer.get_text(
+				startiter, enditer, include_hidden_chars=False))
 
 		self.currentDevice.subtype = self.subtypeCombo.get_active()
 
@@ -90,7 +92,9 @@ class hclient(object):
 
 		descriptionBuffer = self.descriptionText.get_buffer()
 		startiter, enditer = descriptionBuffer.get_bounds()
-		self.currentDevice.setDescription(descriptionBuffer.get_text(startiter, enditer))
+		self.currentDevice.setDescription(
+			descriptionBuffer.get_text(
+				startiter, enditer, include_hidden_chars=False))
 
 	def resetChanges(self,widget):
 		"""Reset the modifications."""
