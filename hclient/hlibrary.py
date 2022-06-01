@@ -154,7 +154,7 @@ class Client(object):
 			('debian_7','Debian GNU/Linux 7 wheezy'),
 			('debian_8','Debian GNU/Linux 8 jessie'),
 			('gnewsense_4_0','gNewSense 4.0 Ucclia'),
-			('guix_0_10','GuixSD 0.10'),
+			('guix', 'Guix System'),
 			('parabola','Parabola GNU/Linux'),
 			('trisquel_6_0', 'Trisquel 6.0 Toutatis'),
 			('trisquel_7_0', 'Trisquel 7.0 Belenos'))

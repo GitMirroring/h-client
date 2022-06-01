@@ -130,6 +130,9 @@ def user_distribution(opener=FileOpener):
 
 	An empty string is returned if the distro is not known.
 	"""
+	if os.path.exists('/run/current-system/activate'):
+		# Special case Guix System, which lacks a /etc/os-release file.
+		return 'guix'
 	try:
 		with opener.open("/etc/os-release") as os_release:
 			release = distro_from_os_release(parse_os_release(os_release))
